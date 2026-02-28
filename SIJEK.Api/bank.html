@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Bank</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="bank">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Bank</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Bank</h1>
+            <p>Jere tout aktivite bankè ou a.</p>
+        </section>
+
+        <!-- Quick Access Cards -->
+        <section class="grid">
+            <a href="accounts.html" class="card" style="text-decoration: none;">
+                <h3>📊 Kont Bankè</h3>
+                <p>Kreye, modifye, ak verifye kont bankè yo.</p>
+            </a>
+            <a href="transactions.html" class="card" style="text-decoration: none;">
+                <h3>💳 Transaksyon</h3>
+                <p>Wè ak fè transaksyon bankè.</p>
+            </a>
+            <a href="cards.html" class="card" style="text-decoration: none;">
+                <h3>💰 Kat Bankè</h3>
+                <p>Kreye ak jere kat bankè yo.</p>
+            </a>
+            <a href="transfers.html" class="card" style="text-decoration: none;">
+                <h3>🔄 Vireman</h3>
+                <p>Fè vireman ant kont, branch, oswa lòt bank.</p>
+            </a>
+            <a href="branches.html" class="card" style="text-decoration: none;">
+                <h3>🏦 Branch</h3>
+                <p>Jere branch bankè yo.</p>
+            </a>
+        </section>
+
+        <!-- Bank KPIs -->
+        <section class="kpis">
+            <div class="kpi">
+                <strong data-kpi-total-accounts>0</strong>
+                <span>Total Kont</span>
+            </div>
+            <div class="kpi">
+                <strong data-kpi-active-accounts>0</strong>
+                <span>Kont Aktif</span>
+            </div>
+            <div class="kpi">
+                <strong data-kpi-total-cards>0</strong>
+                <span>Total Kat</span>
+            </div>
+            <div class="kpi">
+                <strong data-kpi-active-cards>0</strong>
+                <span>Kat Aktif</span>
+            </div>
+            <div class="kpi">
+                <strong data-kpi-total-branches>0</strong>
+                <span>Total Branch</span>
+            </div>
+            <div class="kpi">
+                <strong data-kpi-total-balance>0.00 HTG</strong>
+                <span>Total Balans</span>
+            </div>
+        </section>
+
+        <!-- Recent Activity Section -->
+        <section class="card" style="margin-top: 22px;">
+            <div class="admin-users-tools">
+                <h3>aktivite Resan</h3>
+                <button class="btn btn-soft" type="button" data-bank-refresh>Rafrechi</button>
+            </div>
+            <div class="users-list" data-bank-activity-list></div>
+            <p class="footer" data-bank-status></p>
+        </section>
+
+        <!-- Statistics Overview -->
+        <section class="card" style="margin-top: 22px;">
+            <h3>Statistik Bankè</h3>
+            <div class="kpis" style="margin-top: 14px;">
+                <div class="kpi">
+                    <strong data-stat-pending-transfers>0</strong>
+                    <span>Vireman Pandan</span>
+                </div>
+                <div class="kpi">
+                    <strong data-stat-completed-transfers>0</strong>
+                    <span>Vireman Fini</span>
+                </div>
+                <div class="kpi">
+                    <strong data-stat-blocked-accounts>0</strong>
+                    <span>Kont Bloke</span>
+                </div>
+                <div class="kpi">
+                    <strong data-stat-expired-cards>0</strong>
+                    <span>Kat Ekspire</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Actions Section -->
+        <section class="card" style="margin-top: 22px;">
+            <h3> Aksyon Rapid</h3>
+            <div class="role-links">
+                <a href="accounts.html">➕ Nouvo Kont</a>
+                <a href="transactions.html">➕ Nouva Transaksyon</a>
+                <a href="cards.html">➕ Nouvo Kat</a>
+                <a href="transfers.html">➕ Nouvo Vireman</a>
+                <a href="branches.html">➕ Nouvo Branch</a>
+            </div>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        // Bank dashboard specific code
+        const bankActivityList = document.querySelector('[data-bank-activity-list]');
+        const bankStatus = document.querySelector('[data-bank-status]');
+        const bankRefreshBtn = document.querySelector('[data-bank-refresh]');
+
+        function formatMoney(value) {
+            const numberValue = Number(value || 0);
+            return `${numberValue.toFixed(2)} HTG`;
+        }
+
+        async function loadBankDashboard() {
+            const session = readSession();
+            if (!session?.token) {
+                bankStatus.textContent = "Mod demo: bank lan disponib san token.";
+                renderGuestData();
+                return;
+            }
+
+            bankStatus.textContent = "Ap chaje done banke yo...";
+
+            try {
+                const [accountsRes, cardsRes, branchesRes, transfersRes] = await Promise.all([
+                    fetch('/api/accounts', { headers: { Authorization: `Bearer ${session.token}` } }),
+                    fetch('/api/cards', { headers: { Authorization: `Bearer ${session.token}` } }),
+                    fetch('/api/branches', { headers: { Authorization: `Bearer ${session.token}` } }),
+                    fetch('/api/transfers', { headers: { Authorization: `Bearer ${session.token}` } })
+                ]);
+
+                if (!accountsRes.ok || !cardsRes.ok || !branchesRes.ok || !transfersRes.ok) {
+                    bankStatus.textContent = "Mod demo: API bank lan mande token valid.";
+                    renderGuestData();
+                    return;
+                }
+
+                const accounts = await accountsRes.json();
+                const cards = await cardsRes.json();
+                const branches = await branchesRes.json();
+                const transfers = await transfersRes.json();
+
+                updateAccountKPIs(accounts);
+                updateCardKPIs(cards);
+                updateBranchKPIs(branches);
+                updateTransferKPIs(transfers);
+                renderBankActivity(accounts, cards, branches, transfers);
+
+                bankStatus.textContent = "Done banke yo chaje.";
+            } catch (error) {
+                bankStatus.textContent = "Mod demo: pa ka jwenn API yo.";
+                renderGuestData();
+            }
+        }
+
+        function renderGuestData() {
+            const accounts = [
+                { holderName: "Demo Client 1", accountNumber: "100000001", accountTypeName: "Savings", statusName: "Aktif", balance: 1250.45, createdAt: new Date().toISOString() },
+                { holderName: "Demo Client 2", accountNumber: "100000002", accountTypeName: "Checking", statusName: "Bloke", balance: 80, createdAt: new Date(Date.now() - 3600 * 1000).toISOString() }
+            ];
+            const cards = [
+                { id: 1, cardNumber: "**** **** **** 1234", cardTypeName: "Debit", statusName: "Aktif", createdAt: new Date().toISOString() }
+            ];
+            const branches = [
+                { name: "Branch Central", code: "BR001", isActive: true, createdAt: new Date().toISOString() }
+            ];
+            const transfers = [
+                { recipientName: "Demo Receiver", amount: 120, statusName: "Pandan", createdAt: new Date().toISOString() },
+                { recipientName: "Demo Receiver 2", amount: 90, statusName: "Fini", createdAt: new Date(Date.now() - 7200 * 1000).toISOString() }
+            ];
+
+            updateAccountKPIs(accounts);
+            updateCardKPIs(cards);
+            updateBranchKPIs(branches);
+            updateTransferKPIs(transfers);
+            renderBankActivity(accounts, cards, branches, transfers);
+        }
+
+        function updateAccountKPIs(accounts) {
+            const total = accounts.length || 0;
+            const active = accounts.filter(a => a.statusName === 'Aktif').length;
+            const blocked = accounts.filter(a => a.statusName === 'Bloke').length;
+            const totalBalance = accounts.reduce((sum, a) => sum + (a.balance || 0), 0);
+
+            document.querySelector('[data-kpi-total-accounts]').textContent = total;
+            document.querySelector('[data-kpi-active-accounts]').textContent = active;
+            document.querySelector('[data-kpi-total-balance]').textContent = formatMoney(totalBalance);
+            document.querySelector('[data-stat-blocked-accounts]').textContent = blocked;
+        }
+
+        function updateCardKPIs(cards) {
+            const total = cards.length || 0;
+            const active = cards.filter(c => c.statusName === 'Aktif').length;
+            const expired = cards.filter(c => c.statusName === 'Ekspire').length;
+
+            document.querySelector('[data-kpi-total-cards]').textContent = total;
+            document.querySelector('[data-kpi-active-cards]').textContent = active;
+            document.querySelector('[data-stat-expired-cards]').textContent = expired;
+        }
+
+        function updateBranchKPIs(branches) {
+            const total = branches.length || 0;
+            document.querySelector('[data-kpi-total-branches]').textContent = total;
+        }
+
+        function updateTransferKPIs(transfers) {
+            const pending = transfers.filter(t => t.statusName === 'Pandan').length;
+            const completed = transfers.filter(t => t.statusName === 'Fini').length;
+
+            document.querySelector('[data-stat-pending-transfers]').textContent = pending;
+            document.querySelector('[data-stat-completed-transfers]').textContent = completed;
+        }
+
+        function renderBankActivity(accounts, cards, branches, transfers) {
+            const activities = [];
+
+            // Add recent accounts
+            accounts.slice(0, 3).forEach(account => {
+                activities.push({
+                    type: 'account',
+                    title: account.holderName,
+                    subtitle: `Kont: ${account.accountNumber} | Tip: ${account.accountTypeName} | Balans: ${formatMoney(account.balance)}`,
+                    time: account.createdAt
+                });
+            });
+
+            // Add recent cards
+            cards.slice(0, 3).forEach(card => {
+                activities.push({
+                    type: 'card',
+                    title: card.cardNumber || 'Kat ' + card.id,
+                    subtitle: `Tip: ${card.cardTypeName} | Estati: ${card.statusName}`,
+                    time: card.createdAt
+                });
+            });
+
+            // Add recent transfers
+            transfers.slice(0, 3).forEach(transfer => {
+                activities.push({
+                    type: 'transfer',
+                    title: transfer.recipientName || 'Vireman',
+                    subtitle: `Montan: ${formatMoney(transfer.amount)} | Estati: ${transfer.statusName}`,
+                    time: transfer.createdAt
+                });
+            });
+
+            // Add recent branches
+            branches.slice(0, 2).forEach(branch => {
+                activities.push({
+                    type: 'branch',
+                    title: branch.name,
+                    subtitle: `Kod: ${branch.code} | Estati: ${branch.isActive ? 'Aktif' : 'Inaktif'}`,
+                    time: branch.createdAt
+                });
+            });
+
+            // Sort by time (newest first)
+            activities.sort((a, b) => new Date(b.time || 0) - new Date(a.time || 0));
+
+            // Render
+            bankActivityList.innerHTML = '';
+            if (!activities.length) {
+                bankActivityList.innerHTML = '<div class="user-item">Pa gen aktivite.</div>';
+                return;
+            }
+
+            activities.slice(0, 10).forEach(activity => {
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                
+                const icons = {
+                    account: '📊',
+                    card: '💳',
+                    transfer: '🔄',
+                    branch: '🏦'
+                };
+
+                const timeStr = activity.time ? new Date(activity.time).toLocaleString() : '';
+                
+                row.innerHTML = `
+                    <div class="user-main">
+                        <span>${icons[activity.type] || '•'}</span> ${activity.title}
+                    </div>
+                    <div class="user-sub">
+                        ${activity.subtitle} ${timeStr ? `| ${timeStr}` : ''}
+                    </div>
+                `;
+                bankActivityList.appendChild(row);
+            });
+        }
+
+        // Event Listeners
+        if (bankRefreshBtn) bankRefreshBtn.addEventListener('click', loadBankDashboard);
+
+        // Initial load
+        loadBankDashboard();
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Branch</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="branches">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Branch</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Jesyon Branch</h1>
+            <p>Jere branch bankè yo.</p>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi"><strong data-kpi-total-branches>0</strong><span>Total Branch</span></div>
+            <div class="kpi"><strong data-kpi-active-branches>0</strong><span>Aktif</span></div>
+            <div class="kpi"><strong data-kpi-atm-branches>0</strong><span>Ak ATM</span></div>
+            <div class="kpi"><strong data-kpi-cities>0</strong><span>Vil</span></div>
+        </section>
+
+        <!-- Create New Branch -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>Kreye Nouvo Branch</h3>
+            <form class="form" data-branch-form>
+                <div class="form-row">
+                    <label>
+                        Kod Branch
+                        <input type="text" name="code" placeholder="Eg: BR-POR" required>
+                    </label>
+                    <label>
+                        Non Branch
+                        <input type="text" name="name" placeholder="Eg: Branch Pòtoprens" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Adrès
+                        <input type="text" name="address" placeholder="Adrès_branch">
+                    </label>
+                    <label>
+                        Vil
+                        <input type="text" name="city" placeholder="Eg: Pòtoprens" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Rejyon
+                        <input type="text" name="region" placeholder="Eg: Latibonit">
+                    </label>
+                    <label>
+                        Peyi
+                        <input type="text" name="country" placeholder="Ayiti" value="Ayiti">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Telefòn
+                        <input type="text" name="phone" placeholder="+509 xxxx xxxx">
+                    </label>
+                    <label>
+                        Imel
+                        <input type="email" name="email" placeholder="branch@sijek.local">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Kod SWIFT
+                        <input type="text" name="swiftCode" placeholder="BICXXX">
+                    </label>
+                    <label>
+                        ID Parent Branch
+                        <input type="number" name="parentBranchId" placeholder="ID branch manman">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Non Manadjè
+                        <input type="text" name="managerName" placeholder="Non manadjè">
+                    </label>
+                    <label>
+                        Lè Ouvèti
+                        <input type="text" name="openingHours" placeholder="8:00-17:00">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Latitid
+                        <input type="number" name="latitude" step="0.000001" placeholder="18.xxxxxx">
+                    </label>
+                    <label>
+                        Longitid
+                        <input type="number" name="longitude" step="0.000001" placeholder="-72.xxxxxx">
+                    </label>
+                </div>
+                <label class="check-row">
+                    <input type="checkbox" name="hasATM">
+                    Gen ATM
+                </label>
+                <button class="btn" type="submit">Kreye Branch</button>
+            </form>
+            <p class="footer" data-branch-form-status></p>
+        </section>
+
+        <!-- Branch List -->
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Lis Branch yo</h3>
+                <button class="btn btn-soft" type="button" data-branches-refresh>Rafrechi</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label class="admin-search-label">
+                    Rechèch
+                    <input type="text" data-branch-search placeholder="Kod, non, oswa vil">
+                </label>
+                <label class="check-row">
+                    <input type="checkbox" data-branch-filter-atm>
+                    Sèlman ak ATM
+                </label>
+            </div>
+            <div class="users-list" data-branches-list></div>
+            <p class="footer" data-branches-status></p>
+        </section>
+
+        <!-- Branch Details -->
+        <section class="card" style="margin-top: 16px;" data-branch-details-section hidden>
+            <h3>Detay Branch</h3>
+            <div id="branch-details-content"></div>
+            <div class="form-row" style="margin-top: 12px;">
+                <button class="btn btn-soft" type="button" data-branch-edit>Modifye</button>
+                <button class="btn" type="button" data-branch-delete>Efase</button>
+            </div>
+            <p class="footer" data-branch-details-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        const branchForm = document.querySelector('[data-branch-form]');
+        const branchFormStatus = document.querySelector('[data-branch-form-status]');
+        const branchesList = document.querySelector('[data-branches-list]');
+        const branchesStatus = document.querySelector('[data-branches-status]');
+        const branchesRefreshBtn = document.querySelector('[data-branches-refresh]');
+        const branchSearchInput = document.querySelector('[data-branch-search]');
+        const branchFilterATM = document.querySelector('[data-branch-filter-atm]');
+        const branchDetailsSection = document.querySelector('[data-branch-details-section]');
+        const branchDetailsContent = document.querySelector('#branch-details-content');
+        const branchDetailsStatus = document.querySelector('[data-branch-details-status]');
+        const branchEditBtn = document.querySelector('[data-branch-edit]');
+        const branchDeleteBtn = document.querySelector('[data-branch-delete]');
+
+        let branchesCache = [];
+        let currentBranchId = null;
+
+        async function loadBranches() {
+            const session = readSession();
+            if (!session?.token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                branchesStatus.textContent = "Ap chaje branch yo...";
+                const response = await fetch('/api/branches', {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                
+                branchesCache = await response.json();
+                renderBranches(branchesCache);
+                updateBranchKPIs(branchesCache);
+                branchesStatus.textContent = `${branchesCache.length} branch jwenn.`;
+            } catch (error) {
+                branchesStatus.textContent = error.message || "Erè pandan chayman.";
+            }
+        }
+
+        function updateBranchKPIs(branches) {
+            const total = branches.length;
+            const active = branches.filter(b => b.isActive).length;
+            const withATM = branches.filter(b => b.hasATM).length;
+            const cities = [...new Set(branches.map(b => b.city))].length;
+
+            document.querySelector('[data-kpi-total-branches]').textContent = total;
+            document.querySelector('[data-kpi-active-branches]').textContent = active;
+            document.querySelector('[data-kpi-atm-branches]').textContent = withATM;
+            document.querySelector('[data-kpi-cities]').textContent = cities;
+        }
+
+        function renderBranches(branches) {
+            branchesList.innerHTML = '';
+            if (!branches.length) {
+                branchesList.innerHTML = '<div class="user-item">Pa gen branch.</div>';
+                return;
+            }
+
+            branches.forEach(branch => {
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                row.innerHTML = `
+                    <div class="user-main">
+                        <strong>${branch.code}</strong> - ${branch.name}
+                    </div>
+                    <div class="user-sub">
+                        ${branch.city}, ${branch.region || ''} | 
+                        Estati: ${branch.isActive ? 'Aktif' : 'Inaktif'} | 
+                        ATM: ${branch.hasATM ? 'Wi' : 'Non'}
+                        ${branch.parentBranchName ? ` | Parent: ${branch.parentBranchName}` : ''}
+                    </div>
+                    <div class="user-controls">
+                        <button class="btn btn-soft" onclick="viewBranch(${branch.id})">Wè Detay</button>
+                    </div>
+                `;
+                branchesList.appendChild(row);
+            });
+        }
+
+        function filterBranches() {
+            const search = (branchSearchInput?.value || '').toLowerCase();
+            const filterATM = branchFilterATM?.checked || false;
+
+            let filtered = branchesCache;
+            
+            if (filterATM) {
+                filtered = filtered.filter(b => b.hasATM);
+            }
+            if (search) {
+                filtered = filtered.filter(b => 
+                    b.code.toLowerCase().includes(search) ||
+                    b.name.toLowerCase().includes(search) ||
+                    b.city.toLowerCase().includes(search)
+                );
+            }
+            renderBranches(filtered);
+        }
+
+        async function viewBranch(id) {
+            const session = readSession();
+            if (!session?.token) return;
+
+            currentBranchId = id;
+            try {
+                branchDetailsStatus.textContent = "Ap chaje detay...";
+                const response = await fetch(`/api/branches/${id}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const branch = await response.json();
+                branchDetailsContent.innerHTML = `
+                    <div class="form-row">
+                        <div><strong>Kod:</strong> ${branch.code}</div>
+                        <div><strong>Non:</strong> ${branch.name}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Adrès:</strong> ${branch.address || 'N/A'}</div>
+                        <div><strong>Vil:</strong> ${branch.city}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Rejyon:</strong> ${branch.region || 'N/A'}</div>
+                        <div><strong>Peyi:</strong> ${branch.country}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Telefòn:</strong> ${branch.phone || 'N/A'}</div>
+                        <div><strong>Imel:</strong> ${branch.email || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>SWIFT:</strong> ${branch.swiftCode || 'N/A'}</div>
+                        <div><strong>Parent:</strong> ${branch.parentBranchName || 'Pa gen'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Manadjè:</strong> ${branch.managerName || 'N/A'}</div>
+                        <div><strong>Lè:</strong> ${branch.openingHours || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Lat/Long:</strong> ${branch.latitude || 'N/A'}, ${branch.longitude || 'N/A'}</div>
+                        <div><strong>Kreye:</strong> ${new Date(branch.createdAt).toLocaleDateString()}</div>
+                    </div>
+                `;
+                branchDetailsSection.hidden = false;
+                branchDetailsStatus.textContent = '';
+            } catch (error) {
+                branchDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleBranchFormSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(branchForm);
+            const payload = {
+                code: formData.get('code'),
+                name: formData.get('name'),
+                address: formData.get('address') || null,
+                city: formData.get('city'),
+                region: formData.get('region') || null,
+                country: formData.get('country') || 'Ayiti',
+                phone: formData.get('phone') || null,
+                email: formData.get('email') || null,
+                swiftCode: formData.get('swiftCode') || null,
+                parentBranchId: formData.get('parentBranchId') ? parseInt(formData.get('parentBranchId')) : null,
+                managerName: formData.get('managerName') || null,
+                openingHours: formData.get('openingHours') || null,
+                latitude: formData.get('latitude') ? parseFloat(formData.get('latitude')) : null,
+                longitude: formData.get('longitude') ? parseFloat(formData.get('longitude')) : null,
+                hasATM: formData.get('hasATM') === 'on'
+            };
+
+            try {
+                branchFormStatus.textContent = "Ap kreye branch...";
+                const response = await fetch('/api/branches', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                branchFormStatus.textContent = "Branch kreye ak siksè!";
+                branchForm.reset();
+                await loadBranches();
+            } catch (error) {
+                branchFormStatus.textContent = error.message || "Erè pandan kreasyon.";
+            }
+        }
+
+        async function performBranchAction(action) {
+            const session = readSession();
+            if (!session?.token || !currentBranchId) return;
+
+            if (action === 'delete' && !confirm('Èske ou sure vle efase branch sa?')) return;
+
+            try {
+                branchDetailsStatus.textContent = `Ap ${action} branch...`;
+                const response = await fetch(`/api/branches/${currentBranchId}`, {
+                    method: action === 'edit' ? 'PUT' : 'DELETE',
+                    headers: { 
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}` 
+                    }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                branchDetailsStatus.textContent = `Branch ${action} ak siksè!`;
+                await loadBranches();
+                branchDetailsSection.hidden = true;
+            } catch (error) {
+                branchDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        // Event Listeners
+        if (branchForm) branchForm.addEventListener('submit', handleBranchFormSubmit);
+        if (branchesRefreshBtn) branchesRefreshBtn.addEventListener('click', loadBranches);
+        if (branchSearchInput) branchSearchInput.addEventListener('input', filterBranches);
+        if (branchFilterATM) branchFilterATM.addEventListener('change', filterBranches);
+        if (branchDeleteBtn) branchDeleteBtn.addEventListener('click', () => performBranchAction('delete'));
+
+        // Initial load
+        loadBranches();
+    </script>
+</body>
+</html>

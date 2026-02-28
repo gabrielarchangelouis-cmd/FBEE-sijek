@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Login</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="login">
+    <main class="auth-wrap">
+        <section class="auth-card">
+            <h1>Konekte sou SIJEK</h1>
+            <p>Aksede sistèm jesyon kredi a selon wòl ou.</p>
+            <div class="role-pick" aria-label="Chwazi kalite koneksyon">
+                <button type="button" data-role-pick="admin">Admin</button>
+                <button type="button" data-role-pick="ajan">Ajan</button>
+                <button type="button" data-role-pick="sekrete">Sekrete</button>
+                <button type="button" data-role-pick="envestise">Envestise</button>
+                <button type="button" data-role-pick="kliyan">Kliyan</button>
+            </div>
+            <form class="form" data-login-form>
+                <label>
+                    Imel
+                    <input type="email" name="email" placeholder="eg: user@sijek.local" required>
+                </label>
+                <label>
+                    Modpas
+                    <input type="password" name="password" placeholder="Antre modpas ou" required>
+                </label>
+                <label>
+                    Konekte kom
+                    <select name="role" data-role-selector required>
+                        <option value="">Chwazi yon wòl</option>
+                        <option value="admin">Admin</option>
+                        <option value="ajan">Ajan</option>
+                        <option value="sekrete">Sekrete</option>
+                        <option value="envestise">Envestise</option>
+                        <option value="kliyan">Kliyan</option>
+                    </select>
+                </label>
+                <button class="btn" type="submit">Antre</button>
+            </form>
+            <p class="footer" data-login-error></p>
+            <div class="role-links">
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="bank.html">Bank</a>
+            </div>
+            <div class="footer">SIJEK - Sistem Jesyon Kredi</div>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

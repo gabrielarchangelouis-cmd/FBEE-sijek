@@ -1,0 +1,43 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">SIJEK</span>
+      <span class="tag">Antre nan platfom ou</span>
+    </div>
+    <div class="nav-actions">
+      <a class="ghost" routerLink="/">Akèy</a>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-copy">
+      <h1>Byenveni tounen</h1>
+      <p>Antre imel ou ak modpas ou pou kontinye jere kliyan ou yo.</p>
+      <div class="info-card">
+        <h3>Bezwen konekte ak API?</h3>
+        <p>
+          Asire w ke backend lan ap kouri. SIJEK ap itilize menm domenn lan pou rele
+          `/api/auth/login`.
+        </p>
+      </div>
+    </div>
+
+    <form class="panel-form" [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Imel
+        <input type="email" formControlName="email" placeholder="non@egzanp.com" />
+      </label>
+      <label>
+        Modpas
+        <input type="password" formControlName="password" placeholder="••••••••" />
+      </label>
+
+      <div class="error" *ngIf="error()">{{ error() }}</div>
+
+      <button class="primary" type="submit" [disabled]="loading()">
+        {{ loading() ? 'Ap konekte...' : 'Konekte' }}
+      </button>
+      <p class="hint">Ou pa gen kont? Pale ak admin SIJEK ou.</p>
+    </form>
+  </section>
+</div>

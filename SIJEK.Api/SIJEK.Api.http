@@ -1,0 +1,6 @@
+@SIJEK.Api_HostAddress = http://localhost:5240
+
+GET {{SIJEK.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

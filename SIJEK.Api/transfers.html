@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Vireman</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="transfers">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Vireman</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Vireman Bankè</h1>
+            <p>Fè vireman ant kont, branch, oswa lòt bank.</p>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi"><strong data-kpi-total-transfers>0</strong><span>Total Vireman</span></div>
+            <div class="kpi"><strong data-kpi-total-amount>$0.00</strong><span>Total Montan</span></div>
+            <div class="kpi"><strong data-kpi-total-fees>$0.00</strong><span>Total Komisyon</span></div>
+            <div class="kpi"><strong data-kpi-pending>0</strong><span>Pandan</span></div>
+        </section>
+
+        <!-- New Transfer Form -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>Nouvo Vireman</h3>
+            <form class="form" data-transfer-form>
+                <div class="form-row">
+                    <label>
+                        Tip Vireman
+                        <select name="transferType" required>
+                            <option value="">Chwazi...</option>
+                            <option value="Domestik">Domestik</option>
+                            <option value="Entènasyonal">Entènasyonal</option>
+                            <option value="AntBranch">Ant Branch</option>
+                            <option value="AntKont">Ant Kont (Entèn)</option>
+                        </select>
+                    </label>
+                    <label>
+                        ID Kont Voye
+                        <input type="number" name="fromAccountId" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        ID Kont Resevwa
+                        <input type="number" name="toAccountId" required>
+                    </label>
+                    <label>
+                        Montan
+                        <input type="number" name="amount" step="0.01" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Non Benefisye
+                        <input type="text" name="beneficiaryName" placeholder="Non resevwa">
+                    </label>
+                    <label>
+                        Rezon
+                        <input type="text" name="reason" placeholder="Rezon vireman">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Bank Benefisye
+                        <input type="text" name="beneficiaryBank" placeholder="Bank (opsyonèl)">
+                    </label>
+                    <label>
+                        SWIFT Bank
+                        <input type="text" name="beneficiaryBankSWIFT" placeholder="SWIFT (opsyonèl)">
+                    </label>
+                </div>
+                <label>
+                    ID Branch (opsyonèl)
+                    <input type="number" name="branchId" placeholder="Branch ki fè vireman an">
+                </label>
+                <button class="btn" type="submit">Fè Vireman</button>
+            </form>
+            <p class="footer" data-transfer-form-status></p>
+        </section>
+
+        <!-- Filter & Search -->
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Istorik Vireman</h3>
+                <button class="btn btn-soft" type="button" data-transfers-refresh>Rafrechi</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Tip
+                    <select data-transfer-filter-type>
+                        <option value="">Tout</option>
+                        <option value="Domestik">Domestik</option>
+                        <option value="Entènasyonal">Entènasyonal</option>
+                        <option value="AntBranch">Ant Branch</option>
+                        <option value="AntKont">Ant Kont</option>
+                    </select>
+                </label>
+                <label>
+                    Estati
+                    <select data-transfer-filter-status>
+                        <option value="">Tout</option>
+                        <option value="Pandan">Pandan</option>
+                        <option value="Fekonfirme">Fekonfirme</option>
+                        <option value="Fèmen">Fèmen</option>
+                        <option value="R失敗">R失敗</option>
+                        <option value="Retounen">Retounen</option>
+                    </select>
+                </label>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Soti
+                    <input type="date" data-transfer-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-transfer-to>
+                </label>
+                <label class="admin-search-label">
+                    Rechèch
+                    <input type="text" data-transfer-search placeholder="Ref oswa kont">
+                </label>
+            </div>
+            <div class="users-list" data-transfers-list></div>
+            <p class="footer" data-transfers-status></p>
+        </section>
+
+        <!-- Transfer Details -->
+        <section class="card" style="margin-top: 16px;" data-transfer-details-section hidden>
+            <h3>Detay Vireman</h3>
+            <div id="transfer-details-content"></div>
+            <p class="footer" data-transfer-details-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        const transferForm = document.querySelector('[data-transfer-form]');
+        const transferFormStatus = document.querySelector('[data-transfer-form-status]');
+        const transfersList = document.querySelector('[data-transfers-list]');
+        const transfersStatus = document.querySelector('[data-transfers-status]');
+        const transfersRefreshBtn = document.querySelector('[data-transfers-refresh]');
+        const transferFilterType = document.querySelector('[data-transfer-filter-type]');
+        const transferFilterStatus = document.querySelector('[data-transfer-filter-status]');
+        const transferFromInput = document.querySelector('[data-transfer-from]');
+        const transferToInput = document.querySelector('[data-transfer-to]');
+        const transferSearchInput = document.querySelector('[data-transfer-search]');
+        const transferDetailsSection = document.querySelector('[data-transfer-details-section]');
+        const transferDetailsContent = document.querySelector('#transfer-details-content');
+        const transferDetailsStatus = document.querySelector('[data-transfer-details-status]');
+
+        let transfersCache = [];
+
+        function formatMoney(value) {
+            const numberValue = Number(value || 0);
+            return `$${numberValue.toFixed(2)}`;
+        }
+
+        function formatDateInput(dateObj) {
+            const date = new Date(dateObj);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        async function loadTransfers() {
+            const session = readSession();
+            if (!session?.token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const query = new URLSearchParams();
+            if (transferFilterType?.value) query.set('type', transferFilterType.value);
+            if (transferFilterStatus?.value) query.set('status', transferFilterStatus.value);
+            if (transferFromInput?.value) query.set('fromDate', transferFromInput.value);
+            if (transferToInput?.value) query.set('toDate', transferToInput.value);
+
+            try {
+                transfersStatus.textContent = "Ap chaje vireman yo...";
+                const response = await fetch(`/api/transfers?${query.toString()}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                
+                transfersCache = await response.json();
+                renderTransfers(transfersCache);
+                updateTransferKPIs(transfersCache);
+                transfersStatus.textContent = `${transfersCache.length} vireman jwenn.`;
+            } catch (error) {
+                transfersStatus.textContent = error.message || "Erè pandan chayman.";
+            }
+        }
+
+        function updateTransferKPIs(transfers) {
+            const total = transfers.length;
+            const totalAmount = transfers.reduce((sum, t) => sum + (t.amount || 0), 0);
+            const totalFees = transfers.reduce((sum, t) => sum + (t.fee || 0), 0);
+            const pending = transfers.filter(t => t.statusName === 'Pandan').length;
+
+            document.querySelector('[data-kpi-total-transfers]').textContent = total;
+            document.querySelector('[data-kpi-total-amount]').textContent = formatMoney(totalAmount);
+            document.querySelector('[data-kpi-total-fees]').textContent = formatMoney(totalFees);
+            document.querySelector('[data-kpi-pending]').textContent = pending;
+        }
+
+        function renderTransfers(transfers) {
+            transfersList.innerHTML = '';
+            if (!transfers.length) {
+                transfersList.innerHTML = '<div class="user-item">Pa gen vireman.</div>';
+                return;
+            }
+
+            transfers.forEach(transfer => {
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                row.innerHTML = `
+                    <div class="user-main">
+                        <strong>${transfer.reference}</strong> - 
+                        ${formatMoney(transfer.amount)}
+                    </div>
+                    <div class="user-sub">
+                        Soti: ${transfer.fromAccountNumber} | Ale: ${transfer.toAccountNumber}
+                    </div>
+                    <div class="user-sub">
+                        Tip: ${transfer.transferTypeName} | Estati: ${transfer.statusName} | 
+                        Komisyon: ${formatMoney(transfer.fee)} | 
+                        Dat: ${new Date(transfer.transferDate).toLocaleString()}
+                    </div>
+                    <div class="user-controls">
+                        <button class="btn btn-soft" onclick="viewTransfer(${transfer.id})">Wè Detay</button>
+                    </div>
+                `;
+                transfersList.appendChild(row);
+            });
+        }
+
+        function filterTransfers() {
+            const typeFilter = transferFilterType?.value || '';
+            const statusFilter = transferFilterStatus?.value || '';
+            const search = (transferSearchInput?.value || '').toLowerCase();
+
+            let filtered = transfersCache;
+            
+            if (typeFilter) {
+                filtered = filtered.filter(t => t.transferTypeName === typeFilter);
+            }
+            if (statusFilter) {
+                filtered = filtered.filter(t => t.statusName === statusFilter);
+            }
+            if (search) {
+                filtered = filtered.filter(t => 
+                    t.reference.toLowerCase().includes(search) ||
+                    t.fromAccountNumber.toLowerCase().includes(search) ||
+                    t.toAccountNumber.toLowerCase().includes(search)
+                );
+            }
+            renderTransfers(filtered);
+        }
+
+        async function viewTransfer(id) {
+            const session = readSession();
+            if (!session?.token) return;
+
+            try {
+                transferDetailsStatus.textContent = "Ap chaje detay...";
+                const response = await fetch(`/api/transfers/${id}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const transfer = await response.json();
+                transferDetailsContent.innerHTML = `
+                    <div class="form-row">
+                        <div><strong>Ref:</strong> ${transfer.reference}</div>
+                        <div><strong>Tip:</strong> ${transfer.transferType}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Montan:</strong> ${formatMoney(transfer.amount)}</div>
+                        <div><strong>Estati:</strong> ${transfer.status}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Komisyon:</strong> ${formatMoney(transfer.fee)}</div>
+                        <div><strong>Total:</strong> ${formatMoney(transfer.totalAmount)}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Kont Voye:</strong> ${transfer.fromAccountNumber}</div>
+                        <div><strong>Kont Resi:</strong> ${transfer.toAccountNumber}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Titilè Voye:</strong> ${transfer.fromHolderName || 'N/A'}</div>
+                        <div><strong>Titilè Resi:</strong> ${transfer.toHolderName || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Benefisye:</strong> ${transfer.beneficiaryName || 'N/A'}</div>
+                        <div><strong>Rezon:</strong> ${transfer.reason || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Bank:</strong> ${transfer.beneficiaryBank || 'N/A'}</div>
+                        <div><strong>SWIFT:</strong> ${transfer.beneficiaryBankSWIFT || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Branch:</strong> ${transfer.branchName || 'N/A'}</div>
+                        <div><strong>Dat:</strong> ${new Date(transfer.transferDate).toLocaleString()}</div>
+                    </div>
+                `;
+                transferDetailsSection.hidden = false;
+                transferDetailsStatus.textContent = '';
+            } catch (error) {
+                transferDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleTransferFormSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(transferForm);
+            const payload = {
+                transferType: formData.get('transferType'),
+                fromAccountId: parseInt(formData.get('fromAccountId')),
+                toAccountId: parseInt(formData.get('toAccountId')),
+                amount: parseFloat(formData.get('amount')),
+                beneficiaryName: formData.get('beneficiaryName') || null,
+                reason: formData.get('reason') || null,
+                beneficiaryBank: formData.get('beneficiaryBank') || null,
+                beneficiaryBankSWIFT: formData.get('beneficiaryBankSWIFT') || null,
+                branchId: formData.get('branchId') ? parseInt(formData.get('branchId')) : null
+            };
+
+            try {
+                transferFormStatus.textContent = "Ap fè vireman...";
+                const response = await fetch('/api/transfers', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const result = await response.json();
+                transferFormStatus.textContent = `Vireman fèk fèk ak siksè! Ref: ${result.reference}`;
+                transferForm.reset();
+                await loadTransfers();
+            } catch (error) {
+                transferFormStatus.textContent = error.message || "Erè pandan vireman.";
+            }
+        }
+
+        // Event Listeners
+        if (transferForm) transferForm.addEventListener('submit', handleTransferFormSubmit);
+        if (transfersRefreshBtn) transfersRefreshBtn.addEventListener('click', loadTransfers);
+        if (transferFilterType) transferFilterType.addEventListener('change', filterTransfers);
+        if (transferFilterStatus) transferFilterStatus.addEventListener('change', filterTransfers);
+        if (transferSearchInput) transferSearchInput.addEventListener('input', filterTransfers);
+
+        // Set default date range (last 30 days)
+        if (transferFromInput && !transferFromInput.value) {
+            const from = new Date();
+            from.setDate(from.getDate() - 30);
+            transferFromInput.value = formatDateInput(from);
+        }
+        if (transferToInput && !transferToInput.value) {
+            transferToInput.value = formatDateInput(new Date());
+        }
+
+        // Initial load
+        loadTransfers();
+    </script>
+</body>
+</html>

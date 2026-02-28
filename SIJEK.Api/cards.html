@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Kat Bankè</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="cards">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Kat Bankè</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Jesyon Kat Bankè</h1>
+            <p>Kreye, aktive, bloke, ak manage kat bankè yo.</p>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi"><strong data-kpi-total-cards>0</strong><span>Total Kat</span></div>
+            <div class="kpi"><strong data-kpi-active-cards>0</strong><span>Aktif</span></div>
+            <div class="kpi"><strong data-kpi-blocked-cards>0</strong><span>Bloke</span></div>
+            <div class="kpi"><strong data-kpi-pending-cards>0</strong><span>Pou Aktive</span></div>
+        </section>
+
+        <!-- Create New Card -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>Kreye Nouvo Kat</h3>
+            <form class="form" data-card-form>
+                <div class="form-row">
+                    <label>
+                        ID Kont Bankè
+                        <input type="number" name="bankAccountId" required>
+                    </label>
+                    <label>
+                        Tip Kat
+                        <select name="cardType" required>
+                            <option value="">Chwazi...</option>
+                            <option value="ATM">ATM</option>
+                            <option value="Debit">Debit</option>
+                            <option value="Kre">Kre</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Nimewo Kat
+                        <input type="text" name="cardNumber" placeholder="16 chif" required>
+                    </label>
+                    <label>
+                        Non Titilè
+                        <input type="text" name="holderName" placeholder="Non konplè" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Mwa Ekspire
+                        <input type="number" name="expiryMonth" min="1" max="12" placeholder="MM" required>
+                    </label>
+                    <label>
+                        Ane Ekspire
+                        <input type="number" name="expiryYear" min="2024" max="2035" placeholder="YYYY" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Limi Depans
+                        <input type="number" name="spendingLimit" step="0.01" placeholder="0.00">
+                    </label>
+                    <label>
+                        Limi Retisman
+                        <input type="number" name="withdrawalLimit" step="0.01" placeholder="0.00">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Limi Jou
+                        <input type="number" name="dailyLimit" step="0.01" placeholder="0.00">
+                    </label>
+                    <label>
+                        CVV
+                        <input type="text" name="cvv" maxlength="4" placeholder="3-4 chif" required>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="check-row">
+                        <input type="checkbox" name="atmEnabled" checked>
+                        ATM Active
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" name="posEnabled" checked>
+                        POS Active
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label class="check-row">
+                        <input type="checkbox" name="onlineEnabled">
+                        Online Active
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" name="internationalEnabled">
+                        Entènasyonal Active
+                    </label>
+                </div>
+                <button class="btn" type="submit">Kreye Kat</button>
+            </form>
+            <p class="footer" data-card-form-status></p>
+        </section>
+
+        <!-- Card List -->
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Lis Kat Bankè</h3>
+                <button class="btn btn-soft" type="button" data-cards-refresh>Rafrechi</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Tip
+                    <select data-card-filter-type>
+                        <option value="">Tout</option>
+                        <option value="ATM">ATM</option>
+                        <option value="Debit">Debit</option>
+                        <option value="Kre">Kre</option>
+                    </select>
+                </label>
+                <label>
+                    Estati
+                    <select data-card-filter-status>
+                        <option value="">Tout</option>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Bloke">Bloke</option>
+                        <option value="PouAktive">Pou Aktive</option>
+                    </select>
+                </label>
+                <label class="admin-search-label">
+                    Rechèch
+                    <input type="text" data-card-search placeholder="Nimewo oswa non">
+                </label>
+            </div>
+            <div class="users-list" data-cards-list></div>
+            <p class="footer" data-cards-status></p>
+        </section>
+
+        <!-- Card Details -->
+        <section class="card" style="margin-top: 16px;" data-card-details-section hidden>
+            <h3>Detay Kat</h3>
+            <div id="card-details-content"></div>
+            <div class="form-row" style="margin-top: 12px;">
+                <button class="btn" type="button" data-card-activate>Aktive</button>
+                <button class="btn btn-soft" type="button" data-card-block>Bloke</button>
+                <button class="btn" type="button" data-card-unblock>Debloke</button>
+            </div>
+            <p class="footer" data-card-details-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        const cardForm = document.querySelector('[data-card-form]');
+        const cardFormStatus = document.querySelector('[data-card-form-status]');
+        const cardsList = document.querySelector('[data-cards-list]');
+        const cardsStatus = document.querySelector('[data-cards-status]');
+        const cardsRefreshBtn = document.querySelector('[data-cards-refresh]');
+        const cardFilterType = document.querySelector('[data-card-filter-type]');
+        const cardFilterStatus = document.querySelector('[data-card-filter-status]');
+        const cardSearchInput = document.querySelector('[data-card-search]');
+        const cardDetailsSection = document.querySelector('[data-card-details-section]');
+        const cardDetailsContent = document.querySelector('#card-details-content');
+        const cardDetailsStatus = document.querySelector('[data-card-details-status]');
+        const cardActivateBtn = document.querySelector('[data-card-activate]');
+        const cardBlockBtn = document.querySelector('[data-card-block]');
+        const cardUnblockBtn = document.querySelector('[data-card-unblock]');
+
+        let cardsCache = [];
+        let currentCardId = null;
+
+        async function loadCards() {
+            const session = readSession();
+            if (!session?.token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                cardsStatus.textContent = "Ap chaje kat yo...";
+                const response = await fetch('/api/cards', {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                
+                cardsCache = await response.json();
+                renderCards(cardsCache);
+                updateCardKPIs(cardsCache);
+                cardsStatus.textContent = `${cardsCache.length} kat jwenn.`;
+            } catch (error) {
+                cardsStatus.textContent = error.message || "Erè pandan chayman.";
+            }
+        }
+
+        function updateCardKPIs(cards) {
+            const total = cards.length;
+            const active = cards.filter(c => c.status === 'Aktif').length;
+            const blocked = cards.filter(c => c.status === 'Bloke').length;
+            const pending = cards.filter(c => c.status === 'PouAktive').length;
+
+            document.querySelector('[data-kpi-total-cards]').textContent = total;
+            document.querySelector('[data-kpi-active-cards]').textContent = active;
+            document.querySelector('[data-kpi-blocked-cards]').textContent = blocked;
+            document.querySelector('[data-kpi-pending-cards]').textContent = pending;
+        }
+
+        function renderCards(cards) {
+            cardsList.innerHTML = '';
+            if (!cards.length) {
+                cardsList.innerHTML = '<div class="user-item">Pa gen kat.</div>';
+                return;
+            }
+
+            cards.forEach(card => {
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                row.innerHTML = `
+                    <div class="user-main">
+                        <strong>${card.maskedCardNumber}</strong> - ${card.holderName}
+                    </div>
+                    <div class="user-sub">
+                        Tip: ${card.cardType} | Estati: ${card.status} | 
+                        Ekspire: ${String(card.expiryMonth).padStart(2, '0')}/${card.expiryYear} |
+                        Kont: ${card.accountNumber || 'N/A'}
+                    </div>
+                    <div class="user-sub">
+                        Limi: $${(card.spendingLimit || 0).toFixed(2)} | 
+                        ATM: ${card.atmEnabled ? 'Wi' : 'Non'} | 
+                        POS: ${card.posEnabled ? 'Wi' : 'Non'} |
+                        Online: ${card.onlineEnabled ? 'Wi' : 'Non'}
+                    </div>
+                    <div class="user-controls">
+                        <button class="btn btn-soft" onclick="viewCard(${card.id})">Wè Detay</button>
+                    </div>
+                `;
+                cardsList.appendChild(row);
+            });
+        }
+
+        function filterCards() {
+            const typeFilter = cardFilterType?.value || '';
+            const statusFilter = cardFilterStatus?.value || '';
+            const search = (cardSearchInput?.value || '').toLowerCase();
+
+            let filtered = cardsCache;
+            
+            if (typeFilter) {
+                filtered = filtered.filter(c => c.cardType === typeFilter);
+            }
+            if (statusFilter) {
+                filtered = filtered.filter(c => c.status === statusFilter);
+            }
+            if (search) {
+                filtered = filtered.filter(c => 
+                    c.maskedCardNumber.toLowerCase().includes(search) ||
+                    c.holderName.toLowerCase().includes(search) ||
+                    (c.accountNumber && c.accountNumber.toLowerCase().includes(search))
+                );
+            }
+            renderCards(filtered);
+        }
+
+        async function viewCard(id) {
+            const session = readSession();
+            if (!session?.token) return;
+
+            currentCardId = id;
+            try {
+                cardDetailsStatus.textContent = "Ap chaje detay...";
+                const response = await fetch(`/api/cards/${id}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const card = await response.json();
+                cardDetailsContent.innerHTML = `
+                    <div class="form-row">
+                        <div><strong>Nimewo:</strong> ${card.maskedCardNumber}</div>
+                        <div><strong>Tip:</strong> ${card.cardType}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Titilè:</strong> ${card.holderName}</div>
+                        <div><strong>Estati:</strong> ${card.status}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Ekspire:</strong> ${String(card.expiryMonth).padStart(2, '0')}/${card.expiryYear}</div>
+                        <div><strong>Kont:</strong> ${card.accountNumber || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Limi Depans:</strong> $${(card.spendingLimit || 0).toFixed(2)}</div>
+                        <div><strong>Limi Retisman:</strong> $${(card.withdrawalLimit || 0).toFixed(2)}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Limi Jou:</strong> $${(card.dailyLimit || 0).toFixed(2)}</div>
+                        <div><strong>Kreye:</strong> ${new Date(card.createdAt).toLocaleDateString()}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>ATM:</strong> ${card.atmEnabled ? 'Wi' : 'Non'}</div>
+                        <div><strong>POS:</strong> ${card.posEnabled ? 'Wi' : 'Non'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Online:</strong> ${card.onlineEnabled ? 'Wi' : 'Non'}</div>
+                        <div><strong>Entènasyonal:</strong> ${card.internationalEnabled ? 'Wi' : 'Non'}</div>
+                    </div>
+                `;
+                cardDetailsSection.hidden = false;
+                cardDetailsStatus.textContent = '';
+            } catch (error) {
+                cardDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleCardFormSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(cardForm);
+            const payload = {
+                bankAccountId: parseInt(formData.get('bankAccountId')),
+                cardType: formData.get('cardType'),
+                cardNumber: formData.get('cardNumber'),
+                holderName: formData.get('holderName'),
+                expiryMonth: parseInt(formData.get('expiryMonth')),
+                expiryYear: parseInt(formData.get('expiryYear')),
+                cvv: formData.get('cvv'),
+                spendingLimit: formData.get('spendingLimit') ? parseFloat(formData.get('spendingLimit')) : null,
+                withdrawalLimit: formData.get('withdrawalLimit') ? parseFloat(formData.get('withdrawalLimit')) : null,
+                dailyLimit: formData.get('dailyLimit') ? parseFloat(formData.get('dailyLimit')) : null,
+                atmEnabled: formData.get('atmEnabled') === 'on',
+                posEnabled: formData.get('posEnabled') === 'on',
+                onlineEnabled: formData.get('onlineEnabled') === 'on',
+                internationalEnabled: formData.get('internationalEnabled') === 'on'
+            };
+
+            try {
+                cardFormStatus.textContent = "Ap kreye kat...";
+                const response = await fetch('/api/cards', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                cardFormStatus.textContent = "Kat kreye ak siksè!";
+                cardForm.reset();
+                await loadCards();
+            } catch (error) {
+                cardFormStatus.textContent = error.message || "Erè pandan kreasyon.";
+            }
+        }
+
+        async function performCardAction(action) {
+            const session = readSession();
+            if (!session?.token || !currentCardId) return;
+
+            try {
+                cardDetailsStatus.textContent = `Ap ${action} kat...`;
+                const options = {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${session.token}` }
+                };
+
+                if (action === 'block') {
+                    options.method = 'POST';
+                    options.headers['Content-Type'] = 'application/json';
+                    options.body = JSON.stringify({ reason: 'Bloke pa admin' });
+                    action = 'block';
+                }
+
+                const response = await fetch(`/api/cards/${currentCardId}/${action}`, options);
+                if (!response.ok) throw new Error(await response.text());
+
+                cardDetailsStatus.textContent = `Kat ${action} ak siksè!`;
+                await loadCards();
+                cardDetailsSection.hidden = true;
+            } catch (error) {
+                cardDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        // Event Listeners
+        if (cardForm) cardForm.addEventListener('submit', handleCardFormSubmit);
+        if (cardsRefreshBtn) cardsRefreshBtn.addEventListener('click', loadCards);
+        if (cardFilterType) cardFilterType.addEventListener('change', filterCards);
+        if (cardFilterStatus) cardFilterStatus.addEventListener('change', filterCards);
+        if (cardSearchInput) cardSearchInput.addEventListener('input', filterCards);
+        if (cardActivateBtn) cardActivateBtn.addEventListener('click', () => performCardAction('activate'));
+        if (cardBlockBtn) cardBlockBtn.addEventListener('click', () => performCardAction('block'));
+        if (cardUnblockBtn) cardUnblockBtn.addEventListener('click', () => performCardAction('unblock'));
+
+        // Initial load
+        loadCards();
+    </script>
+</body>
+</html>

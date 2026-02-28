@@ -1,0 +1,29 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\AccountsController.cs(84,30): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\RegistrationsController.cs(192,35): warning CS8602: Dereference of a possibly null reference. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\RegistrationsController.cs(194,35): warning CS8602: Dereference of a possibly null reference. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(107,33): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(114,40): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(143,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(196,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(146,37): error CS0117: 'TransferStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(172,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(191,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+
+Build FAILED.
+
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\RegistrationsController.cs(192,35): warning CS8602: Dereference of a possibly null reference. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\RegistrationsController.cs(194,35): warning CS8602: Dereference of a possibly null reference. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\AccountsController.cs(84,30): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(107,33): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(114,40): error CS8072: An expression tree lambda may not contain a null propagating operator. [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(143,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransactionsController.cs(196,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(146,37): error CS0117: 'TransferStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(172,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+C:\Users\archa\Desktop\fbee\SIJEK.Api\Controllers\TransfersController.cs(191,40): error CS0117: 'TransactionStatus' does not contain a definition for 'Fekonfirme' [C:\Users\archa\Desktop\fbee\SIJEK.Api\SIJEK.Api.csproj]
+    2 Warning(s)
+    8 Error(s)
+
+Time Elapsed 00:00:25.00

@@ -1,0 +1,51 @@
+# Build outputs
+bin/
+obj/
+out/
+dist/
+build/
+**/bin/
+**/obj/
+**/build/
+SIJEK.Api/bin_check/
+SIJEK.Api/bin_verify/
+
+# Logs
+*.log
+*.tmp
+*.err
+*.out
+SIJEK.Api/api*.log
+SIJEK.Api/tmp_api*.log
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+SIJEK.Api/frontend/node_modules/
+
+# .NET user files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IDE
+.vs/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local JDK bundles / heavy local tooling
+SIJEK.Api/openJdk-25/
+SIJEK.Api/oracleJdk-25/
+
+# Flutter local/generated
+SIJEK.Api/sijek_mobile/.dart_tool/
+SIJEK.Api/sijek_mobile/.flutter-plugins
+SIJEK.Api/sijek_mobile/.flutter-plugins-dependencies
+SIJEK.Api/sijek_mobile/android/.gradle/
+SIJEK.Api/sijek_mobile/android/local.properties

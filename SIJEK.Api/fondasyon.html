@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Fondasyon FBE</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="fondasyon">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Fondasyon FBE</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="administrasyon.html">Administrasyon</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html" class="active">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Fonasyon FBE</h1>
+            <p>Jesyon aktivite fondasyon FBE: asanble jeneral, fòmilè adezyon, parenaj, ak pwosè verbal.</p>
+        </section>
+        <section class="kpis">
+            <div class="kpi"><strong>156</strong><span>Manm total</span></div>
+            <div class="kpi"><strong>42</strong><span>Parenn/Marenn</span></div>
+            <div class="kpi"><strong>28</strong><span>Benefisye</span></div>
+            <div class="kpi"><strong>12</strong><span>Asanble fè</span></div>
+        </section>
+        <section class="grid">
+            <article class="card">
+                <h3>Asanble Jeneral</h3>
+                <p>Konvokasyon ak rezilta asanble jeneral fondasyon an.</p>
+            </article>
+            <article class="card">
+                <h3>Fòmilè Adezyon</h3>
+                <p>Enskripsyon nouvo manm (persòn fizik).</p>
+            </article>
+            <article class="card">
+                <h3>Parenaj</h3>
+                <p>Fòmilè pou marenn ak parenn benefisye yo.</p>
+            </article>
+            <article class="card">
+                <h3>Pwosè Verbal</h3>
+                <p>Dosye ak rezolisyon direksyon egzekitif ak konsèy direksyon.</p>
+            </article>
+        </section>
+
+        <!-- Seksyon 1: Konvokasyon nan Asanble Jeneral -->
+        <section class="card" style="margin-top: 22px;">
+            <h3>1. Konvokasyon nan Asanble Jeneral</h3>
+            <p style="margin-bottom: 14px;">Kreye ak voye konvokasyon pou asanble jeneral fondasyon an.</p>
+            <form class="form">
+                <label>
+                    Tit Asanble
+                    <input type="text" data-assembly-title placeholder="Eg: Asanble Jeneral Triyèl">
+                </label>
+                <label>
+                    Dat ak Lè
+                    <input type="datetime-local" data-assembly-datetime>
+                </label>
+                <label>
+                    Lye
+                    <input type="text" data-assembly-location placeholder="Eg: Sal FBE">
+                </label>
+                <label>
+                    Pwen Lòd
+                    <textarea rows="3" data-assembly-agenda placeholder="Lis pwen ki pral diskite..."></textarea>
+                </label>
+                <label>
+                    Manm kiendeks
+                    <select data-assembly-attendees>
+                        <option value="tout">Tout Manm</option>
+                        <option value="direksyon">Direksyon Egzekitif</option>
+                        <option value="konsèy">Konsèy Direksyon</option>
+                        <option value="manm">Manm Fondasyon</option>
+                    </select>
+                </label>
+                <button class="btn" type="button" data-submit-assembly>Kreye Konvokasyon</button>
+            </form>
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Istorik Asanble Jeneral</div>
+                    <div class="user-sub" data-assembly-list>Chaje istorik asanble yo...</div>
+                </div>
+            </div>
+            <p class="footer" data-assembly-status></p>
+        </section>
+
+        <!-- Seksyon 2: Fòmilè Adezyon (Persòn Fizik) -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>2. Fòmilè Adezyon (Persòn Fizik)</h3>
+            <p style="margin-bottom: 14px;">Enskripsyon nouvo manm nan fondasyon an.</p>
+            <form class="form">
+                <label>
+                    Non Konplè
+                    <input type="text" data-member-fullname placeholder="Eg: Jean Pierre">
+                </label>
+                <label>
+                    Dat Nesans
+                    <input type="date" data-member-birthdate>
+                </label>
+                <label>
+                    Lye Nesans
+                    <input type="text" data-member-birthplace placeholder="Eg: Pòtoprens">
+                </label>
+                <label>
+                    Nimewo Kat Idantite
+                    <input type="text" data-member-id-number placeholder="Eg: 001-888-999-5">
+                </label>
+                <label>
+                    Adres
+                    <input type="text" data-member-address placeholder="Eg: Delmas 33, Pòtoprens">
+                </label>
+                <label>
+                    Telefòn
+                    <input type="text" data-member-phone placeholder="Eg: 50937000000">
+                </label>
+                <label>
+                    Imèl
+                    <input type="email" data-member-email placeholder="Eg: jean@email.ht">
+                </label>
+                <label>
+                    Tip Manm
+                    <select data-member-type>
+                        <option value="">Chwazi tip</option>
+                        <option value="aktiv">Manm Aktif</option>
+                        <option value="onè">Manm Onorè</option>
+                        <option value="patron">Manm Patron</option>
+                        <option value="korespondan">Manm Korespondan</option>
+                    </select>
+                </label>
+                <label>
+                    Montan Kontribisyon Anyèl
+                    <input type="number" step="0.01" min="0" data-member-contribution placeholder="Eg: 5000">
+                </label>
+                <button class="btn" type="button" data-submit-member>Enskri Manm</button>
+            </form>
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/foundation/members?format=xlsx" data-filename="rapo_manm.xlsx">Lis Manm XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/foundation/members?format=pdf" data-filename="rapo_manm.pdf">Lis Manm PDF</button>
+            </div>
+            <p class="footer" data-member-status></p>
+        </section>
+
+        <!-- Seksyon 3: Fòmilè Parenaj (Marenn, Parenn) -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>3. Fòmilè Parenaj (Marenn, Parenn)</h3>
+            <p style="margin-bottom: 14px;">Enskripsyon parenn oswa marenn pou benefisye fondasyon an.</p>
+            <form class="form">
+                <fieldset class="subform">
+                    <legend>Enfòmasyon Parenn/Marenn</legend>
+                    <label>
+                        Non Konplè
+                        <input type="text" data-sponsor-fullname placeholder="Eg: Marie Noel">
+                    </label>
+                    <label>
+                        Relasyon
+                        <select data-sponsor-relation>
+                            <option value="">Chwazi relasyon</option>
+                            <option value="parenn">Parenn</option>
+                            <option value="marenn">Marenn</option>
+                            <option value="patron">Patron</option>
+                            <option value="zanmi">Zanmi</option>
+                            <option value="lòt">Lòt</option>
+                        </select>
+                    </label>
+                    <label>
+                        Telefòn
+                        <input type="text" data-sponsor-phone placeholder="Eg: 50937000000">
+                    </label>
+                    <label>
+                        Imèl
+                        <input type="email" data-sponsor-email placeholder="Eg: marie@email.ht">
+                    </label>
+                    <label>
+                        Adres
+                        <input type="text" data-sponsor-address placeholder="Eg: Pétionville">
+                    </label>
+                </fieldset>
+                <fieldset class="subform">
+                    <legend>Enfòmasyon Benefisye</legend>
+                    <label>
+                        Non Benefisye
+                        <input type="text" data-beneficiary-name placeholder="Eg: Jonas Pierre">
+                    </label>
+                    <label>
+                        Relasyon ak Benefisye
+                        <select data-beneficiary-relation>
+                            <option value="">Chwazi relasyon</option>
+                            <option value="fanmi">Fanmi</option>
+                            <option value="vwa">Vwazen</option>
+                            <option value="konè">Konè</option>
+                            <option value="lòt">Lòt</option>
+                        </select>
+                    </label>
+                </fieldset>
+                <button class="btn" type="button" data-submit-sponsor>Ajoute Parenn/Marenn</button>
+            </form>
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/foundation/sponsors?format=xlsx" data-filename="rapo_parenn.xlsx">Lis Parenn XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/foundation/sponsors?format=pdf" data-filename="rapo_parenn.pdf">Lis Parenn PDF</button>
+            </div>
+            <p class="footer" data-sponsor-status></p>
+        </section>
+
+        <!-- Seksyon 4: Modèl Pwofòma -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>4. Modèl Pwofòma</h3>
+            <p style="margin-bottom: 14px;">Jenere modèl pwofòma pou manm ak parenn fondasyon an.</p>
+            <form class="form">
+                <label>
+                    Chwazi Tip Pwofòma
+                    <select data-profile-type>
+                        <option value="">Chwazi kalite</option>
+                        <option value="manm">Pwofòma Manm</option>
+                        <option value="parenn">Pwofòma Parenn/Marenn</option>
+                        <option value="benefisye">Pwofòma Benefisye</option>
+                        <option value="direktè">Pwofòma Direktè</option>
+                    </select>
+                </label>
+                <label>
+                    Non moun nan pwofòma
+                    <input type="text" data-profile-name placeholder="Eg: Jean Pierre">
+                </label>
+                <label>
+                    Tit/Posisyon
+                    <input type="text" data-profile-title placeholder="Eg: Manm Aktif">
+                </label>
+                <button class="btn" type="button" data-generate-profile>Jenere Pwofòma</button>
+            </form>
+            <p class="footer" data-profile-status></p>
+        </section>
+
+        <!-- Seksyon 5: Pwosèvèbal (Direksyon Egzekitif) -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>5. Pwosèvèbal (Direksyon Egzekitif)</h3>
+            <p style="margin-bottom: 14px;">Kreye ak konsève pwosè verbal reyinyon direksyon egzekitif la.</p>
+            <form class="form">
+                <label>
+                    Tit Reyinyon
+                    <input type="text" data-pv-exec-title placeholder="Eg: Reyinyon Direksyon Egzekitif - Jan 2024">
+                </label>
+                <label>
+                    Dat Reyinyon
+                    <input type="date" data-pv-exec-date>
+                </label>
+                <label>
+                    Lye
+                    <input type="text" data-pv-exec-location placeholder="Eg: Biwo FBE">
+                </label>
+                <label>
+                    Patisipan
+                    <textarea rows="2" data-pv-exec-attendees placeholder="Lis patisipan..."></textarea>
+                </label>
+                <label>
+                    Pwen Diskisyon
+                    <textarea rows="3" data-pv-exec-agenda placeholder="Pwen ki te diskite..."></textarea>
+                </label>
+                <label>
+                    Dezisyon Pran
+                    <textarea rows="3" data-pv-exec-decisions placeholder="Lis dezisyon ki te pran..."></textarea>
+                </label>
+                <button class="btn" type="button" data-submit-pv-exec>Kreye Pwosèvèbal</button>
+            </form>
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Pwovèbal Direksyon Egzekitif</div>
+                    <div class="user-sub" data-pv-exec-list>Chaje pwosèvèbal yo...</div>
+                </div>
+            </div>
+            <p class="footer" data-pv-exec-status></p>
+        </section>
+
+        <!-- Seksyon 6: Pwosèvèbal (Konsèy Direksyon) -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>6. Pwosèvèbal (Konsèy Direksyon)</h3>
+            <p style="margin-bottom: 14px;">Kreye ak konsève pwosè verbal reyinyon konsèy direksyon an.</p>
+            <form class="form">
+                <label>
+                    Tit Reyinyon
+                    <input type="text" data-pv-board-title placeholder="Eg: Reyinyon Konsèy Direksyon - Mas 2024">
+                </label>
+                <label>
+                    Dat Reyinyon
+                    <input type="date" data-pv-board-date>
+                </label>
+                <label>
+                    Lye
+                    <input type="text" data-pv-board-location placeholder="Eg: Sal Konferans">
+                </label>
+                <label>
+                    Prezidans
+                    <input type="text" data-pv-board-president placeholder="Eg: Direte Jeneral">
+                </label>
+                <label>
+                    Patisipan
+                    <textarea rows="2" data-pv-board-attendees placeholder="Lis manm konsèy ki te prezan..."></textarea>
+                </label>
+                <label>
+                    Pwen Diskisyon
+                    <textarea rows="3" data-pv-board-agenda placeholder="Pwen ki te diskite..."></textarea>
+                </label>
+                <label>
+                    Dezisyon ak Rezolisyon
+                    <textarea rows="3" data-pv-board-decisions placeholder="Lis dezisyon ak rezolisyon..."></textarea>
+                </label>
+                <button class="btn" type="button" data-submit-pv-board>Kreye Pwosèvèbal</button>
+            </form>
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/foundation/pv_board?format=xlsx" data-filename="rapo_pv_konsèy.xlsx">Lis PV Konsèy XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/foundation/pv_board?format=pdf" data-filename="rapo_pv_konsèy.pdf">Lis PV Konsèy PDF</button>
+            </div>
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Pwovèbal Konsèy Direksyon</div>
+                    <div class="user-sub" data-pv-board-list>Chaje pwosèvèbal yo...</div>
+                </div>
+            </div>
+            <p class="footer" data-pv-board-status></p>
+        </section>
+
+        <!-- Seksyon 7: Fòmilè Parenaj Benefisye Yo -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>7. Fòmilè Parenaj Benefisye Yo</h3>
+            <p style="margin-bottom: 14px;">Jesyon parenaj ant benefisye ak parenn/marenn yo.</p>
+            <form class="form">
+                <label>
+                    Non Benefisye
+                    <input type="text" data-beneficiary-fullname placeholder="Eg: Pierre Jean">
+                </label>
+                <label>
+                    Dat Nesans
+                    <input type="date" data-beneficiary-birthdate>
+                </label>
+                <label>
+                    Adres
+                    <input type="text" data-beneficiary-address placeholder="Eg: Cabaret">
+                </label>
+                <label>
+                    Lekòl/Kou
+                    <input type="text" data-beneficiary-school placeholder="Eg: Lekeoj">
+                </label>
+                <label>
+                    Nivo
+                    <select data-beneficiary-level>
+                        <option value="">Chwazi nivo</option>
+                        <option value="maternel">Maternel</option>
+                        <option value="primè">Primè</option>
+                        <option value="segondè">Segondè</option>
+                        <option value="inivèsite">Inivèsite</option>
+                    </select>
+                </label>
+                <label>
+                    Non Parenn/Marenn
+                    <input type="text" data-sponsor-name placeholder="Eg: Marie Noel">
+                </label>
+                <label>
+                    Telefòn Parenn
+                    <input type="text" data-sponsor-phone-contact placeholder="Eg: 50937000000">
+                </label>
+                <label>
+                    Kantite Sipò Monetè
+                    <input type="number" step="0.01" min="0" data-sponsor-amount placeholder="Eg: 5000">
+                </label>
+                <label>
+                    Tip Sipò
+                    <select data-sponsor-support-type>
+                        <option value="">Chwazi tip</option>
+                        <option value="edikasyon">Edikasyon</option>
+                        <option value="sante">Sante</option>
+                        <option value="lojman">Lojman</option>
+                        <option value="alimantasyon">Alimantasyon</option>
+                        <option value="lòt">Lòt</option>
+                    </select>
+                </label>
+                <button class="btn" type="button" data-submit-beneficiary-sponsor>Ajoute Benefisye</button>
+            </form>
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/foundation/beneficiaries?format=xlsx" data-filename="rapo_benefisye.xlsx">Lis Benefisye XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/foundation/beneficiaries?format=pdf" data-filename="rapo_benefisye.pdf">Lis Benefisye PDF</button>
+            </div>
+            <p class="footer" data-beneficiary-status></p>
+        </section>
+
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

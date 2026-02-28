@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Kliyan</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="kliyan">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Kliyan</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html" class="active">Kliyan</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Espas Kliyan</h1>
+            <p>Swiv kredi ou, resevwa rapel otomatik, epi konnen konbyen ou dwe peye jodi a.</p>
+        </section>
+        <section class="card" style="margin-top: 22px;">
+            <h3>Chaje dosye kredi mwen</h3>
+            <form class="form">
+                <label>
+                    Kòd kliyan
+                    <input type="text" name="clientCode" placeholder="Auto soti nan kont kliyan an" data-client-code>
+                </label>
+                <label>
+                    Penalite pa jou reta
+                    <input type="number" step="0.01" min="0" value="75" data-penalty-per-day>
+                </label>
+                <button type="button" class="btn" data-client-load>Chaje rapò kliyan</button>
+            </form>
+            <p class="footer" data-client-status></p>
+        </section>
+        <section class="kpis" data-client-kpis>
+            <div class="kpi"><strong data-kpi-balance>-</strong><span>Balans ki rete</span></div>
+            <div class="kpi"><strong data-kpi-due-days>-</strong><span>Jou avan pwochen peman</span></div>
+            <div class="kpi"><strong data-kpi-penalty>-</strong><span>Penalite reta</span></div>
+            <div class="kpi"><strong data-kpi-pay-today>-</strong><span>Ou peye jodi a</span></div>
+        </section>
+        <section class="grid" data-client-reports>
+            <article class="card">
+                <h3>Detay kredi</h3>
+                <p data-client-credit-detail>Chaje yon dosye kliyan pou wè detay kredi a.</p>
+            </article>
+            <article class="card">
+                <h3>Rapel otomatik</h3>
+                <p data-client-reminder>Pa gen rapel kounye a.</p>
+            </article>
+            <article class="card">
+                <h3>Rapò penalite</h3>
+                <p data-client-penalty-report>Chajman an ap montre penalite sou reta peman an.</p>
+            </article>
+            <article class="card">
+                <h3>Rapò peman jodi a</h3>
+                <p data-client-today-report>Chajman an ap montre konbyen ou peye jodi a.</p>
+            </article>
+            <article class="card">
+                <h3>Denye peman</h3>
+                <p data-client-last-payment>Pa gen done peman disponib pou kounye a.</p>
+            </article>
+            <article class="card">
+                <h3>Notifikasyon</h3>
+                <p data-client-notify-status>Notifikasyon browser yo poko aktive.</p>
+            </article>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

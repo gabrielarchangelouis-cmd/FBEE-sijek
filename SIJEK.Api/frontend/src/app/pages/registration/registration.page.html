@@ -1,0 +1,264 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">SIJEK</span>
+      <span class="tag">F?m anrejistreman kliyan ak kredi</span>
+    </div>
+    <div class="nav-actions">
+      <a class="ghost" routerLink="/">Ak?y</a>
+      <a class="ghost" routerLink="/clients">Kliyan</a>
+    </div>
+  </header>
+
+  <section class="progress">
+    <div class="step" [class.active]="step() === 0">1</div>
+    <div class="step" [class.active]="step() === 1">2</div>
+    <div class="step" [class.active]="step() === 2">3</div>
+    <div class="step" [class.active]="step() === 3">4</div>
+    <div class="step" [class.active]="step() === 4">5</div>
+    <div class="step" [class.active]="step() === 5">6</div>
+    <div class="step" [class.active]="step() === 6">7</div>
+    <div class="step" [class.active]="step() === 7">8</div>
+    <div class="step" [class.active]="step() === 8">9</div>
+  </section>
+
+  <form class="panel" [formGroup]="form" (ngSubmit)="submit()">
+    <div class="error" *ngIf="error()">{{ error() }}</div>
+    <div class="success" *ngIf="success()">F?m nan anrejistre ak siks?.</div>
+
+    <section *ngIf="step() === 0">
+      <h2>1. Enf?masyon sou pr? a</h2>
+      <div formGroupName="loan" class="grid">
+        <label> No dosye kliyan-an <input type="text" formControlName="clientFileNumber" /></label>
+        <label> No pr? kliyan-an <input type="text" formControlName="loanNumber" /></label>
+        <label> Kantite pr? kliyan an gentan f? <input type="number" formControlName="previousLoanCount" /></label>
+        <label> To enter? <input type="number" formControlName="interestRate" /></label>
+        <label> Tip to enter? <input type="text" formControlName="interestRateType" /></label>
+        <label> Bon kliyan? <select formControlName="isGoodClient"><option value=""></option><option [ngValue]="true">Wi</option><option [ngValue]="false">Non</option></select></label>
+        <label> Konbyen reta? <input type="number" formControlName="lateCount" /></label>
+        <label class="full"> Kantite k?b kliyan-an ap prete-a <input type="number" formControlName="amount" /></label>
+        <label> Montan pr? a <input type="number" formControlName="loanAmount" /></label>
+        <label> Dat pr? a <input type="date" formControlName="loanStartDate" /></label>
+        <label> Dat premye peman <input type="date" formControlName="firstPaymentDate" /></label>
+        <label> Dat fini peye <input type="date" formControlName="loanEndDate" /></label>
+        <label> Dire (mwa) <input type="number" formControlName="durationMonths" /></label>
+        <label> Dire (kenz?n) <input type="number" formControlName="durationFortnights" /></label>
+        <label class="full"> Objektif pr? a <input type="text" formControlName="purpose" /></label>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 1">
+      <h2>2. Enf?masyon sou kliyan an</h2>
+      <div formGroupName="client" class="grid">
+        <label class="full"> Non ak siyati <input type="text" formControlName="fullName" /></label>
+        <label> Telef?n <input type="text" formControlName="phone" /></label>
+        <label> Adr?s <input type="text" formControlName="address" /></label>
+        <label> CIN/NIF <input type="text" formControlName="cinNif" /></label>
+        <label> S?ks <input type="text" formControlName="sex" /></label>
+        <label> Dat nesans <input type="date" formControlName="birthDate" /></label>
+        <label> Kote li f?t <input type="text" formControlName="birthPlace" /></label>
+        <label> Nivo etid <input type="text" formControlName="educationLevel" /></label>
+        <label> Ti non gate'l <input type="text" formControlName="nickname" /></label>
+        <label> Estati matrimonial <input type="text" formControlName="maritalStatus" /></label>
+        <label> Profesyon <input type="text" formControlName="profession" /></label>
+        <label> Kay pa'l? <input type="text" formControlName="homeOwnership" /></label>
+        <label> Seksyon <input type="text" formControlName="section" /></label>
+        <label> Lokalit?/komin <input type="text" formControlName="locality" /></label>
+        <label> Z?n <input type="text" formControlName="zone" /></label>
+        <label> Manman kliyan <input type="text" formControlName="motherName" /></label>
+        <label> Manman vivan? <select formControlName="motherAlive"><option value=""></option><option [ngValue]="true">Wi</option><option [ngValue]="false">Non</option></select></label>
+        <label> Konbyen pitit <input type="number" formControlName="childrenCount" /></label>
+        <label> Konbyen moun sou kont <input type="number" formControlName="dependentsCount" /></label>
+        <label class="full"> Aktivite / kom?s <input type="text" formControlName="businessActivity" /></label>
+        <label> Sekt? aktivite <input type="text" formControlName="businessSector" /></label>
+        <label class="full"> Adr?s aktivite <input type="text" formControlName="businessAddress" /></label>
+        <label> Referans <input type="text" formControlName="referenceName" /></label>
+        <label> Adr?s referans <input type="text" formControlName="referenceAddress" /></label>
+        <label> Telef?n referans <input type="text" formControlName="referencePhone" /></label>
+      </div>
+      <div formGroupName="media" class="grid media-grid">
+        <label>
+          Foto kliyan
+          <input type="file" accept="image/*" capture="user" (change)="onFileSelected($event, 'profilePhotoDataUrl')" />
+        </label>
+        <label>
+          Foto py?s idantite
+          <input type="file" accept="image/*" capture="environment" (change)="onFileSelected($event, 'idPhotoDataUrl')" />
+        </label>
+        <div class="full gps-block">
+          <button type="button" class="outline" (click)="captureGps()">Pran pwen GPS</button>
+          <span>
+            GPS:
+            {{ form.get('media.gpsLatitude')?.value || '-' }},
+            {{ form.get('media.gpsLongitude')?.value || '-' }}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 2">
+      <h2>3. Enf?masyon sou konjwen + deklarasyon</h2>
+      <div formGroupName="spouse" class="grid">
+        <label class="full"> Non mari/madanm <input type="text" formControlName="spouseFullName" /></label>
+        <label> Dat nesans <input type="date" formControlName="spouseBirthDate" /></label>
+        <label> Idantite <input type="text" formControlName="spouseIdNumber" /></label>
+        <label> Kote li f?t <input type="text" formControlName="spouseBirthPlace" /></label>
+        <label> Profesyon <input type="text" formControlName="spouseProfession" /></label>
+        <label> Aktivite <input type="text" formControlName="spouseActivity" /></label>
+        <label> Adr?s <input type="text" formControlName="spouseAddress" /></label>
+        <label> S?ks <input type="text" formControlName="spouseSex" /></label>
+        <label> Depi kil? <input type="text" formControlName="spouseSince" /></label>
+        <label> Telef?n <input type="text" formControlName="spousePhone" /></label>
+        <label class="full checkbox">
+          <input type="checkbox" formControlName="clientDeclarationAccepted" />
+          Mwen s?tifye enf?masyon yo k?r?k.
+        </label>
+        <label> Dat deklarasyon <input type="date" formControlName="clientDeclarationDate" /></label>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 3">
+      <h2>4. F?mil? garanti kredi-a</h2>
+      <div formGroupName="creditExtras" class="table">
+        <div class="row head small-3">
+          <span>Deskripsyon garanti</span>
+          <span>Val? estime</span>
+          <span>Aksyon</span>
+        </div>
+        <div class="row small-3" *ngFor="let item of garanties.controls; let i = index" [formGroup]="item">
+          <input type="text" formControlName="description" />
+          <input type="number" formControlName="estimatedValue" />
+          <button type="button" class="ghost" (click)="removeGarantie(i)">Retire</button>
+        </div>
+        <button type="button" class="outline" (click)="addGarantie()">Ajoute garanti</button>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 4">
+      <h2>5. F?mil? angajman avalize kredi-a</h2>
+      <div formGroupName="creditExtras" class="table">
+        <div class="row head small-3">
+          <span>Non avalize</span>
+          <span>Telef?n</span>
+          <span>Aksyon</span>
+        </div>
+        <div class="row small-3" *ngFor="let item of avaliseurs.controls; let i = index" [formGroup]="item">
+          <input type="text" formControlName="fullName" />
+          <input type="text" formControlName="phone" />
+          <button type="button" class="ghost" (click)="removeAvaliseur(i)">Retire</button>
+        </div>
+        <button type="button" class="outline" (click)="addAvaliseur()">Ajoute avalize</button>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 5">
+      <h2>6. F?mil? pr?v kote kliyan-an rete</h2>
+      <div formGroupName="creditExtras" class="table">
+        <div class="row head small-2">
+          <span>Chemen dokiman / referans</span>
+          <span>Aksyon</span>
+        </div>
+        <div class="row small-2" *ngFor="let item of proofResidences.controls; let i = index" [formGroup]="item">
+          <input type="text" formControlName="documentPath" placeholder="egzanp: resi/lokalite.pdf" />
+          <button type="button" class="ghost" (click)="removeProofResidence(i)">Retire</button>
+        </div>
+        <button type="button" class="outline" (click)="addProofResidence()">Ajoute pr?v</button>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 6">
+      <h2>7. Evalyasyon envant? + maj benefis</h2>
+      <div formGroupName="evaluation">
+        <div class="table">
+          <div class="row head inventory">
+            <span>Atik</span>
+            <span>Pri vann</span>
+            <span>Pri achte</span>
+            <span>Kantite</span>
+            <span>Aksyon</span>
+          </div>
+          <div class="row inventory" *ngFor="let item of inventoryItems.controls; let i = index" [formGroup]="item">
+            <input type="text" formControlName="productName" />
+            <input type="number" formControlName="sellPrice" />
+            <input type="number" formControlName="buyPrice" />
+            <input type="number" formControlName="quantity" />
+            <button type="button" class="ghost" (click)="removeInventoryItem(i)">Retire</button>
+          </div>
+        </div>
+        <button type="button" class="outline" (click)="addInventoryItem()">Ajoute atik</button>
+
+        <div class="grid metrics">
+          <label> Total envant? <input type="number" formControlName="totalInventory" /></label>
+          <label> L?t revni <input type="number" formControlName="otherIncome" /></label>
+          <label> Lajan kach <input type="number" formControlName="cashOnHand" /></label>
+          <label> Depans fanmi <input type="number" formControlName="familyExpenses" /></label>
+          <label> Kont a resevwa <input type="number" formControlName="accountsReceivable" /></label>
+          <label> L?t kont pou peye <input type="number" formControlName="otherDebts" /></label>
+        </div>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 7">
+      <h2>8. Sik vant + analiz</h2>
+      <div formGroupName="evaluation" class="grid metrics">
+        <label> Vant jounalye <input type="number" formControlName="dailySales" /></label>
+        <label> Vant sem?n <input type="number" formControlName="weeklySales" /></label>
+        <label> Vant mansy?l <input type="number" formControlName="monthlySales" /></label>
+      </div>
+
+      <div class="table" formArrayName="salesCycleEntries">
+        <div class="row head small-2">
+          <span>Mwa</span>
+          <span>Montan vant</span>
+        </div>
+        <div class="row small-2" *ngFor="let entry of salesCycleEntries.controls; let i = index" [formGroupName]="i">
+          <span>{{ entry.value.month }}</span>
+          <input type="number" formControlName="amount" />
+        </div>
+      </div>
+
+      <div formGroupName="evaluation" class="grid metrics">
+        <label> Pi gwo vant <input type="number" formControlName="maxSales" /></label>
+        <label> Mwayen vant <input type="number" formControlName="avgSales" /></label>
+        <label> Pi piti vant <input type="number" formControlName="minSales" /></label>
+      </div>
+    </section>
+
+    <section *ngIf="step() === 8">
+      <h2>9. Demand + rek?mandasyon + kontra</h2>
+      <div formGroupName="decision" class="grid">
+        <label> Montan mande <input type="number" formControlName="requestedAmount" /></label>
+        <label> Mwa mande <input type="number" formControlName="requestedMonths" /></label>
+        <label> Kenz?n mande <input type="number" formControlName="requestedFortnights" /></label>
+        <label> Montan pou peye chak mwa <input type="number" formControlName="requestedInstallment" /></label>
+        <label> Desizyon <input type="text" formControlName="decisionStatus" /></label>
+        <label> Rek?mandasyon montan <input type="number" formControlName="recommendedAmount" /></label>
+        <label> Rek?mandasyon mwa <input type="number" formControlName="recommendedMonths" /></label>
+        <label> Rek?mandasyon echeyans <input type="number" formControlName="recommendedInstallment" /></label>
+        <label> Dat dek?sman <input type="date" formControlName="disbursementDate" /></label>
+        <label> Chak ki l? peye <input type="text" formControlName="paymentSchedule" /></label>
+        <label class="full"> Remak / Obs?vasyon <textarea rows="3" formControlName="decisionNotes"></textarea></label>
+        <label> Lokal desizyon <input type="text" formControlName="decisionLocation" /></label>
+        <label> Siyati direkt? <input type="text" formControlName="decisionSignatureName" /></label>
+        <label> Dat siyati <input type="date" formControlName="decisionSignatureDate" /></label>
+      </div>
+
+      <div formGroupName="creditExtras" class="grid">
+        <label class="full checkbox">
+          <input type="checkbox" formControlName="contractSigned" />
+          Kontra Rekonesans D?t la siyen
+        </label>
+        <label> Dat kontra <input type="date" formControlName="contractDate" /></label>
+        <label class="full"> Remak sou kontra <textarea rows="3" formControlName="contractNotes"></textarea></label>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" class="ghost" (click)="back()" [disabled]="step() === 0">Retounen</button>
+      <button type="button" class="outline" (click)="next()" [disabled]="step() === totalSteps - 1">Kontinye</button>
+      <button type="submit" class="primary" [disabled]="submitting()">
+        {{ submitting() ? 'Ap voye...' : 'Sove f?m nan' }}
+      </button>
+    </div>
+  </form>
+</div>

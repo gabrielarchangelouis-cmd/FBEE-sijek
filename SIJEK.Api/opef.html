@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Operasyon ak Finans (OPEF)</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="opef">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / OPEF</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="administrasyon.html">Administrasyon</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="opef.html" class="active">OPEF</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Operasyon ak Finans (OPEF)</h1>
+            <p>Jesyon operasyon finansye, rapò kredi, swivi jounalye, jesyon pòtfèy, ak rapò kouran.</p>
+        </section>
+        <section class="kpis">
+            <div class="kpi"><strong>3,500</strong><span>Dosye kredi aktif</span></div>
+            <div class="kpi"><strong>92%</strong><span>To rekiperasyon</span></div>
+            <div class="kpi"><strong>4.8%</strong><span>NPL</span></div>
+            <div class="kpi"><strong>45M</strong><span>Total Pòtfèy</span></div>
+        </section>
+
+        <!-- Seksyon 1: Administrasyon Kredi a ak Rapò Yo -->
+        <section class="card" style="margin-top: 22px;">
+            <h3>1. Administrasyon Kredi a ak Rapò Yo</h3>
+            <p style="margin-bottom: 14px;">Jesyon ak swivisman tout operasyon kredi yo, parametraj, ak rapò global.</p>
+            
+            <div class="report-actions">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kredi/konplè?format=xlsx" data-filename="rapo_kredi_konple.xlsx">Rapò Kredi Konplè XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kredi/konplè?format=pdf" data-filename="rapo_kredi_konple.pdf">Rapò Kredi Konplè PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kredi/estati?format=xlsx" data-filename="rapo_estati_kredi.xlsx">Rapò Estati XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kredi/estati?format=pdf" data-filename="rapo_estati_kredi.pdf">Rapò Estati PDF</button>
+            </div>
+            
+            <form class="form" style="margin-top: 16px;">
+                <label>
+                    Sèvi ak Parametraj Kredi
+                    <select data-kredi-param>
+                        <option value="">Chwazi operasyon</option>
+                        <option value="taux">Tauxenterè</option>
+                        <option value="plafon">Plafon Prè</option>
+                        <option value="dure">Dire Maksimòm</option>
+                        <option value="penalite">Penalite Reta</option>
+                        <option value="garanti">Egzigjans Garanti</option>
+                    </select>
+                </label>
+                <button class="btn" type="button" data-update-param=Mete ajou Paramet</button>
+            </form>
+            
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Dokiman Kredi</div>
+                    <div class="user-sub">Dosye prè, kontra, ak dokiman sipò</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Estati Kredi</div>
+                    <div class="user-sub">Apwouve, Dekèse, Aktif, An Reta, Ramble</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Apwobasyon Jeraki</div>
+                    <div class="user-sub">Nivo apwobasyon: Ajans, Branch, Sje</div>
+                </div>
+            </div>
+            <p class="footer" data-kredi-status></p>
+        </section>
+
+        <!-- Seksyon 2: Rapò Swivi Jounalye Yo -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>2. Rapò Swivi Jounalye Yo</h3>
+            <p style="margin-bottom: 14px;">Rapò jounalye sou operasyon finansye Chak Jou: entrada, sòti, balans.</p>
+            
+            <div class="admin-client-actions" style="margin-bottom: 12px;">
+                <label>
+                    Soti
+                    <input type="date" data-jounalye-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-jounalye-to>
+                </label>
+                <button class="btn btn-soft" type="button" data-jounalye-generate>Jenere Rapò</button>
+            </div>
+            
+            <div class="report-actions">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/jounalye/konplè?format=xlsx" data-filename="rapo_jounalye.xlsx">Telechaje XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/jounalye/konplè?format=pdf" data-filename="rapo_jounalye.pdf">Telechaje PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/jounalye/resime?format=xlsx" data-filename="rapo_jounalye_resime.xlsx">Resime XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/jounalye/resime?format=pdf" data-filename="rapo_jounalye_resime.pdf">Resime PDF</button>
+            </div>
+            
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Flux Entrant</div>
+                    <div class="user-sub">Resepsyon peman, depo, ak lòt entrada</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Flux Sòti</div>
+                    <div class="user-sub">Debousman, transfè, ak pemanbay</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Balans Jounalye</div>
+                    <div class="user-sub">Balans kanè, bank, ak kasy</div>
+                </div>
+            </div>
+            <p class="footer" data-jounalye-status></p>
+        </section>
+
+        <!-- Seksyon 3: Rapò Jesyon Pòtfèy (PF) Kredi a -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>3. Rapò Jesyon Pòtfèy (PF) Kredi a</h3>
+            <p style="margin-bottom: 14px;">Analiz ak rapò detaye sou pòtfèy kredi a: risk, rannman, ak kvalite.</p>
+            
+            <div class="report-actions">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/portefèy/rapò?format=xlsx" data-filename="rapo_portefèy.xlsx">Rapò Pòtfèy XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/portefèy/rapò?format=pdf" data-filename="rapo_portefèy.pdf">Rapò Pòtfèy PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/portefèy/risk?format=xlsx" data-filename="rapo_risk.xlsx">Analiz Risk XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/portefèy/risk?format=pdf" data-filename="rapo_risk.pdf">Analiz Risk PDF</button>
+            </div>
+            
+            <form class="form" style="margin-top: 16px;">
+                <label>
+                    Chwazi Peryòd
+                    <select data-portefèy-peryod>
+                        <option value="">Chwazi peryòd</option>
+                        <option value="mwa">Mwa Pas la</option>
+                        <option value="trimès">Trimès Pas la</option>
+                        <option value="ane">Ane Pas la</option>
+                        <option value="tout">Tout Tan</option>
+                    </select>
+                </label>
+                <label>
+                    Tipe Pòtfèy
+                    <select data-portefèy-tipe>
+                        <option value="">Chwazi tip</option>
+                        <option value="mikrokredi">Mikrokredi</option>
+                        <option value="kredi_agrikol">Kredi Agrikòl</option>
+                        <option value="kredi_komèsyal">Kredi Komèsyal</option>
+                        <option value="kredi_pèsonèl">Kredi Pèsònèl</option>
+                        <option value="tout">Tout Pòtfèy</option>
+                    </select>
+                </label>
+                <button class="btn" type="button" data-portefèy-analiz>Fè Analiz</button>
+            </form>
+            
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Kantite Prè</div>
+                    <div class="user-sub" data-pf-kantite-pre>Chaje...</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Montan Total Pòtfèy</div>
+                    <div class="user-sub" data-pf-montan-total>Chaje...</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Pousantaj Reta (>30 jou)</div>
+                    <div class="user-sub" data-pf-reta>Chaje...</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Rannman Pòtfèy (ROA)</div>
+                    <div class="user-sub" data-pf-roa>Chaje...</div>
+                </div>
+            </div>
+            <p class="footer" data-portefèy-status></p>
+        </section>
+
+        <!-- Seksyon 4: Rapò Jesyon Kouran Yo -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>4. Rapò Jesyon Kouran Yo</h3>
+            <p style="margin-bottom: 14px;">Jesyon ak rapò kont kouran: bilay, move, ak jere.</p>
+            
+            <div class="report-actions">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/bilay?format=xlsx" data-filename="rapo_bilay.xlsx">Rapò Bilay XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/bilay?format=pdf" data-filename="rapo_bilay.pdf">Rapò Bilay PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/move?format=xlsx" data-filename="rapo_move.xlsx">Rapò Move XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/move?format=pdf" data-filename="rapo_move.pdf">Rapò Move PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/jere?format=xlsx" data-filename="rapo_jere.xlsx">Rapò Jere XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/jere?format=pdf" data-filename="rapo_jere.pdf">Rapò Jere PDF</button>
+            </div>
+            
+            <form class="form" style="margin-top: 16px;">
+                <label>
+                    Non Kont Kouran
+                    <input type="text" data-kouran-non placeholder="Eg: Kouran Prensipal">
+                </label>
+                <label>
+                    Tip Operasyon
+                    <select data-kouran-tipe>
+                        <option value="">Chwazi tip</option>
+                        <option value="depo">Depo</option>
+                        <option value="retrè">Retrè</option>
+                        <option value="transfè">Transfè</option>
+                        <option value="peman">Peman</option>
+                    </select>
+                </label>
+                <label>
+                    Montan
+                    <input type="number" step="0.01" min="0" data-kouran-montan placeholder="Eg: 10000">
+                </label>
+                <button class="btn" type="button" data-kouran-ajoute=Ajoute Operasyon</button>
+            </form>
+            
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Kont Bilay</div>
+                    <div class="user-sub">Kont kouran ki nan balans pozitif</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Kont Move</div>
+                    <div class="user-sub">Kont kouran ki nan balans negatif</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Kont Jere</div>
+                    <div class="user-sub">Kont kouran ki bezwen swivisman espesyal</div>
+                </div>
+            </div>
+            <p class="footer" data-kouran-status></p>
+        </section>
+
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

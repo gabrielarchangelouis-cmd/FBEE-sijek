@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+.workbook-btn[disabled] {
+  opacity: 0.7;
+  cursor: not-allowed;
+}

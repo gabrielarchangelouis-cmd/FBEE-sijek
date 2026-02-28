@@ -1,0 +1,378 @@
+﻿<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Ajan</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="ajan">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Ajan</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html" class="active">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Espas Ajan</h1>
+            <p>Ajan gen akse ak anrejistreman kliyan ak fomile kredi gwoup/asosyatif.</p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Denye Draft Yo</h3>
+                <button class="btn btn-soft" type="button" data-registration-drafts-refresh>Rafrechi</button>
+            </div>
+            <div class="users-list" data-registration-drafts-list></div>
+            <p class="footer" data-registration-drafts-status></p>
+        </section>
+
+        <section class="card" style="margin-top: 22px;">
+            <h3>Fomil Anrejistre Kliyan</h3>
+            <p style="margin-bottom: 14px;">Ranpli enfomasyon debaz kliyan an pou kreye dosye kredi a.</p>
+            <form class="form" data-registration-form>
+                <div class="admin-form-grid">
+                    <label>
+                        KOd kliyan dosye aktyel
+                        <input type="text" data-registration-client-code-display placeholder="Ap pare apre premye save..." readonly>
+                    </label>
+                    <label>
+                        Chaje dosye pa KOd kliyan
+                        <input type="text" data-registration-load-code placeholder="Eg: FBEE-F-017601-0001">
+                    </label>
+                </div>
+                <div class="report-actions">
+                    <button class="btn btn-soft" type="button" data-registration-save-draft>Sove Draft</button>
+                    <button class="btn btn-soft" type="button" data-registration-load-draft>Chaje Dosye</button>
+                </div>
+                <div class="step-head">
+                    <strong data-step-index>Etap 1/6</strong>
+                </div>
+
+                <div class="step-stage" data-step-stage>
+                <fieldset class="subform step-pane active" data-step-pane>
+                    <legend>Enfomasyon Debaz Kliyan</legend>
+                    <label>
+                        Siyati kliyan
+                        <input type="text" name="lastName" placeholder="Eg: JEAN" required>
+                    </label>
+                    <label>
+                        Non kliyan
+                        <input type="text" name="firstName" placeholder="Eg: Marie" required>
+                    </label>
+                    <label>
+                        Dat li fet
+                        <input type="date" name="birthDate" required>
+                    </label>
+                    <label>
+                        Kote li fet
+                        <input type="text" name="birthPlace" placeholder="Eg: Sen Mak">
+                    </label>
+                    <label>
+                        Adres kay kliyan an
+                        <input type="text" name="address" placeholder="Eg: Delmas 33">
+                    </label>
+                    <label>
+                        Adres komes kliyan an
+                        <input type="text" name="businessAddress" placeholder="Eg: N/A">
+                    </label>
+                    <label>
+                        Nimewo dosye
+                        <input type="text" name="clientFileNumber" placeholder="Eg: FBEE-F-0001">
+                    </label>
+                    <label>
+                        Montan pre
+                        <input type="number" step="0.01" min="0" name="amount" placeholder="Eg: 50000" required>
+                    </label>
+                    <label>
+                        Tip kredi
+                        <select name="loanProgramType">
+                            <option value="endividyel">Kredi Endividyel</option>
+                            <option value="gwoup_asosyatif">Kredi Gwoup/Asosyatif</option>
+                        </select>
+                    </label>
+                    <div class="step-controls">
+                        <button class="btn" type="button" data-step-next>Swivan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="subform step-pane" data-step-pane>
+                    <legend>Kontinyite Fomil e Garanti Kredi A</legend>
+                    <label>
+                        Nimewo pre
+                        <input type="text" name="loanNumber" placeholder="Eg: PRE-2026-001">
+                    </label>
+                    <label>
+                        Konbyen pre deja
+                        <input type="number" min="0" step="1" name="previousLoanCount" placeholder="Eg: 1">
+                    </label>
+                    <label>
+                        To entere (%)
+                        <input type="number" min="0" step="0.01" name="interestRate" placeholder="Eg: 2.5">
+                    </label>
+                    <label>
+                        Tip to entere
+                        <select name="interestRateType">
+                            <option value="">Chwazi</option>
+                            <option value="Fiks">Fiks</option>
+                            <option value="Varyab">Varyab</option>
+                        </select>
+                    </label>
+                    <label>
+                        Dat dekesman
+                        <input type="date" name="loanStartDate">
+                    </label>
+                    <label>
+                        Premye dat peman
+                        <input type="date" name="firstPaymentDate">
+                    </label>
+                    <label>
+                        Dat fen pre
+                        <input type="date" name="loanEndDate">
+                    </label>
+                    <label>
+                        Dire (mwa)
+                        <input type="number" min="0" step="1" name="durationMonths" placeholder="Eg: 12">
+                    </label>
+                    <label>
+                        Obje pre a
+                        <input type="text" name="purpose" placeholder="Eg: Aktivite komes">
+                    </label>
+                    <label>
+                        Non gwoup/oswa asosyasyon
+                        <input type="text" name="groupName" placeholder="Eg: Asosyasyon Peyizan Delmas">
+                    </label>
+                    <label>
+                        Responsab gwoup la
+                        <input type="text" name="groupLeader" placeholder="Eg: Jean Baptiste">
+                    </label>
+                    <label>
+                        Kantite manm nan gwoup la
+                        <input type="number" min="1" step="1" name="groupMemberCount" placeholder="Eg: 12">
+                    </label>
+                    <label>
+                        Deskripsyon garanti
+                        <input type="text" name="guaranteeDescription" placeholder="Eg: Moto + ekipman">
+                    </label>
+                    <label>
+                        Vale garanti
+                        <input type="number" min="0" step="0.01" name="guaranteeEstimatedValue" placeholder="Eg: 75000">
+                    </label>
+                    <label>
+                        Non avalize
+                        <input type="text" name="coSignerName" placeholder="Eg: Jean Paul">
+                    </label>
+                    <label>
+                        Telefon avalize
+                        <input type="text" name="coSignerPhone" placeholder="Eg: 50937000000">
+                    </label>
+                    <label>
+                        Referans prev adres (dokiman)
+                        <input type="text" name="proofResidencePath" placeholder="Eg: Fichye/URL oubyen deskripsyon">
+                    </label>
+                    <div class="step-controls">
+                        <button class="btn btn-soft" type="button" data-step-prev>Retounen</button>
+                        <button class="btn" type="button" data-step-next>Swivan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="subform step-pane" data-step-pane>
+                    <legend>Fomil Angajman Avalize Kredi - A</legend>
+                    <label>
+                        Non avalize (2)
+                        <input type="text" name="coSigner2Name" placeholder="Eg: Marie Noel">
+                    </label>
+                    <label>
+                        Telefon avalize (2)
+                        <input type="text" name="coSigner2Phone" placeholder="Eg: 50938000000">
+                    </label>
+                    <label>
+                        Adres avalize
+                        <input type="text" name="coSignerAddress" placeholder="Eg: Delmas 75">
+                    </label>
+                    <label>
+                        CIN/NIF avalize
+                        <input type="text" name="coSignerIdNumber" placeholder="Eg: 000-000-000-0">
+                    </label>
+                    <div class="step-controls">
+                        <button class="btn btn-soft" type="button" data-step-prev>Retounen</button>
+                        <button class="btn" type="button" data-step-next>Swivan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="subform step-pane" data-step-pane>
+                    <legend>Fomil Enfomasyon sou Kliyan an ak Kredi li (Evalyasyon)</legend>
+                    <label>
+                        Vant pa jou
+                        <input type="number" min="0" step="0.01" name="dailySales" placeholder="Eg: 2500">
+                    </label>
+                    <label>
+                        Vant pa semenn
+                        <input type="number" min="0" step="0.01" name="weeklySales" placeholder="Eg: 15000">
+                    </label>
+                    <label>
+                        Vant pa mwa
+                        <input type="number" min="0" step="0.01" name="monthlySales" placeholder="Eg: 60000">
+                    </label>
+                    <label>
+                        Lot revni
+                        <input type="number" min="0" step="0.01" name="otherIncome" placeholder="Eg: 5000">
+                    </label>
+                    <label>
+                        Depans fanmi
+                        <input type="number" min="0" step="0.01" name="familyExpenses" placeholder="Eg: 12000">
+                    </label>
+                    <label>
+                        Total stok
+                        <input type="number" min="0" step="0.01" name="totalInventory" placeholder="Eg: 35000">
+                    </label>
+                    <label>
+                        Lajan cash
+                        <input type="number" min="0" step="0.01" name="cashOnHand" placeholder="Eg: 8000">
+                    </label>
+                    <label>
+                        Det kliyan dwe ou
+                        <input type="number" min="0" step="0.01" name="accountsReceivable" placeholder="Eg: 4500">
+                    </label>
+                    <label>
+                        Lot det
+                        <input type="number" min="0" step="0.01" name="otherDebts" placeholder="Eg: 3000">
+                    </label>
+                    <div class="step-controls">
+                        <button class="btn btn-soft" type="button" data-step-prev>Retounen</button>
+                        <button class="btn" type="button" data-step-next>Swivan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="subform step-pane" data-step-pane>
+                    <legend>Fomil Prev Kote Kliyan an Rete</legend>
+                    <label>
+                        Prev adrese (dokiman/URL)
+                        <input type="text" name="proofResidencePath2" placeholder="Eg: photo-adres.jpg oswa lyen">
+                    </label>
+                    <label>
+                        Detay kote kliyan rete
+                        <input type="text" name="proofResidenceNotes" placeholder="Eg: Bwat 12, Ruelle Bwa Kayiman">
+                    </label>
+                    <div class="step-controls">
+                        <button class="btn btn-soft" type="button" data-step-prev>Retounen</button>
+                        <button class="btn" type="button" data-step-next>Swivan</button>
+                    </div>
+                </fieldset>
+
+                <fieldset class="subform step-pane" data-step-pane>
+                    <legend>Kontra Rekonesans Det</legend>
+                    <label>
+                        Kote siyati
+                        <input type="text" name="decisionLocation" placeholder="Eg: Potoprens">
+                    </label>
+                    <label>
+                        Non siyate (kliyan/oswa ajan)
+                        <input type="text" name="decisionSignatureName" placeholder="Eg: Jean Pierre">
+                    </label>
+                    <label>
+                        Dat siyati
+                        <input type="date" name="decisionSignatureDate">
+                    </label>
+                    <label>
+                        Dat kontra
+                        <input type="date" name="contractDate">
+                    </label>
+                    <label>
+                        Modalite peman
+                        <input type="text" name="paymentSchedule" placeholder="Eg: Chak fen mwa">
+                    </label>
+                    <label>
+                        Not kontra
+                        <input type="text" name="contractNotes" placeholder="Eg: Peman sou 12 mwa">
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" name="clientDeclarationAccepted">
+                        Kliyan an deklare li dakor ak kondisyon yo
+                    </label>
+                    <label class="check-row">
+                        <input type="checkbox" name="contractSigned">
+                        Kontra a deja siyen
+                    </label>
+                    <label>
+                        Foto kliyan
+                        <input type="file" name="profilePhoto" accept="image/*" capture="user">
+                    </label>
+                    <label>
+                        Foto pyes idantite
+                        <input type="file" name="idPhoto" accept="image/*" capture="environment">
+                    </label>
+                    <div class="gps-row">
+                        <button class="btn" type="button" data-get-gps>Pran pwen GPS</button>
+                        <span data-gps-status class="footer">GPS poko pran.</span>
+                    </div>
+                    <input type="hidden" name="gpsLatitude">
+                    <input type="hidden" name="gpsLongitude">
+                    <div class="step-controls">
+                        <button class="btn btn-soft" type="button" data-step-prev>Retounen</button>
+                        <button class="btn" type="submit">Anrejistre kliyan</button>
+                    </div>
+                </fieldset>
+                </div>
+            </form>
+            <p class="footer" data-registration-status></p>
+        </section>
+
+        <section class="card" style="margin-top: 16px;">
+            <h3>Fomile Kredi Gwoup - Enprime</h3>
+            <p style="margin-bottom: 12px;">
+                Antre ID dosye kredi a pou jenere fomile gwoup yo (preview oswa telechajman PDF).
+            </p>
+            <div class="admin-form-print">
+                <label>
+                    ID Dosye Kredi (creditRequestId)
+                    <input type="number" min="1" step="1" data-admin-form-credit-request-id placeholder="Eg: 125">
+                </label>
+                <div class="admin-form-grid">
+                    <label>Oganizasyon
+                        <input type="text" data-admin-form-field="organizationName" placeholder="Eg: FBEE">
+                    </label>
+                    <label>Legliz
+                        <input type="text" data-admin-form-field="churchName" placeholder="Eg: Legliz Delmas">
+                    </label>
+                    <label>Reprezantan
+                        <input type="text" data-admin-form-field="representativeName" placeholder="Eg: Ajan Kredi">
+                    </label>
+                    <label>Tit reprezantan
+                        <input type="text" data-admin-form-field="representativeTitle" placeholder="Eg: Ajan Kredi">
+                    </label>
+                    <label>Temwen 1
+                        <input type="text" data-admin-form-field="witnessOne" placeholder="Eg: Temwen 1">
+                    </label>
+                    <label>Temwen 2
+                        <input type="text" data-admin-form-field="witnessTwo" placeholder="Eg: Temwen 2">
+                    </label>
+                </div>
+                <label>Deklarasyon (opsyonel)
+                    <textarea rows="3" data-admin-form-field="customDeclaration" placeholder="Ekri deklarasyon spesifik la..."></textarea>
+                </label>
+                <div class="report-actions" style="margin-top: 10px;">
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="avalize" data-form-action="preview">Preview Avalize</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="avalize" data-form-action="download">Telechaje Avalize</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="dekesman" data-form-action="preview">Preview Dekesman</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="dekesman" data-form-action="download">Telechaje Dekesman</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="garanti" data-form-action="preview">Preview Garanti</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="garanti" data-form-action="download">Telechaje Garanti</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="otorizasyon" data-form-action="preview">Preview Otorizasyon</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="otorizasyon" data-form-action="download">Telechaje Otorizasyon</button>
+                </div>
+            </div>
+            <p class="footer" data-admin-form-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>

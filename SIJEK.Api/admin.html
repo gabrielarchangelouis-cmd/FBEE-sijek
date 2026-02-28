@@ -1,0 +1,238 @@
+﻿<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Admin</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="admin">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Admin</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html" class="active">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Panel Admin</h1>
+            <p>KontwÃ²l itilizatÃ¨, politik kredi, ak rapÃ² global sistÃ¨m nan.</p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Notifikasyon Senkronizasyon Ajan yo</h3>
+            </div>
+            <div class="users-list" data-registration-feed-list></div>
+            <p class="footer" data-registration-feed-status></p>
+        </section>
+        <section class="kpis">
+            <div class="kpi"><strong>48</strong><span>Branch aktif</span></div>
+            <div class="kpi"><strong>126</strong><span>Itilizate total</span></div>
+            <div class="kpi"><strong>3,500</strong><span>Dosye kredi</span></div>
+            <div class="kpi"><strong>92%</strong><span>To rekiperasyon</span></div>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Dashboard Ajan: Nouvo Kliyan Anrejistre</h3>
+                <button class="btn btn-soft" type="button" data-admin-dashboard-load>Rafrechi Grafik</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Soti
+                    <input type="date" data-admin-dashboard-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-admin-dashboard-to>
+                </label>
+            </div>
+            <canvas data-admin-agent-chart height="220" style="margin-top: 12px; width: 100%;"></canvas>
+            <div class="users-list" data-admin-agent-latest style="margin-top: 12px;"></div>
+            <p class="footer" data-admin-dashboard-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <h3>Telechaje Dokiman Anrejistreman Kliyan</h3>
+            <p style="margin-bottom: 12px;">
+                Rapo sa yo genyen done kliyan ajan yo anrejistre, garanti, avalize, ak lot enfomasyon dosye.
+            </p>
+            <div class="report-actions">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=xlsx" data-filename="rapo_anrejistreman_konple.xlsx">Telechaje XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=pdf" data-filename="rapo_anrejistreman_konple.pdf">Telechaje PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=xlsx" data-filename="rapo_ajan_teren.xlsx">Rapo ajan teren XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=pdf" data-filename="rapo_ajan_teren.pdf">Rapo ajan teren PDF</button>
+            </div>
+            <p class="footer" data-report-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <h3>Fomile PDF Ranpli pa Dosye</h3>
+            <p style="margin-bottom: 12px;">
+                Antre ID dosye kredi a, personnalize chan ou vle yo, epi fe preview oswa telechaje.
+            </p>
+            <div class="admin-form-print">
+                <label>
+                    ID Dosye Kredi (creditRequestId)
+                    <input type="number" min="1" step="1" data-admin-form-credit-request-id placeholder="Eg: 125">
+                </label>
+                <div class="admin-form-grid">
+                    <label>Oganizasyon
+                        <input type="text" data-admin-form-field="organizationName" placeholder="Eg: FBEE">
+                    </label>
+                    <label>Legliz
+                        <input type="text" data-admin-form-field="churchName" placeholder="Eg: Legliz Delmas">
+                    </label>
+                    <label>Reprezantan
+                        <input type="text" data-admin-form-field="representativeName" placeholder="Eg: Marie Noel">
+                    </label>
+                    <label>Tit reprezantan
+                        <input type="text" data-admin-form-field="representativeTitle" placeholder="Eg: Direkte Kredi">
+                    </label>
+                    <label>Temwen 1
+                        <input type="text" data-admin-form-field="witnessOne" placeholder="Eg: Jean Paul">
+                    </label>
+                    <label>Temwen 2
+                        <input type="text" data-admin-form-field="witnessTwo" placeholder="Eg: Ruth Pierre">
+                    </label>
+                </div>
+                <label>Deklarasyon (opsyonel)
+                    <textarea rows="3" data-admin-form-field="customDeclaration" placeholder="Ekri yon deklarasyon spesifik pou fom yo..."></textarea>
+                </label>
+                <div class="report-actions" style="margin-top: 10px;">
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="avalize" data-form-action="preview">Preview Avalize</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="avalize" data-form-action="download">Telechaje Avalize</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="dekesman" data-form-action="preview">Preview Dekesman</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="dekesman" data-form-action="download">Telechaje Dekesman</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="garanti" data-form-action="preview">Preview Garanti</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="garanti" data-form-action="download">Telechaje Garanti</button>
+                    <button class="btn btn-soft" type="button" data-form-download data-form-kind="otorizasyon" data-form-action="preview">Preview Otorizasyon</button>
+                    <button class="btn" type="button" data-form-download data-form-kind="otorizasyon" data-form-action="download">Telechaje Otorizasyon</button>
+                </div>
+            </div>
+            <p class="footer" data-admin-form-status></p>
+        </section>
+        <section class="grid">
+            <article class="card">
+                <h3>Jesyon WÃ²l</h3>
+                <p>Kreye ak modifye akse admin, ajan, sekrete, envestise, kliyan.</p>
+            </article>
+            <article class="card">
+                <h3>Paramet Sistem</h3>
+                <p>Penalite reta, plafon prÃ¨, notifikasyon, ak workflow apwobasyon.</p>
+            </article>
+            <article class="card">
+                <h3>Audit Trail</h3>
+                <p>Swiv tout aksyon itilizatÃ¨ yo pou konfÃ²mite ak sekirite.</p>
+            </article>
+            <article class="card">
+                <h3>Rapo Egzekitif</h3>
+                <p>Dashboard pou risk portfolio, aryere, ak cashflow prÃ¨ yo.</p>
+            </article>
+        </section>
+        <section class="card" style="margin-top: 22px;">
+            <h3>Kreye Pwofil Itilizate</h3>
+            <p style="margin-bottom: 14px;">Se Admin sÃ¨lman ki kapab kreye pwofil pou tout itilizatÃ¨ yo.</p>
+            <form class="form" data-admin-user-form>
+                <label>
+                    Non konple
+                    <input type="text" name="fullName" placeholder="Eg: Jean Pierre" required>
+                </label>
+                <label>
+                    Imel
+                    <input type="email" name="email" placeholder="Eg: jean@sijek.local" required>
+                </label>
+                <label>
+                    KÃ²d kliyan (si wÃ²l la se Kliyan)
+                    <input type="text" name="clientCode" placeholder="Eg: FBEE-F-017601-0001">
+                </label>
+                <label>
+                    Modpas inisyal (opsyonel)
+                    <input type="password" name="password" placeholder="Si vide, sistÃ¨m nan ap pran modpas pa default">
+                </label>
+                <label>
+                    WÃ²l itilizatÃ¨ a
+                    <select name="role" required>
+                        <option value="">Chwazi yon wÃ²l</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Ajan Kredi">Ajan Kredi</option>
+                        <option value="Sekrete Kredi">Sekrete Kredi</option>
+                        <option value="Kliyan">Kliyan</option>
+                        <option value="Direkte Kredi">Direkte Kredi</option>
+                        <option value="Direkte Jeneral">Direkte Jeneral</option>
+                        <option value="Kontab">Kontab</option>
+                        <option value="Rekouvreman">Rekouvreman</option>
+                    </select>
+                </label>
+                <button class="btn" type="submit">Kreye pwofil</button>
+            </form>
+            <p class="footer" data-admin-user-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <h3>Kreye Plizye Pwofil (Staff)</h3>
+            <p style="margin-bottom: 12px;">
+                Mete yon liy pa moun: <code>Non KonplÃ¨, imel, wÃ²l, clientCode(opsyonÃ¨l), modpas(opsyonÃ¨l)</code>
+            </p>
+            <form class="form" data-admin-bulk-form>
+                <label>
+                    Lis pwofil yo
+                    <textarea
+                        name="rows"
+                        rows="7"
+                        placeholder="Jean Pierre, jean@sijek.local, Ajan Kredi&#10;Marie Noel, marie@sijek.local, Sekrete Kredi&#10;Paul M., paul@sijek.local, Kontab"></textarea>
+                </label>
+                <button class="btn" type="submit">Kreye tout pwofil yo</button>
+            </form>
+            <p class="footer" data-admin-bulk-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <h3>Kreye Kont Kliyan ki Gen Pre</h3>
+            <p style="margin-bottom: 12px;">
+                Chwazi kliyan ki deja gen prÃ¨ (apwouve/dekÃ¨se/aktif/an reta) pou kreye kont yo otomatikman.
+            </p>
+            <div class="admin-client-actions">
+                <button class="btn btn-soft" type="button" data-admin-client-load>Chaje Lis Kliyan</button>
+                <button class="btn" type="button" data-admin-client-create>Kreye Kont Chwazi yo</button>
+            </div>
+            <label class="admin-search-label">
+                Doman imel pou kliyan
+                <input
+                    type="text"
+                    data-admin-client-domain
+                    value="client.sijek.local"
+                    placeholder="Eg: fbee.local"
+                    autocomplete="off">
+            </label>
+            <label class="check-row" style="margin-top: 10px;">
+                <input type="checkbox" data-admin-client-select-all>
+                Chwazi tout kliyan ki pa gen kont
+            </label>
+            <div class="users-list admin-client-candidates" data-admin-client-candidates></div>
+            <p class="footer" data-admin-client-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Lis Itilizate yo</h3>
+                <button class="btn btn-soft" type="button" data-admin-refresh>Rafrechi</button>
+            </div>
+            <label class="admin-search-label">
+                RechÃ¨ch rapid
+                <input
+                    type="text"
+                    data-admin-user-search
+                    placeholder="Tape non, imel, wÃ²l, oswa kÃ²d kliyan"
+                    autocomplete="off">
+            </label>
+            <div data-admin-users-list class="users-list"></div>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>
+

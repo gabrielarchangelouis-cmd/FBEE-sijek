@@ -1,0 +1,162 @@
+<main class="page">
+  <header class="hero">
+    <nav class="topbar">
+      <div class="brand">
+        <span class="logo">SIJEK</span>
+        <span class="tag">Sistem Jesyon Kliyan</span>
+      </div>
+      <div class="nav-actions">
+        <button class="ghost" routerLink="/login">Konekte</button>
+        <button class="ghost" routerLink="/client-registration">Anrejistre kliyan</button>
+        <button class="primary">Kreye kont</button>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Platfom kreyol pou biznis ayisyen</p>
+        <h1>Fe kliyan ou santi yo lakay.</h1>
+        <p class="lead">
+          SIJEK se yon solisyon ki mete livrezon, kominikasyon, ak rapo ansanm nan
+          yon sel kote. Rapid, senp, epi pare pou grandi.
+        </p>
+        <div class="cta-row">
+          <button class="primary" routerLink="/login">Komanse kounye a</button>
+          <button class="outline">Gade demo</button>
+          <button class="outline workbook-btn" (click)="downloadWorkbook()" [disabled]="downloadingWorkbook">
+            {{ downloadingWorkbook ? 'Ap telechaje...' : 'Telechaje workbook konple' }}
+          </button>
+        </div>
+        <div class="mini-stats">
+          <div>
+            <span class="stat">99.9%</span>
+            <span class="label">Disponibilite</span>
+          </div>
+          <div>
+            <span class="stat">24/7</span>
+            <span class="label">Sipo dirijan</span>
+          </div>
+          <div>
+            <span class="stat">15 min</span>
+            <span class="label">Mete sou pye</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="card-header">
+          <h2>Tablo operasyon</h2>
+          <span class="pill">Aktif</span>
+        </div>
+        <div class="metric">
+          <span class="value">1,284</span>
+          <span class="label">Kliyan aktif</span>
+        </div>
+        <div class="chart">
+          <div class="bar" style="--h: 62%"></div>
+          <div class="bar" style="--h: 78%"></div>
+          <div class="bar" style="--h: 44%"></div>
+          <div class="bar" style="--h: 88%"></div>
+          <div class="bar" style="--h: 53%"></div>
+          <div class="bar" style="--h: 70%"></div>
+        </div>
+        <div class="card-footer">
+          <div>
+            <span class="dot"></span>
+            <span class="text">Reyaksyon rapid</span>
+          </div>
+          <div class="chip">+18% mwa sa a</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Solisyon ki pale lang ou</h2>
+      <p>
+        Tout ekip ou a ka navige san barye. Nou mete klarte, vit, ak sekirite nan
+        chak bouton.
+      </p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature" style="animation-delay: 0s">
+        <strong>Enskripsyon rapid</strong>
+        <p>Fom senp pou kliyan antre enfomasyon yo nan kek minit.</p>
+      </article>
+      <article class="feature" style="animation-delay: 0.05s">
+        <strong>Peman ak fakti</strong>
+        <p>Jere peman, fakti, ak rapel nan yon workflow ki klere.</p>
+      </article>
+      <article class="feature" style="animation-delay: 0.1s">
+        <strong>Mesaj otomatik</strong>
+        <p>Voye notifikasyon pa SMS oswa imel pou kenbe kliyan yo angaje.</p>
+      </article>
+      <article class="feature" style="animation-delay: 0.15s">
+        <strong>Analitik kle</strong>
+        <p>Rapel sou rezilta chak semenn ak tablo ki fasil pou li.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <h2>Kijan li mache</h2>
+      <p>Nou rete sou prensip senplisite. Twa etap, epi ekip ou a pare.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <span>1</span>
+        <p>Kreye kont, mete logo ou, epi chwazi koulè mak ou.</p>
+      </div>
+      <div class="step">
+        <span>2</span>
+        <p>Enpote done kliyan yo oswa ajoute yo youn pa youn.</p>
+      </div>
+      <div class="step">
+        <span>3</span>
+        <p>Swiv livrezon, rapo, ak kominikasyon nan tablo prensipal la.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Poukisa SIJEK</h2>
+      <p>Nou mete kapasite lokal, vit, ak bon jan sipo pou kominote ou.</p>
+    </div>
+    <div class="feature-grid">
+      <article class="feature" style="animation-delay: 0s">
+        <strong>Done an sekirite</strong>
+        <p>Chifreman debaz ak kontwòl aksa pou chak woul.</p>
+      </article>
+      <article class="feature" style="animation-delay: 0.05s">
+        <strong>Rapid sou mobil</strong>
+        <p>Entafas ki ajiste sou telefonn, tabl, ak odinate.</p>
+      </article>
+      <article class="feature" style="animation-delay: 0.1s">
+        <strong>Live sipo</strong>
+        <p>Repons kreyol dirijan pou kestyon ou chak jou.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="cta-band">
+      <div>
+        <h3>Pran kontwol biznis ou jodi a.</h3>
+        <p>Enskri gratis, teste tout zouti yo, epi grandi ak konfyans.</p>
+      </div>
+      <button class="primary" routerLink="/login">Lanse SIJEK</button>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div>SIJEK 2026. Tout dwa rezeve.</div>
+    <div class="footer-links">
+      <a href="#">Sekirite</a>
+      <a href="#">Kontak</a>
+      <a href="#">Tem itilizasyon</a>
+    </div>
+  </footer>
+</main>

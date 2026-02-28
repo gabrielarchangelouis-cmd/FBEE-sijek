@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Kont Bankè</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="accounts">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Kont Bankè</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Jesyon Kont Bankè</h1>
+            <p>Kreye, modifye, ak verifye kont bankè yo.</p>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi"><strong data-kpi-total-accounts>0</strong><span>Total Kont</span></div>
+            <div class="kpi"><strong data-kpi-active-accounts>0</strong><span>Kont Aktif</span></div>
+            <div class="kpi"><strong data-kpi-blocked-accounts>0</strong><span>Bloke</span></div>
+            <div class="kpi"><strong data-kpi-total-balance>$0.00</strong><span>Total Balans</span></div>
+        </section>
+
+        <!-- Create New Account -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>Kreye Nouvo Kont Bankè</h3>
+            <form class="form" data-account-form>
+                <div class="form-row">
+                    <label>
+                        Nimewo Kont
+                        <input type="text" name="accountNumber" placeholder="Eg: 1234567890" required>
+                    </label>
+                    <label>
+                        Tip Kont
+                        <select name="accountType" required>
+                            <option value="">Chwazi...</option>
+                            <option value="Epay">Epay</option>
+                            <option value="Chèk">Chèk</option>
+                            <option value="Depo">Depo</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Non Titilè
+                        <input type="text" name="holderName" placeholder="Eg: Jean Pierre" required>
+                    </label>
+                    <label>
+                        ID Kliyan
+                        <input type="number" name="clientId" placeholder="ID kliyan">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        ID Itilizatè
+                        <input type="number" name="userId" placeholder="ID itilizatè">
+                    </label>
+                    <label>
+                        ID Branch
+                        <input type="number" name="branchId" placeholder="ID branch">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        Balans Inisyal
+                        <input type="number" name="initialBalance" step="0.01" placeholder="0.00">
+                    </label>
+                    <label>
+                        Limi Overdraft
+                        <input type="number" name="overdraftLimit" step="0.01" placeholder="0.00">
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        IBAN
+                        <input type="text" name="iban" placeholder="HTXXXXXXXXXX">
+                    </label>
+                    <label>
+                        SWIFT/BIC
+                        <input type="text" name="swiftbic" placeholder="BICXXX">
+                    </label>
+                </div>
+                <label>
+                    Nòt
+                    <textarea name="notes" rows="2" placeholder="Nòt opsyonèl..."></textarea>
+                </label>
+                <button class="btn" type="submit">Kreye Kont</button>
+            </form>
+            <p class="footer" data-account-form-status></p>
+        </section>
+
+        <!-- Filter & Search -->
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Lis Kont Bankè</h3>
+                <button class="btn btn-soft" type="button" data-accounts-refresh>Rafrechi</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Tip
+                    <select data-account-filter-type>
+                        <option value="">Tout</option>
+                        <option value="Epay">Epay</option>
+                        <option value="Chèk">Chèk</option>
+                        <option value="Depo">Depo</option>
+                    </select>
+                </label>
+                <label>
+                    Estati
+                    <select data-account-filter-status>
+                        <option value="">Tout</option>
+                        <option value="Aktif">Aktif</option>
+                        <option value="Fèmen">Fèmen</option>
+                        <option value="Bloke">Bloke</option>
+                    </select>
+                </label>
+                <label class="admin-search-label">
+                    Rechèch
+                    <input type="text" data-account-search placeholder="Nimewo kont oswa non titilè">
+                </label>
+            </div>
+            <div class="users-list" data-accounts-list></div>
+            <p class="footer" data-accounts-status></p>
+        </section>
+
+        <!-- Account Details Modal -->
+        <section class="card" style="margin-top: 16px;" data-account-details-section hidden>
+            <h3>Detay Kont</h3>
+            <div id="account-details-content"></div>
+            <div class="form-row" style="margin-top: 12px;">
+                <button class="btn btn-soft" type="button" data-account-close>Fèmen Kont</button>
+                <button class="btn" type="button" data-account-block>Bloke</button>
+                <button class="btn" type="button" data-account-unblock>Debloke</button>
+            </div>
+            <p class="footer" data-account-details-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        // Account management specific code
+        const accountForm = document.querySelector('[data-account-form]');
+        const accountFormStatus = document.querySelector('[data-account-form-status]');
+        const accountsList = document.querySelector('[data-accounts-list]');
+        const accountsStatus = document.querySelector('[data-accounts-status]');
+        const accountsRefreshBtn = document.querySelector('[data-accounts-refresh]');
+        const accountFilterType = document.querySelector('[data-account-filter-type]');
+        const accountFilterStatus = document.querySelector('[data-account-filter-status]');
+        const accountSearchInput = document.querySelector('[data-account-search]');
+        const accountDetailsSection = document.querySelector('[data-account-details-section]');
+        const accountDetailsContent = document.querySelector('#account-details-content');
+        const accountDetailsStatus = document.querySelector('[data-account-details-status]');
+        const accountCloseBtn = document.querySelector('[data-account-close]');
+        const accountBlockBtn = document.querySelector('[data-account-block]');
+        const accountUnblockBtn = document.querySelector('[data-account-unblock]');
+
+        let accountsCache = [];
+        let currentAccountId = null;
+
+        function formatMoney(value) {
+            const numberValue = Number(value || 0);
+            return `$${numberValue.toFixed(2)}`;
+        }
+
+        async function loadAccounts() {
+            const session = readSession();
+            if (!session?.token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            try {
+                accountsStatus.textContent = "Ap chaje kont bankè yo...";
+                const response = await fetch('/api/accounts', {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                
+                accountsCache = await response.json();
+                renderAccounts(accountsCache);
+                updateAccountKPIs(accountsCache);
+                accountsStatus.textContent = `${accountsCache.length} kont jwenn.`;
+            } catch (error) {
+                accountsStatus.textContent = error.message || "Erè pandan chayman.";
+            }
+        }
+
+        function updateAccountKPIs(accounts) {
+            const total = accounts.length;
+            const active = accounts.filter(a => a.statusName === 'Aktif').length;
+            const blocked = accounts.filter(a => a.statusName === 'Bloke').length;
+            const totalBalance = accounts.reduce((sum, a) => sum + (a.balance || 0), 0);
+
+            document.querySelector('[data-kpi-total-accounts]').textContent = total;
+            document.querySelector('[data-kpi-active-accounts]').textContent = active;
+            document.querySelector('[data-kpi-blocked-accounts]').textContent = blocked;
+            document.querySelector('[data-kpi-total-balance]').textContent = formatMoney(totalBalance);
+        }
+
+        function renderAccounts(accounts) {
+            accountsList.innerHTML = '';
+            if (!accounts.length) {
+                accountsList.innerHTML = '<div class="user-item">Pa gen kont bankè.</div>';
+                return;
+            }
+
+            accounts.forEach(account => {
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                row.innerHTML = `
+                    <div class="user-main">
+                        <strong>${account.accountNumber}</strong> - ${account.holderName}
+                    </div>
+                    <div class="user-sub">
+                        Tip: ${account.accountTypeName} | Estati: ${account.statusName} | 
+                        Balans: ${formatMoney(account.balance)} | Disponib: ${formatMoney(account.availableBalance)}
+                        ${account.branchName ? ` | Branch: ${account.branchName}` : ''}
+                    </div>
+                    <div class="user-controls">
+                        <button class="btn btn-soft" onclick="viewAccount(${account.id})">Wè Detay</button>
+                    </div>
+                `;
+                accountsList.appendChild(row);
+            });
+        }
+
+        function filterAccounts() {
+            const typeFilter = accountFilterType?.value || '';
+            const statusFilter = accountFilterStatus?.value || '';
+            const search = (accountSearchInput?.value || '').toLowerCase();
+
+            let filtered = accountsCache;
+            
+            if (typeFilter) {
+                filtered = filtered.filter(a => a.accountTypeName === typeFilter);
+            }
+            if (statusFilter) {
+                filtered = filtered.filter(a => a.statusName === statusFilter);
+            }
+            if (search) {
+                filtered = filtered.filter(a => 
+                    a.accountNumber.toLowerCase().includes(search) ||
+                    a.holderName.toLowerCase().includes(search)
+                );
+            }
+            renderAccounts(filtered);
+        }
+
+        async function viewAccount(id) {
+            const session = readSession();
+            if (!session?.token) return;
+
+            currentAccountId = id;
+            try {
+                accountDetailsStatus.textContent = "Ap chaje detay...";
+                const response = await fetch(`/api/accounts/${id}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const account = await response.json();
+                accountDetailsContent.innerHTML = `
+                    <div class="form-row">
+                        <div><strong>Nimewo Kont:</strong> ${account.accountNumber}</div>
+                        <div><strong>Tip:</strong> ${account.accountType}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Titilè:</strong> ${account.holderName}</div>
+                        <div><strong>Estati:</strong> ${account.status}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Balans:</strong> ${formatMoney(account.balance)}</div>
+                        <div><strong>Disponib:</strong> ${formatMoney(account.availableBalance)}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Rezève:</strong> ${formatMoney(account.reservedBalance)}</div>
+                        <div><strong>Overdraft:</strong> ${formatMoney(account.overdraftLimit)}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>IBAN:</strong> ${account.iban || 'N/A'}</div>
+                        <div><strong>SWIFT:</strong> ${account.swiftbic || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Branch:</strong> ${account.branchName || 'N/A'}</div>
+                        <div><strong>Kreye:</strong> ${new Date(account.createdAt).toLocaleDateString()}</div>
+                    </div>
+                `;
+                accountDetailsSection.hidden = false;
+                accountDetailsStatus.textContent = '';
+            } catch (error) {
+                accountDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleAccountFormSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(accountForm);
+            const payload = {
+                accountNumber: formData.get('accountNumber'),
+                accountType: formData.get('accountType'),
+                holderName: formData.get('holderName'),
+                clientId: formData.get('clientId') ? parseInt(formData.get('clientId')) : null,
+                userId: formData.get('userId') ? parseInt(formData.get('userId')) : null,
+                branchId: formData.get('branchId') ? parseInt(formData.get('branchId')) : null,
+                initialBalance: formData.get('initialBalance') ? parseFloat(formData.get('initialBalance')) : null,
+                overdraftLimit: formData.get('overdraftLimit') ? parseFloat(formData.get('overdraftLimit')) : null,
+                iban: formData.get('iban') || null,
+                swiftbic: formData.get('swiftbic') || null,
+                notes: formData.get('notes') || null
+            };
+
+            try {
+                accountFormStatus.textContent = "Ap kreye kont...";
+                const response = await fetch('/api/accounts', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                accountFormStatus.textContent = "Kont kreye ak siksè!";
+                accountForm.reset();
+                await loadAccounts();
+            } catch (error) {
+                accountFormStatus.textContent = error.message || "Erè pandan kreasyon.";
+            }
+        }
+
+        async function performAccountAction(action) {
+            const session = readSession();
+            if (!session?.token || !currentAccountId) return;
+
+            try {
+                accountDetailsStatus.textContent = `Ap ${action} kont...`;
+                const response = await fetch(`/api/accounts/${currentAccountId}/${action}`, {
+                    method: 'POST',
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                accountDetailsStatus.textContent = `Kont ${action} ak siksè!`;
+                await loadAccounts();
+                accountDetailsSection.hidden = true;
+            } catch (error) {
+                accountDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        // Event Listeners
+        if (accountForm) accountForm.addEventListener('submit', handleAccountFormSubmit);
+        if (accountsRefreshBtn) accountsRefreshBtn.addEventListener('click', loadAccounts);
+        if (accountFilterType) accountFilterType.addEventListener('change', filterAccounts);
+        if (accountFilterStatus) accountFilterStatus.addEventListener('change', filterAccounts);
+        if (accountSearchInput) accountSearchInput.addEventListener('input', filterAccounts);
+        if (accountCloseBtn) accountCloseBtn.addEventListener('click', () => performAccountAction('close'));
+        if (accountBlockBtn) accountBlockBtn.addEventListener('click', () => performAccountAction('block'));
+        if (accountUnblockBtn) accountUnblockBtn.addEventListener('click', () => performAccountAction('unblock'));
+
+        // Initial load
+        loadAccounts();
+    </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <span class="logo">SIJEK</span>
+      <span class="tag">Tablo kliyan</span>
+    </div>
+    <div class="nav-actions">
+      <a class="ghost" routerLink="/">Akèy</a>
+      <a class="ghost" routerLink="/login">Konekte</a>
+      <a class="ghost" routerLink="/client-registration">Nouvo kliyan</a>
+      <button class="primary" *ngIf="authStore.isLoggedIn()" (click)="logout()">Dekonekte</button>
+    </div>
+  </header>
+
+  <section class="panel" *ngIf="!authStore.isLoggedIn()">
+    <div>
+      <h2>Ou poko konekte</h2>
+      <p>Tanpri konekte pou jwenn lis kliyan yo.</p>
+      <a class="primary" routerLink="/login">Ale konekte</a>
+    </div>
+  </section>
+
+    <section class="panel" *ngIf="authStore.isLoggedIn()">
+      <div class="panel-head">
+        <div>
+          <h2>Lis kliyan</h2>
+          <p>Done sa yo soti dirèk nan `GET /api/clients`.</p>
+        </div>
+      <div class="panel-actions">
+        <button class="outline" type="button" (click)="downloadExcelReport()">Telechaje rapò Excel</button>
+        <button class="outline" (click)="loadClients()" [disabled]="loading()">
+          {{ loading() ? 'Ap mete ajou...' : 'Aktualize' }}
+        </button>
+      </div>
+      </div>
+
+    <div class="error" *ngIf="error()">{{ error() }}</div>
+
+    <div class="table" *ngIf="clients().length">
+      <div class="row head">
+        <span>ID kliyan</span>
+        <span>Non konplè</span>
+        <span>Telefòn</span>
+        <span>Adrès</span>
+        <span>CIN/NIF</span>
+        <span>Aksyon</span>
+      </div>
+      <div class="row" *ngFor="let client of clients()">
+        <span>{{ client.clientCode }}</span>
+        <span>{{ client.fullName }}</span>
+        <span>{{ client.phone }}</span>
+        <span>{{ client.address }}</span>
+        <span>{{ client.cinNif }}</span>
+        <button class="ghost" type="button" (click)="downloadClientPdf(client)">Telechaje PDF</button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="!clients().length && !loading() && !error()">
+      Pa gen kliyan pou montre kounye a.
+    </div>
+  </section>
+</div>

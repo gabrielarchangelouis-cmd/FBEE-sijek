@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Transaksyon</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="transactions">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Transaksyon</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Transaksyon Bankè</h1>
+            <p>Wè istorik transaksyon, fè depo, ak retisman.</p>
+        </section>
+
+        <!-- KPI Cards -->
+        <section class="kpis">
+            <div class="kpi"><strong data-kpi-total-transactions>0</strong><span>Total Transaksyon</span></div>
+            <div class="kpi"><strong data-kpi-total-deposits>$0.00</strong><span>Total Depo</span></div>
+            <div class="kpi"><strong data-kpi-total-withdrawals>$0.00</strong><span>Total Retisman</span></div>
+            <div class="kpi"><strong data-kpi-pending>0</strong><span>Pandan</span></div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>Transaksyon Rapid</h3>
+            <div class="form-row" style="margin-top: 12px;">
+                <button class="btn" type="button" data-show-deposit-modal>Nouvo Depo</button>
+                <button class="btn btn-soft" type="button" data-show-withdrawal-modal>Nouvo Retisman</button>
+            </div>
+        </section>
+
+        <!-- Deposit Form (Hidden by default) -->
+        <section class="card" style="margin-top: 16px;" data-deposit-section hidden>
+            <h3>Nouvo Depo</h3>
+            <form class="form" data-deposit-form>
+                <div class="form-row">
+                    <label>
+                        ID Kont
+                        <input type="number" name="bankAccountId" required>
+                    </label>
+                    <label>
+                        Montan
+                        <input type="number" name="amount" step="0.01" required>
+                    </label>
+                </div>
+                <label>
+                    Deskripsyon
+                    <input type="text" name="description" placeholder="Deskripsyon opsyonèl">
+                </label>
+                <label>
+                    Chanèl
+                    <select name="channel">
+                        <option value="Branch">Branch</option>
+                        <option value="ATM">ATM</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </label>
+                <button class="btn" type="submit">Fè Depo</button>
+                <button class="btn btn-soft" type="button" data-cancel-deposit>Anile</button>
+            </form>
+            <p class="footer" data-deposit-status></p>
+        </section>
+
+        <!-- Withdrawal Form (Hidden by default) -->
+        <section class="card" style="margin-top: 16px;" data-withdrawal-section hidden>
+            <h3>Nouvo Retisman</h3>
+            <form class="form" data-withdrawal-form>
+                <div class="form-row">
+                    <label>
+                        ID Kont
+                        <input type="number" name="bankAccountId" required>
+                    </label>
+                    <label>
+                        Montan
+                        <input type="number" name="amount" step="0.01" required>
+                    </label>
+                </div>
+                <label>
+                    Deskripsyon
+                    <input type="text" name="description" placeholder="Deskripsyon opsyonèl">
+                </label>
+                <label>
+                    Chanèl
+                    <select name="channel">
+                        <option value="Branch">Branch</option>
+                        <option value="ATM">ATM</option>
+                        <option value="Mobile">Mobile</option>
+                        <option value="Online">Online</option>
+                    </select>
+                </label>
+                <button class="btn" type="submit">Fè Retisman</button>
+                <button class="btn btn-soft" type="button" data-cancel-withdrawal>Anile</button>
+            </form>
+            <p class="footer" data-withdrawal-status></p>
+        </section>
+
+        <!-- Filter & Search -->
+        <section class="card" style="margin-top: 16px;">
+            <div class="admin-users-tools">
+                <h3>Istorik Transaksyon</h3>
+                <button class="btn btn-soft" type="button" data-transactions-refresh>Rafrechi</button>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Tip
+                    <select data-transaction-filter-type>
+                        <option value="">Tout</option>
+                        <option value="Depo">Depo</option>
+                        <option value="Retisman">Retisman</option>
+                        <option value="Vireman">Vireman</option>
+                        <option value="Peman">Peman</option>
+                    </select>
+                </label>
+                <label>
+                    Estati
+                    <select data-transaction-filter-status>
+                        <option value="">Tout</option>
+                        <option value="Pandan">Pandan</option>
+                        <option value="Fekonfirme">Fekonfirme</option>
+                        <option value="Fèmen">Fèmen</option>
+                        <option value="R失败">R失败</option>
+                    </select>
+                </label>
+            </div>
+            <div class="admin-client-actions" style="margin-top: 10px;">
+                <label>
+                    Soti
+                    <input type="date" data-transaction-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-transaction-to>
+                </label>
+                <label class="admin-search-label">
+                    Rechèch
+                    <input type="text" data-transaction-search placeholder="Ref oswa deskripsyon">
+                </label>
+            </div>
+            <div class="users-list" data-transactions-list></div>
+            <p class="footer" data-transactions-status></p>
+        </section>
+
+        <!-- Transaction Details -->
+        <section class="card" style="margin-top: 16px;" data-transaction-details-section hidden>
+            <h3>Detay Transaksyon</h3>
+            <div id="transaction-details-content"></div>
+            <p class="footer" data-transaction-details-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+    <script>
+        const transactionsList = document.querySelector('[data-transactions-list]');
+        const transactionsStatus = document.querySelector('[data-transactions-status]');
+        const transactionsRefreshBtn = document.querySelector('[data-transactions-refresh]');
+        const transactionFilterType = document.querySelector('[data-transaction-filter-type]');
+        const transactionFilterStatus = document.querySelector('[data-transaction-filter-status]');
+        const transactionFromInput = document.querySelector('[data-transaction-from]');
+        const transactionToInput = document.querySelector('[data-transaction-to]');
+        const transactionSearchInput = document.querySelector('[data-transaction-search]');
+        const transactionDetailsSection = document.querySelector('[data-transaction-details-section]');
+        const transactionDetailsContent = document.querySelector('#transaction-details-content');
+        const transactionDetailsStatus = document.querySelector('[data-transaction-details-status]');
+
+        const depositSection = document.querySelector('[data-deposit-section]');
+        const depositForm = document.querySelector('[data-deposit-form]');
+        const depositStatus = document.querySelector('[data-deposit-status]');
+        const showDepositModalBtn = document.querySelector('[data-show-deposit-modal]');
+        const cancelDepositBtn = document.querySelector('[data-cancel-deposit]');
+
+        const withdrawalSection = document.querySelector('[data-withdrawal-section]');
+        const withdrawalForm = document.querySelector('[data-withdrawal-form]');
+        const withdrawalStatus = document.querySelector('[data-withdrawal-status]');
+        const showWithdrawalModalBtn = document.querySelector('[data-show-withdrawal-modal]');
+        const cancelWithdrawalBtn = document.querySelector('[data-cancel-withdrawal]');
+
+        let transactionsCache = [];
+
+        function formatMoney(value) {
+            const numberValue = Number(value || 0);
+            return `$${numberValue.toFixed(2)}`;
+        }
+
+        function formatDateInput(dateObj) {
+            const date = new Date(dateObj);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, "0");
+            const day = String(date.getDate()).padStart(2, "0");
+            return `${year}-${month}-${day}`;
+        }
+
+        async function loadTransactions() {
+            const session = readSession();
+            if (!session?.token) {
+                window.location.href = "login.html";
+                return;
+            }
+
+            const query = new URLSearchParams();
+            if (transactionFilterType?.value) query.set('type', transactionFilterType.value);
+            if (transactionFilterStatus?.value) query.set('status', transactionFilterStatus.value);
+            if (transactionFromInput?.value) query.set('fromDate', transactionFromInput.value);
+            if (transactionToInput?.value) query.set('toDate', transactionToInput.value);
+
+            try {
+                transactionsStatus.textContent = "Ap chaje transaksyon yo...";
+                const response = await fetch(`/api/transactions?${query.toString()}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+                
+                transactionsCache = await response.json();
+                renderTransactions(transactionsCache);
+                updateTransactionKPIs(transactionsCache);
+                transactionsStatus.textContent = `${transactionsCache.length} transaksyon jwenn.`;
+            } catch (error) {
+                transactionsStatus.textContent = error.message || "Erè pandan chayman.";
+            }
+        }
+
+        function updateTransactionKPIs(transactions) {
+            const total = transactions.length;
+            const deposits = transactions
+                .filter(t => t.transactionTypeName === 'Depo')
+                .reduce((sum, t) => sum + (t.amount || 0), 0);
+            const withdrawals = transactions
+                .filter(t => t.transactionTypeName === 'Retisman')
+                .reduce((sum, t) => sum + (t.amount || 0), 0);
+            const pending = transactions.filter(t => t.statusName === 'Pandan').length;
+
+            document.querySelector('[data-kpi-total-transactions]').textContent = total;
+            document.querySelector('[data-kpi-total-deposits]').textContent = formatMoney(deposits);
+            document.querySelector('[data-kpi-total-withdrawals]').textContent = formatMoney(withdrawals);
+            document.querySelector('[data-kpi-pending]').textContent = pending;
+        }
+
+        function renderTransactions(transactions) {
+            transactionsList.innerHTML = '';
+            if (!transactions.length) {
+                transactionsList.innerHTML = '<div class="user-item">Pa gen transaksyon.</div>';
+                return;
+            }
+
+            transactions.forEach(txn => {
+                const isPositive = txn.transactionTypeName === 'Depo';
+                const amountClass = isPositive ? 'text-success' : 'text-danger';
+                const row = document.createElement('div');
+                row.className = 'user-item';
+                row.innerHTML = `
+                    <div class="user-main">
+                        <strong>${txn.reference}</strong> 
+                        <span class="${amountClass}">${isPositive ? '+' : '-'}${formatMoney(txn.amount)}</span>
+                    </div>
+                    <div class="user-sub">
+                        Tip: ${txn.transactionTypeName} | Estati: ${txn.statusName} | 
+                        ${txn.description || 'N/A'} | 
+                        Dat: ${new Date(txn.transactionDate).toLocaleString()}
+                    </div>
+                    <div class="user-controls">
+                        <button class="btn btn-soft" onclick="viewTransaction(${txn.id})">Wè Detay</button>
+                    </div>
+                `;
+                transactionsList.appendChild(row);
+            });
+        }
+
+        function filterTransactions() {
+            const typeFilter = transactionFilterType?.value || '';
+            const statusFilter = transactionFilterStatus?.value || '';
+            const search = (transactionSearchInput?.value || '').toLowerCase();
+
+            let filtered = transactionsCache;
+            
+            if (typeFilter) {
+                filtered = filtered.filter(t => t.transactionTypeName === typeFilter);
+            }
+            if (statusFilter) {
+                filtered = filtered.filter(t => t.statusName === statusFilter);
+            }
+            if (search) {
+                filtered = filtered.filter(t => 
+                    t.reference.toLowerCase().includes(search) ||
+                    (t.description && t.description.toLowerCase().includes(search))
+                );
+            }
+            renderTransactions(filtered);
+        }
+
+        async function viewTransaction(id) {
+            const session = readSession();
+            if (!session?.token) return;
+
+            try {
+                transactionDetailsStatus.textContent = "Ap chaje detay...";
+                const response = await fetch(`/api/transactions/${id}`, {
+                    headers: { Authorization: `Bearer ${session.token}` }
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                const txn = await response.json();
+                transactionDetailsContent.innerHTML = `
+                    <div class="form-row">
+                        <div><strong>Ref:</strong> ${txn.reference}</div>
+                        <div><strong>Tip:</strong> ${txn.transactionType}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Montan:</strong> ${formatMoney(txn.amount)}</div>
+                        <div><strong>Estati:</strong> ${txn.status}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Avant:</strong> ${formatMoney(txn.balanceBefore)}</div>
+                        <div><strong>Apre:</strong> ${formatMoney(txn.balanceAfter)}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Kont:</strong> ${txn.accountNumber || 'N/A'}</div>
+                        <div><strong>Deskripsyon:</strong> ${txn.description || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Benefisye:</strong> ${txn.beneficiaryName || 'N/A'}</div>
+                        <div><strong>Mette:</strong> ${txn.remitterName || 'N/A'}</div>
+                    </div>
+                    <div class="form-row">
+                        <div><strong>Chanèl:</strong> ${txn.channel || 'N/A'}</div>
+                        <div><strong>Dat:</strong> ${new Date(txn.transactionDate).toLocaleString()}</div>
+                    </div>
+                `;
+                transactionDetailsSection.hidden = false;
+                transactionDetailsStatus.textContent = '';
+            } catch (error) {
+                transactionDetailsStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleDepositSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(depositForm);
+            const payload = {
+                bankAccountId: parseInt(formData.get('bankAccountId')),
+                amount: parseFloat(formData.get('amount')),
+                description: formData.get('description') || null,
+                channel: formData.get('channel') || 'Branch'
+            };
+
+            try {
+                depositStatus.textContent = "Ap fè depo...";
+                const response = await fetch('/api/transactions/deposit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                depositStatus.textContent = "Depo fèk fèk ak siksè!";
+                depositForm.reset();
+                depositSection.hidden = true;
+                await loadTransactions();
+            } catch (error) {
+                depositStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        async function handleWithdrawalSubmit(event) {
+            event.preventDefault();
+            const session = readSession();
+            if (!session?.token) return;
+
+            const formData = new FormData(withdrawalForm);
+            const payload = {
+                bankAccountId: parseInt(formData.get('bankAccountId')),
+                amount: parseFloat(formData.get('amount')),
+                description: formData.get('description') || null,
+                channel: formData.get('channel') || 'Branch'
+            };
+
+            try {
+                withdrawalStatus.textContent = "Ap fè retisman...";
+                const response = await fetch('/api/transactions/withdrawal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${session.token}`
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+
+                withdrawalStatus.textContent = "Retisman fèk fèk ak siksè!";
+                withdrawalForm.reset();
+                withdrawalSection.hidden = true;
+                await loadTransactions();
+            } catch (error) {
+                withdrawalStatus.textContent = error.message || "Erè.";
+            }
+        }
+
+        // Event Listeners
+        if (transactionsRefreshBtn) transactionsRefreshBtn.addEventListener('click', loadTransactions);
+        if (transactionFilterType) transactionFilterType.addEventListener('change', filterTransactions);
+        if (transactionFilterStatus) transactionFilterStatus.addEventListener('change', filterTransactions);
+        if (transactionSearchInput) transactionSearchInput.addEventListener('input', filterTransactions);
+
+        if (showDepositModalBtn) {
+            showDepositModalBtn.addEventListener('click', () => {
+                depositSection.hidden = false;
+                withdrawalSection.hidden = true;
+            });
+        }
+        if (cancelDepositBtn) {
+            cancelDepositBtn.addEventListener('click', () => {
+                depositSection.hidden = true;
+                depositForm.reset();
+            });
+        }
+        if (depositForm) depositForm.addEventListener('submit', handleDepositSubmit);
+
+        if (showWithdrawalModalBtn) {
+            showWithdrawalModalBtn.addEventListener('click', () => {
+                withdrawalSection.hidden = false;
+                depositSection.hidden = true;
+            });
+        }
+        if (cancelWithdrawalBtn) {
+            cancelWithdrawalBtn.addEventListener('click', () => {
+                withdrawalSection.hidden = true;
+                withdrawalForm.reset();
+            });
+        }
+        if (withdrawalForm) withdrawalForm.addEventListener('submit', handleWithdrawalSubmit);
+
+        // Set default date range (last 30 days)
+        if (transactionFromInput && !transactionFromInput.value) {
+            const from = new Date();
+            from.setDate(from.getDate() - 30);
+            transactionFromInput.value = formatDateInput(from);
+        }
+        if (transactionToInput && !transactionToInput.value) {
+            transactionToInput.value = formatDateInput(new Date());
+        }
+
+        // Initial load
+        loadTransactions();
+    </script>
+</body>
+</html>

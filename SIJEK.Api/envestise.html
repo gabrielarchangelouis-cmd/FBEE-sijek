@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIJEK | Envestise</title>
+    <link rel="stylesheet" href="portal.css">
+</head>
+<body data-page="envestise">
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="home.html">SIJEK / Envestise</a>
+            <nav class="nav">
+                <a href="login.html">Login</a>
+                <a href="admin.html">Admin</a>
+                <a href="ajan.html">Ajan</a>
+                <a href="sekrete.html">Sekrete</a>
+                <a href="envestise.html" class="active">Envestise</a>
+                <a href="kliyan.html">Kliyan</a>
+                <a href="#" data-logout>Logout</a>
+            </nav>
+        </div>
+    </header>
+    <main class="shell">
+        <section class="hero">
+            <h1>Espas Envestise</h1>
+            <p>Vizibilite sou portfolio kredi, rannman, ak nivo risk operasyon an.</p>
+        </section>
+        <section class="kpis">
+            <div class="kpi"><strong>$2.8M</strong><span>Portfolio aktif</span></div>
+            <div class="kpi"><strong>11.4%</strong><span>Rannman mwayen</span></div>
+            <div class="kpi"><strong>4.8%</strong><span>NPL aktyèl</span></div>
+            <div class="kpi"><strong>31</strong><span>Pwoje finanse</span></div>
+        </section>
+        <section class="grid">
+            <article class="card">
+                <h3>Rapo finans</h3>
+                <p>Telechaje rapò mansyèl sou cashflow, aryere, ak rentabilite.</p>
+            </article>
+            <article class="card">
+                <h3>Risk score</h3>
+                <p>Swiv nòt risk pa branch ak pa segman kliyan.</p>
+            </article>
+            <article class="card">
+                <h3>Pipeline prè</h3>
+                <p>Wè ki dosye k ap antre, k ap valide, ak k ap dekèse.</p>
+            </article>
+            <article class="card">
+                <h3>Distribisyon kapital</h3>
+                <p>Konpare alokasyon kapital pa zòn ak pa kalite pwodwi.</p>
+            </article>
+        </section>
+
+        <!-- Seksyon 1: Anplwaye yo -->
+        <section class="card" style="margin-top: 22px;">
+            <h3>1. Anplwaye yo</h3>
+            <p style="margin-bottom: 14px;">Lis ak jesyon anplwaye yo nan电力.</p>
+            <form class="form">
+                <label>
+                    Non Konplè
+                    <input type="text" data-employee-fullname placeholder="Eg: Jean Marie">
+                </label>
+                <label>
+                    Pozisyon
+                    <select data-employee-position>
+                        <option value="">Chwazi pozisyon</option>
+                        <option value="direkte_jeneral">Direkte Jeneral</option>
+                        <option value="sekrete_kredi">Sekrete Kredi</option>
+                        <option value="ajan_kredi">Ajan Kredi</option>
+                        <option value="kontab">Kontab</option>
+                        <option value="rekouvre">Ajans Rekouvreman</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </label>
+                <label>
+                    Depatman
+                    <select data-employee-department>
+                        <option value="">Chwazi depatman</option>
+                        <option value="kredi">Depatman Kredi</option>
+                        <option value="kontabilite">Kontabilite</option>
+                        <option value="rekouvreman">Rekouvreman</option>
+                        <option value="admin">Administrasyon</option>
+                    </select>
+                </label>
+                <label>
+                    Telefòn
+                    <input type="text" data-employee-phone placeholder="Eg: 50937000000">
+                </label>
+                <label>
+                    Imèl
+                    <input type="email" data-employee-email placeholder="Eg:jean@电力.ht">
+                </label>
+                <label>
+                    Dat Anbòch
+                    <input type="date" data-employee-hire-date>
+                </label>
+                <label>
+                    Salè
+                    <input type="number" step="0.01" min="0" data-employee-salary placeholder="Eg: 25000">
+                </label>
+                <button class="btn" type="button" data-add-employee>Ajoute Anplwaye</button>
+            </form>
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/employees?format=xlsx" data-filename="rapo_anplwaye.xlsx">Telechaje XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/employees?format=pdf" data-filename="rapo_anplwaye.pdf">Telechaje PDF</button>
+            </div>
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Admin</div>
+                    <div class="user-sub">Direksyon Jeneral | Direkte Jeneral | 50937001111</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Marie Noel</div>
+                    <div class="user-sub">Depatman Kredi | Sekrete Kredi | 50937002222</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Jean Pierre</div>
+                    <div class="user-sub">Depatman Kredi | Ajan Kredi | 50937003333</div>
+                </div>
+            </div>
+            <p class="footer" data-employee-status></p>
+        </section>
+
+        <!-- Seksyon 2: Envestisè yo -->
+        <section class="card" style="margin-top: 16px;">
+            <h3>2. Envestisè yo</h3>
+            <p style="margin-bottom: 14px;">Jesyon envestisè yo ak mouvman finansye yo.</p>
+            
+            <!-- Fòmil Ajoute Envestisè -->
+            <form class="form">
+                <fieldset class="subform">
+                    <legend>Enfòmasyon Envestisè</legend>
+                    <label>
+                        Kòd Envestisè
+                        <input type="text" data-investor-code placeholder="Eg: INV-001">
+                    </label>
+                    <label>
+                        Non Konplè
+                        <input type="text" data-investor-fullname placeholder="Eg: Pierre Paul">
+                    </label>
+                    <label>
+                        Kapital Inisyal
+                        <input type="number" step="0.01" min="0" data-investor-initial-capital placeholder="Eg: 100000">
+                    </label>
+                    <label>
+                        Dat Envèstisman
+                        <input type="date" data-investor-investment-date>
+                    </label>
+                    <label>
+                        Kantite Aksyon
+                        <input type="number" min="1" step="1" data-investor-share-count placeholder="Eg: 10">
+                    </label>
+                </fieldset>
+                <button class="btn" type="button" data-add-investor>Ajoute Envestisè</button>
+            </form>
+
+            <!-- Fòsil Mouvman Envestisman -->
+            <form class="form" style="margin-top: 16px;">
+                <fieldset class="subform">
+                    <legend>Mouvman Kont Envèstisman</legend>
+                    <label>
+                        Chwazi Envestisè
+                        <select data-movement-investor>
+                            <option value="">Chwazi envestisè</option>
+                            <option value="1">Pierre Paul - INV-001</option>
+                            <option value="2">Marie Jean - INV-002</option>
+                            <option value="3">Jean Claude - INV-003</option>
+                        </select>
+                    </label>
+                    <label>
+                        Tip Mouvman
+                        <select data-movement-type>
+                            <option value="">Chwazi tip</option>
+                            <option value="depoze">Depoze</option>
+                            <option value="retrait">Retrè</option>
+                        </select>
+                    </label>
+                    <label>
+                        Montan
+                        <input type="number" step="0.01" min="0" data-movement-amount placeholder="Eg: 50000">
+                    </label>
+                    <label>
+                        Dat Mouvman
+                        <input type="date" data-movement-date>
+                    </label>
+                    <label>
+                        Nòt
+                        <input type="text" data-movement-notes placeholder="Eg: Envèstisman adisyonèl">
+                    </label>
+                </fieldset>
+                <button class="btn" type="button" data-add-movement>Ajoute Mouvman</button>
+            </form>
+
+            <div class="report-actions" style="margin-top: 12px;">
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/investors?format=xlsx" data-filename="rapo_envestise.xlsx">Telechaje XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/investors?format=pdf" data-filename="rapo_envestise.pdf">Telechaje PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/investor_movements?format=xlsx" data-filename="rapo_mouvman.xlsx">Mouvman XLSX</button>
+            </div>
+
+            <!-- Lis Envestisè -->
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item">
+                    <div class="user-main">Pierre Paul</div>
+                    <div class="user-sub">Kòd: INV-001 | Kapital: $100,000 | Aksyon: 10 | Dat: 2024-01-15</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Marie Jean</div>
+                    <div class="user-sub">Kòd: INV-002 | Kapital: $75,000 | Aksyon: 7 | Dat: 2024-02-20</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Jean Claude</div>
+                    <div class="user-sub">Kòd: INV-003 | Kapital: $150,000 | Aksyon: 15 | Dat: 2024-03-10</div>
+                </div>
+            </div>
+            <p class="footer" data-investor-status></p>
+        </section>
+    </main>
+    <script src="portal.js"></script>
+</body>
+</html>
