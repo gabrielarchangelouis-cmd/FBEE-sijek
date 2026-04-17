@@ -71,6 +71,7 @@ public static class SeedData
             "Admin",
             "Ajan Kredi",
             "Sekrete Kredi",
+            "Envestise",
             "Kliyan",
             "Kontab",
             "Direkte Jeneral",
@@ -150,6 +151,16 @@ public static class SeedData
                 Permissions.OpefRaporepartisyonBenefis,
                 Permissions.PfKrediSimilasyonAmortisman,
                 Permissions.KourantRapoRekiperasyon,
+                Permissions.InvestiseImaj,
+                Permissions.InvestiseKontra,
+                Permissions.InvestiseSetifika,
+                Permissions.InvestiseBenefisye
+            },
+            ["Envestise"] = new List<string>
+            {
+                Permissions.OpefRapoPaSosyal,
+                Permissions.OpefBnr,
+                Permissions.OpefRaporepartisyonBenefis,
                 Permissions.InvestiseImaj,
                 Permissions.InvestiseKontra,
                 Permissions.InvestiseSetifika,

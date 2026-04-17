@@ -60,6 +60,106 @@ class ApiService {
     }
   }
 
+  Future<Map<String, dynamic>> saveRegistrationDraft(Map<String, dynamic> payload) async {
+    final token = Session.token;
+    if (token == null) {
+      return {'ok': false, 'message': 'Ou pa konekte.'};
+    }
+
+    try {
+      final response = await _client.post(
+        Uri.parse('$apiBaseUrl/registrations/draft'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+        body: jsonEncode(payload),
+      );
+
+      if (response.statusCode != 200) {
+        return {
+          'ok': false,
+          'message': _extractMessage(response.body) ?? 'Pa kapab sove brouyon an.'
+        };
+      }
+
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return {'ok': true, 'data': data};
+    } on SocketException {
+      return {'ok': false, 'offline': true, 'message': 'Pa gen entenèt kounye a.'};
+    } on http.ClientException {
+      return {'ok': false, 'offline': true, 'message': 'Pa kapab kontakte sèvè a.'};
+    } catch (_) {
+      return {'ok': false, 'offline': true, 'message': 'Gen yon pwoblèm rezo.'};
+    }
+  }
+
+  Future<Map<String, dynamic>> getRegistrationDraft(String clientCode) async {
+    final token = Session.token;
+    if (token == null) {
+      return {'ok': false, 'message': 'Ou pa konekte.'};
+    }
+
+    try {
+      final response = await _client.get(
+        Uri.parse('$apiBaseUrl/registrations/draft/$clientCode'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode != 200) {
+        return {
+          'ok': false,
+          'message': _extractMessage(response.body) ?? 'Kòd kliyan an pa jwenn.'
+        };
+      }
+
+      final data = jsonDecode(response.body) as Map<String, dynamic>;
+      return {'ok': true, 'data': data};
+    } on SocketException {
+      return {'ok': false, 'offline': true, 'message': 'Pa gen entenèt kounye a.'};
+    } on http.ClientException {
+      return {'ok': false, 'offline': true, 'message': 'Pa kapab kontakte sèvè a.'};
+    } catch (_) {
+      return {'ok': false, 'offline': true, 'message': 'Gen yon pwoblèm rezo.'};
+    }
+  }
+
+  Future<Map<String, dynamic>> listRegistrationDrafts({int limit = 20}) async {
+    final token = Session.token;
+    if (token == null) {
+      return {'ok': false, 'message': 'Ou pa konekte.'};
+    }
+
+    try {
+      final response = await _client.get(
+        Uri.parse('$apiBaseUrl/registrations/drafts?limit=$limit'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      );
+
+      if (response.statusCode != 200) {
+        return {
+          'ok': false,
+          'message': _extractMessage(response.body) ?? 'Pa kapab chaje lis brouyon yo.'
+        };
+      }
+
+      final data = jsonDecode(response.body) as List<dynamic>;
+      return {'ok': true, 'data': data};
+    } on SocketException {
+      return {'ok': false, 'offline': true, 'message': 'Pa gen entenèt kounye a.'};
+    } on http.ClientException {
+      return {'ok': false, 'offline': true, 'message': 'Pa kapab kontakte sèvè a.'};
+    } catch (_) {
+      return {'ok': false, 'offline': true, 'message': 'Gen yon pwoblèm rezo.'};
+    }
+  }
+
   String? _extractMessage(String body) {
     try {
       final data = jsonDecode(body);

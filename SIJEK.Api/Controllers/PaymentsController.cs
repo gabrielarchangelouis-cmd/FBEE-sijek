@@ -26,17 +26,25 @@ public class PaymentsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IEnumerable<PaymentDto>>> GetAll()
+    public async Task<ActionResult<IEnumerable<PaymentDto>>> GetAll(
+        [FromQuery] int? creditRequestId = null,
+        [FromQuery] string? clientCode = null)
     {
-        var items = await _db.Payments
-            .Select(p => new PaymentDto
-            {
-                Id = p.Id,
-                CreditRequestId = p.CreditRequestId,
-                PaymentDate = p.PaymentDate,
-                Amount = p.Amount,
-                Status = p.Status
-            })
+        var query = _db.Payments
+            .AsNoTracking()
+            .AsQueryable();
+
+        if (creditRequestId.HasValue)
+            query = query.Where(p => p.CreditRequestId == creditRequestId.Value);
+
+        if (!string.IsNullOrWhiteSpace(clientCode))
+        {
+            var normalizedClientCode = clientCode.Trim();
+            query = query.Where(p => p.CreditRequest.Client.ClientCode == normalizedClientCode);
+        }
+
+        var items = await BuildPaymentDtoQuery(query)
+            .OrderByDescending(p => p.PaymentDate)
             .ToListAsync();
         return Ok(items);
     }
@@ -44,17 +52,11 @@ public class PaymentsController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<PaymentDto>> GetById(int id)
     {
-        var p = await _db.Payments.FindAsync(id);
+        var p = await BuildPaymentDtoQuery(_db.Payments.AsNoTracking().Where(x => x.Id == id))
+            .FirstOrDefaultAsync();
         if (p == null) return NotFound();
 
-        return Ok(new PaymentDto
-        {
-            Id = p.Id,
-            CreditRequestId = p.CreditRequestId,
-            PaymentDate = p.PaymentDate,
-            Amount = p.Amount,
-            Status = p.Status
-        });
+        return Ok(p);
     }
 
     [HttpPost]
@@ -71,14 +73,10 @@ public class PaymentsController : ControllerBase
         _db.Payments.Add(p);
         await _db.SaveChangesAsync();
 
-        return CreatedAtAction(nameof(GetById), new { id = p.Id }, new PaymentDto
-        {
-            Id = p.Id,
-            CreditRequestId = p.CreditRequestId,
-            PaymentDate = p.PaymentDate,
-            Amount = p.Amount,
-            Status = p.Status
-        });
+        var created = await BuildPaymentDtoQuery(_db.Payments.AsNoTracking().Where(x => x.Id == p.Id))
+            .FirstAsync();
+
+        return CreatedAtAction(nameof(GetById), new { id = p.Id }, created);
     }
 
     [HttpPut("{id:int}")]
@@ -416,5 +414,40 @@ public class PaymentsController : ControllerBase
             FailureReason = p.FailureReason,
             Notes = p.Notes
         };
+    }
+
+    private IQueryable<PaymentDto> BuildPaymentDtoQuery(IQueryable<Payment> query)
+    {
+        return query.Select(p => new PaymentDto
+        {
+            Id = p.Id,
+            CreditRequestId = p.CreditRequestId,
+            ClientCode = p.CreditRequest.Client.ClientCode,
+            ClientName = p.CreditRequest.Client.FullName,
+            ClientFileNumber = p.CreditRequest.ClientFileNumber,
+            LoanNumber = p.CreditRequest.LoanNumber,
+            DurationMonths = p.CreditRequest.DurationMonths,
+            DisbursementDate = p.CreditRequest.DisbursementDate ?? p.CreditRequest.LoanStartDate,
+            ScheduledDueDate = p.CreditRequest.FirstPaymentDate,
+            PaymentDate = p.PaymentDate,
+            Amount = p.Amount,
+            Status = p.Status,
+            PaymentMethod = _db.ExternalPayments
+                .Where(ep => ep.PaymentId == p.Id)
+                .Select(ep => (PaymentMethod?)ep.PaymentMethod)
+                .FirstOrDefault(),
+            PaymentMethodName = _db.ExternalPayments
+                .Where(ep => ep.PaymentId == p.Id)
+                .Select(ep => ep.PaymentMethod.ToString())
+                .FirstOrDefault(),
+            ExternalPaymentReference = _db.ExternalPayments
+                .Where(ep => ep.PaymentId == p.Id)
+                .Select(ep => ep.ExternalReference ?? ep.Reference)
+                .FirstOrDefault(),
+            Notes = _db.ExternalPayments
+                .Where(ep => ep.PaymentId == p.Id)
+                .Select(ep => ep.Notes)
+                .FirstOrDefault()
+        });
     }
 }

@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIJEK | Operasyon ak Finans (OPEF)</title>
-    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="portal.css?v=20260319d">
 </head>
 <body data-page="opef">
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="home.html">SIJEK / OPEF</a>
-            <nav class="nav">
+<nav class="nav">
                 <a href="login.html">Login</a>
                 <a href="admin.html">Admin</a>
                 <a href="ajan.html">Ajan</a>
@@ -27,212 +27,400 @@
     <main class="shell">
         <section class="hero">
             <h1>Operasyon ak Finans (OPEF)</h1>
-            <p>Jesyon operasyon finansye, rapò kredi, swivi jounalye, jesyon pòtfèy, ak rapò kouran.</p>
+            <p>Preview ak telechajman pou sheet yo nan workbook FBEE 2.0 a.</p>
         </section>
+
+        <section class="admin-section-nav" aria-label="Seksyon OPEF yo">
+            <button class="admin-section-tab is-active" type="button" data-opef-tab="baz-done-2" data-icon="BD">Baz done 2.0</button>
+            <button class="admin-section-tab" type="button" data-opef-tab="swivi-kliyan" data-icon="SK">Swivi kliyan</button>
+            <button class="admin-section-tab" type="button" data-opef-tab="rezime-finans" data-icon="RF">Rezime finans</button>
+            <button class="admin-section-tab" type="button" data-opef-tab="envestise-rapo" data-icon="ER">Rapo envestise</button>
+            <button class="admin-section-tab" type="button" data-opef-tab="kalandriye-peman" data-icon="KP">Kalandriye peman</button>
+        </section>
+
         <section class="kpis">
-            <div class="kpi"><strong>3,500</strong><span>Dosye kredi aktif</span></div>
-            <div class="kpi"><strong>92%</strong><span>To rekiperasyon</span></div>
-            <div class="kpi"><strong>4.8%</strong><span>NPL</span></div>
-            <div class="kpi"><strong>45M</strong><span>Total Pòtfèy</span></div>
+            <div class="kpi"><strong>Repetwa</strong><span>Sheet kliyan prensipal la</span></div>
+            <div class="kpi"><strong>Dekese</strong><span>Swivi dosye kliyan kredi yo</span></div>
+            <div class="kpi"><strong>Finans</strong><span>Rezime, eta rezilta, bilan</span></div>
+            <div class="kpi"><strong>Envestise</strong><span>Pa sosyal, BNR, benefis</span></div>
         </section>
 
-        <!-- Seksyon 1: Administrasyon Kredi a ak Rapò Yo -->
-        <section class="card" style="margin-top: 22px;">
-            <h3>1. Administrasyon Kredi a ak Rapò Yo</h3>
-            <p style="margin-bottom: 14px;">Jesyon ak swivisman tout operasyon kredi yo, parametraj, ak rapò global.</p>
-            
-            <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kredi/konplè?format=xlsx" data-filename="rapo_kredi_konple.xlsx">Rapò Kredi Konplè XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kredi/konplè?format=pdf" data-filename="rapo_kredi_konple.pdf">Rapò Kredi Konplè PDF</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kredi/estati?format=xlsx" data-filename="rapo_estati_kredi.xlsx">Rapò Estati XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kredi/estati?format=pdf" data-filename="rapo_estati_kredi.pdf">Rapò Estati PDF</button>
-            </div>
-            
-            <form class="form" style="margin-top: 16px;">
-                <label>
-                    Sèvi ak Parametraj Kredi
-                    <select data-kredi-param>
-                        <option value="">Chwazi operasyon</option>
-                        <option value="taux">Tauxenterè</option>
-                        <option value="plafon">Plafon Prè</option>
-                        <option value="dure">Dire Maksimòm</option>
-                        <option value="penalite">Penalite Reta</option>
-                        <option value="garanti">Egzigjans Garanti</option>
-                    </select>
-                </label>
-                <button class="btn" type="button" data-update-param=Mete ajou Paramet</button>
-            </form>
-            
-            <div class="users-list" style="margin-top: 12px;">
-                <div class="user-item">
-                    <div class="user-main">Dokiman Kredi</div>
-                    <div class="user-sub">Dosye prè, kontra, ak dokiman sipò</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Estati Kredi</div>
-                    <div class="user-sub">Apwouve, Dekèse, Aktif, An Reta, Ramble</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Apwobasyon Jeraki</div>
-                    <div class="user-sub">Nivo apwobasyon: Ajans, Branch, Sje</div>
-                </div>
-            </div>
-            <p class="footer" data-kredi-status></p>
-        </section>
+        <section class="card admin-panel is-open" style="margin-top: 22px;" data-opef-panel="baz-done-2">
+            <h3>1. Repetwa 2.0 ak Workbook konple</h3>
+            <p style="margin-bottom: 14px;">Sheet `Repetwa 2.0` a ansanm ak workbook konple ki ranpli soti nan fich Excel la.</p>
 
-        <!-- Seksyon 2: Rapò Swivi Jounalye Yo -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>2. Rapò Swivi Jounalye Yo</h3>
-            <p style="margin-bottom: 14px;">Rapò jounalye sou operasyon finansye Chak Jou: entrada, sòti, balans.</p>
-            
-            <div class="admin-client-actions" style="margin-bottom: 12px;">
+            <div class="admin-client-actions" style="margin-bottom: 12px;" data-report-filter-scope="opef-workbook">
                 <label>
                     Soti
-                    <input type="date" data-jounalye-from>
+                    <input type="date" data-opef-workbook-from data-report-from>
                 </label>
                 <label>
                     Jiska
-                    <input type="date" data-jounalye-to>
+                    <input type="date" data-opef-workbook-to data-report-to>
                 </label>
-                <button class="btn btn-soft" type="button" data-jounalye-generate>Jenere Rapò</button>
             </div>
-            
+
             <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/jounalye/konplè?format=xlsx" data-filename="rapo_jounalye.xlsx">Telechaje XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/jounalye/konplè?format=pdf" data-filename="rapo_jounalye.pdf">Telechaje PDF</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/jounalye/resime?format=xlsx" data-filename="rapo_jounalye_resime.xlsx">Resime XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/jounalye/resime?format=pdf" data-filename="rapo_jounalye_resime.pdf">Resime PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/clients?format=xlsx" data-filename="repetwa_2_0.xlsx">Repetwa 2.0 XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/clients?format=pdf" data-filename="repetwa_2_0.pdf">Repetwa 2.0 PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=xlsx" data-filename="rapo_kliyan_dekese.xlsx">Kliyan dekese XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=pdf" data-filename="rapo_kliyan_dekese.pdf">Kliyan dekese PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/workbook-konple" data-format="xlsx" data-filename="fbee_workbook_konple.xlsx">Workbook konple</button>
             </div>
-            
+
             <div class="users-list" style="margin-top: 12px;">
-                <div class="user-item">
-                    <div class="user-main">Flux Entrant</div>
-                    <div class="user-sub">Resepsyon peman, depo, ak lòt entrada</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Flux Sòti</div>
-                    <div class="user-sub">Debousman, transfè, ak pemanbay</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Balans Jounalye</div>
-                    <div class="user-sub">Balans kanè, bank, ak kasy</div>
+                <div class="user-item payment-calendar-highlight">
+                    <div class="user-main">Workbook sa a pran menm model ak fich la</div>
+                    <div class="user-sub">Nou ranpli `Repetwa 2.0`, `Rapo Kliyan dekese yo`, `Rapo Rezime peryod la`, `Eta Rezilta yo`, `Rapo Bilan - an`, ak sheet envestise yo sou menm estrikti Excel la.</div>
                 </div>
             </div>
-            <p class="footer" data-jounalye-status></p>
+
+            <div class="payment-calendar-table-wrap" style="margin-top: 14px;">
+                <table class="payment-calendar-table">
+                    <thead>
+                        <tr>
+                            <th>ID Kliyan (Auto)</th>
+                            <th>Siyati kliyan-an</th>
+                            <th>Non kliyan-an</th>
+                            <th>Adres kliyan-an</th>
+                            <th>Montan denye pre</th>
+                            <th>Non avalize</th>
+                            <th>Estati kliyan FBEE</th>
+                            <th>Aktif</th>
+                        </tr>
+                    </thead>
+                    <tbody data-opef-repetwa-body>
+                        <tr>
+                            <td colspan="8" class="payment-calendar-empty">Ap tann preview Repetwa 2.0 a.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="footer" data-opef-repetwa-status></p>
         </section>
 
-        <!-- Seksyon 3: Rapò Jesyon Pòtfèy (PF) Kredi a -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>3. Rapò Jesyon Pòtfèy (PF) Kredi a</h3>
-            <p style="margin-bottom: 14px;">Analiz ak rapò detaye sou pòtfèy kredi a: risk, rannman, ak kvalite.</p>
-            
+        <section class="card admin-panel" style="margin-top: 16px;" data-opef-panel="swivi-kliyan" hidden>
+            <h3>2. Tablo swivi kliyan yo</h3>
+            <p style="margin-bottom: 14px;">`Tablo swivi kliyan ki peye` ak `Rapo Kliyan dekese yo`.</p>
+
             <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/portefèy/rapò?format=xlsx" data-filename="rapo_portefèy.xlsx">Rapò Pòtfèy XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/portefèy/rapò?format=pdf" data-filename="rapo_portefèy.pdf">Rapò Pòtfèy PDF</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/portefèy/risk?format=xlsx" data-filename="rapo_risk.xlsx">Analiz Risk XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/portefèy/risk?format=pdf" data-filename="rapo_risk.pdf">Analiz Risk PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/peye?format=xlsx" data-filename="tablo_swivi_kliyan_ki_peye.xlsx">Kliyan ki peye XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/swivi/peye?format=pdf" data-filename="tablo_swivi_kliyan_ki_peye.pdf">Kliyan ki peye PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/opef/rapo-kliyan-dekese?format=xlsx" data-filename="rapo_kliyan_dekese_opef.xlsx">Kliyan dekese XLSX</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/opef/rapo-kliyan-dekese?format=pdf" data-filename="rapo_kliyan_dekese_opef.pdf">Kliyan dekese PDF</button>
             </div>
-            
-            <form class="form" style="margin-top: 16px;">
-                <label>
-                    Chwazi Peryòd
-                    <select data-portefèy-peryod>
-                        <option value="">Chwazi peryòd</option>
-                        <option value="mwa">Mwa Pas la</option>
-                        <option value="trimès">Trimès Pas la</option>
-                        <option value="ane">Ane Pas la</option>
-                        <option value="tout">Tout Tan</option>
-                    </select>
-                </label>
-                <label>
-                    Tipe Pòtfèy
-                    <select data-portefèy-tipe>
-                        <option value="">Chwazi tip</option>
-                        <option value="mikrokredi">Mikrokredi</option>
-                        <option value="kredi_agrikol">Kredi Agrikòl</option>
-                        <option value="kredi_komèsyal">Kredi Komèsyal</option>
-                        <option value="kredi_pèsonèl">Kredi Pèsònèl</option>
-                        <option value="tout">Tout Pòtfèy</option>
-                    </select>
-                </label>
-                <button class="btn" type="button" data-portefèy-analiz>Fè Analiz</button>
-            </form>
-            
-            <div class="users-list" style="margin-top: 12px;">
-                <div class="user-item">
-                    <div class="user-main">Kantite Prè</div>
-                    <div class="user-sub" data-pf-kantite-pre>Chaje...</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Montan Total Pòtfèy</div>
-                    <div class="user-sub" data-pf-montan-total>Chaje...</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Pousantaj Reta (>30 jou)</div>
-                    <div class="user-sub" data-pf-reta>Chaje...</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Rannman Pòtfèy (ROA)</div>
-                    <div class="user-sub" data-pf-roa>Chaje...</div>
-                </div>
+
+            <div class="opef-preview-grid" style="margin-top: 14px;">
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Tablo swivi kliyan ki peye</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ID kliyan</th>
+                                    <th>Non kliyan</th>
+                                    <th>Montan</th>
+                                    <th>Estati</th>
+                                    <th>Ajan</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-paid-body>
+                                <tr>
+                                    <td colspan="6" class="payment-calendar-empty">Ap tann preview kliyan ki peye yo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Rapo Kliyan dekese yo</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Non kliyan</th>
+                                    <th>ID kliyan</th>
+                                    <th>Dat dekese</th>
+                                    <th>Montan</th>
+                                    <th>Ajan</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-dekese-body>
+                                <tr>
+                                    <td colspan="6" class="payment-calendar-empty">Ap tann preview kliyan dekese yo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
             </div>
-            <p class="footer" data-portefèy-status></p>
+            <p class="footer" data-opef-client-report-status></p>
         </section>
 
-        <!-- Seksyon 4: Rapò Jesyon Kouran Yo -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>4. Rapò Jesyon Kouran Yo</h3>
-            <p style="margin-bottom: 14px;">Jesyon ak rapò kont kouran: bilay, move, ak jere.</p>
-            
+        <section class="card admin-panel" style="margin-top: 16px;" data-opef-panel="rezime-finans" hidden data-report-filter-scope="opef-finance">
+            <h3>3. Rapo Rezime peryod la / Eta Rezilta yo / Rapo Bilan - an</h3>
+            <p style="margin-bottom: 14px;">`Rapo Rezime peryod la`, `Eta Rezilta yo`, ak `Rapo Bilan - an` pou peryod ou chwazi a.</p>
+
+            <div class="admin-client-actions" style="margin-bottom: 12px;">
+                <label>
+                    Soti
+                    <input type="date" data-opef-finance-from data-report-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-opef-finance-to data-report-to>
+                </label>
+                <button class="btn btn-soft" type="button" data-opef-finance-apply>Mete ajou</button>
+            </div>
+
             <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/bilay?format=xlsx" data-filename="rapo_bilay.xlsx">Rapò Bilay XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/bilay?format=pdf" data-filename="rapo_bilay.pdf">Rapò Bilay PDF</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/move?format=xlsx" data-filename="rapo_move.xlsx">Rapò Move XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/move?format=pdf" data-filename="rapo_move.pdf">Rapò Move PDF</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/kouran/jere?format=xlsx" data-filename="rapo_jere.xlsx">Rapò Jere XLSX</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/kouran/jere?format=pdf" data-filename="rapo_jere.pdf">Rapò Jere PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/rezime" data-format="xlsx" data-filename="rapo_rezime_peryod_la.xlsx">Rezime XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/rezime" data-format="pdf" data-filename="rapo_rezime_peryod_la.pdf">Rezime PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/eta-rezilta" data-format="xlsx" data-filename="eta_rezilta_yo.xlsx">Eta rezilta XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/eta-rezilta" data-format="pdf" data-filename="eta_rezilta_yo.pdf">Eta rezilta PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/bilan" data-format="xlsx" data-filename="rapo_bilan_an.xlsx">Bilan XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/bilan" data-format="pdf" data-filename="rapo_bilan_an.pdf">Bilan PDF</button>
             </div>
-            
-            <form class="form" style="margin-top: 16px;">
-                <label>
-                    Non Kont Kouran
-                    <input type="text" data-kouran-non placeholder="Eg: Kouran Prensipal">
-                </label>
-                <label>
-                    Tip Operasyon
-                    <select data-kouran-tipe>
-                        <option value="">Chwazi tip</option>
-                        <option value="depo">Depo</option>
-                        <option value="retrè">Retrè</option>
-                        <option value="transfè">Transfè</option>
-                        <option value="peman">Peman</option>
-                    </select>
-                </label>
-                <label>
-                    Montan
-                    <input type="number" step="0.01" min="0" data-kouran-montan placeholder="Eg: 10000">
-                </label>
-                <button class="btn" type="button" data-kouran-ajoute=Ajoute Operasyon</button>
-            </form>
-            
-            <div class="users-list" style="margin-top: 12px;">
+
+            <div class="kpis payment-calendar-kpis">
+                <div class="kpi"><strong data-opef-finance-clients>0</strong><span>Kliyan diferan</span></div>
+                <div class="kpi"><strong data-opef-finance-disbursed>G 0.00</strong><span>Total dekese</span></div>
+                <div class="kpi"><strong data-opef-finance-paid>G 0.00</strong><span>Total peye</span></div>
+                <div class="kpi"><strong data-opef-finance-net>G 0.00</strong><span>Rezilta net</span></div>
+            </div>
+
+            <div class="users-list opef-summary-list" style="margin-top: 14px;" data-opef-finance-summary>
                 <div class="user-item">
-                    <div class="user-main">Kont Bilay</div>
-                    <div class="user-sub">Kont kouran ki nan balans pozitif</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Kont Move</div>
-                    <div class="user-sub">Kont kouran ki nan balans negatif</div>
-                </div>
-                <div class="user-item">
-                    <div class="user-main">Kont Jere</div>
-                    <div class="user-sub">Kont kouran ki bezwen swivisman espesyal</div>
+                    <div class="user-main">Preview finansye a poko chaje.</div>
+                    <div class="user-sub">Mete yon peryod epi klike sou "Mete ajou".</div>
                 </div>
             </div>
-            <p class="footer" data-kouran-status></p>
+            <p class="footer" data-opef-finance-status></p>
         </section>
 
+        <section class="card admin-panel" style="margin-top: 16px;" data-opef-panel="envestise-rapo" hidden data-report-filter-scope="opef-investor">
+            <h3>4. Rapo pasosyal Envestise yo / BNR / Rapo Repatisyon benefis yo</h3>
+            <p style="margin-bottom: 14px;">Sheet envestise yo menm jan yo parèt nan workbook la.</p>
+
+            <div class="admin-client-actions" style="margin-bottom: 12px;">
+                <label>
+                    Soti
+                    <input type="date" data-opef-investor-from data-report-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-opef-investor-to data-report-to>
+                </label>
+                <button class="btn btn-soft" type="button" data-opef-investor-apply>Mete ajou</button>
+            </div>
+
+            <div class="report-actions">
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/pa-sosyal" data-format="xlsx" data-filename="rapo_pasosyal_envestise.xlsx">Pa sosyal XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/pa-sosyal" data-format="pdf" data-filename="rapo_pasosyal_envestise.pdf">Pa sosyal PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/bnr" data-format="xlsx" data-filename="bnr.xlsx">BNR XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/bnr" data-format="pdf" data-filename="bnr.pdf">BNR PDF</button>
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/repatisyon-benefis" data-format="xlsx" data-filename="rapo_repatisyon_benefis.xlsx">Repatisyon XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/opef/repatisyon-benefis" data-format="pdf" data-filename="rapo_repatisyon_benefis.pdf">Repatisyon PDF</button>
+            </div>
+
+            <div class="kpis payment-calendar-kpis">
+                <div class="kpi"><strong data-opef-investor-count>0</strong><span>Kantite envestise</span></div>
+                <div class="kpi"><strong data-opef-investor-total>G 0.00</strong><span>Total kapital</span></div>
+                <div class="kpi"><strong data-opef-investor-deposits>G 0.00</strong><span>Total apo</span></div>
+                <div class="kpi"><strong data-opef-investor-net>G 0.00</strong><span>Rezilta pou pataje</span></div>
+            </div>
+
+            <div class="opef-preview-grid" style="margin-top: 14px;">
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Rapo pasosyal Envestise yo</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>Kod envestise</th>
+                                    <th>Non</th>
+                                    <th>Kapital inisyal</th>
+                                    <th>Apo</th>
+                                    <th>Prelevman</th>
+                                    <th>Total kapital</th>
+                                    <th>%</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-investor-capital-body>
+                                <tr>
+                                    <td colspan="7" class="payment-calendar-empty">Ap tann preview envestise yo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>BNR / Rapo Repatisyon benefis yo</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>Kod</th>
+                                    <th>Non</th>
+                                    <th>Kapital</th>
+                                    <th>%</th>
+                                    <th>Benefis</th>
+                                    <th>Kapital final</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-investor-profit-body>
+                                <tr>
+                                    <td colspan="6" class="payment-calendar-empty">Ap tann preview repatisyon an.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+            <p class="footer" data-opef-investor-status></p>
+        </section>
+
+        <section class="card admin-panel" style="margin-top: 16px;" data-report-filter-scope="payment-calendar" data-opef-panel="kalandriye-peman" hidden>
+            <h3>5. Kalandriye Peman</h3>
+            <p style="margin-bottom: 14px;">Swiv peryod peman yo epi telechaje rapo kalandriye a nan fom Excel oswa PDF.</p>
+
+            <div class="admin-client-actions payment-calendar-filters" style="margin-bottom: 12px;">
+                <label>
+                    Soti
+                    <input type="date" data-payment-calendar-from data-report-from>
+                </label>
+                <label>
+                    Jiska
+                    <input type="date" data-payment-calendar-to data-report-to>
+                </label>
+                <label>
+                    ID Kredi
+                    <input type="number" min="1" placeholder="Eg: 25" data-payment-calendar-credit-request-id>
+                </label>
+                <label>
+                    Kod kliyan
+                    <input type="text" placeholder="Eg: FBEE-F-017601-0001" data-payment-calendar-client-code>
+                </label>
+                <button class="btn btn-soft" type="button" data-payment-calendar-apply>Mete ajou</button>
+            </div>
+
+            <div class="report-actions">
+                <button class="btn" type="button" data-filtered-report-download data-endpoint-base="/api/reports/pf/kalandriye" data-format="xlsx" data-filename="rapo_kalandriye_peman.xlsx">Telechaje XLSX</button>
+                <button class="btn btn-soft" type="button" data-filtered-report-download data-endpoint-base="/api/reports/pf/kalandriye" data-format="pdf" data-filename="rapo_kalandriye_peman.pdf">Telechaje PDF</button>
+            </div>
+
+            <div class="users-list" style="margin-top: 12px;">
+                <div class="user-item payment-calendar-highlight">
+                    <div class="user-main">Peryod aktif</div>
+                    <div class="user-sub" data-payment-calendar-summary>Chwazi peryod ou vle analize a.</div>
+                </div>
+                <div class="user-item">
+                    <div class="user-main">Sa rapo a bay</div>
+                    <div class="user-sub">ID kredi, dat peman, ak montan pou tout peman ki tonbe nan peryod la.</div>
+                </div>
+            </div>
+            <div class="kpis payment-calendar-kpis">
+                <div class="kpi"><strong data-payment-calendar-count>0</strong><span>Kantite peman</span></div>
+                <div class="kpi"><strong data-payment-calendar-total>G 0.00</strong><span>Total nan peryod la</span></div>
+                <div class="kpi"><strong data-payment-calendar-latest>Pa gen</strong><span>Dernye dat peman</span></div>
+                <div class="kpi"><strong data-payment-calendar-late-count>0</strong><span>Dosye an reta</span></div>
+            </div>
+            <div class="payment-calendar-table-wrap" style="margin-top: 14px;">
+                <table class="payment-calendar-table">
+                    <thead>
+                        <tr>
+                            <th>ID Peman</th>
+                            <th>ID Kredi</th>
+                            <th>Kod kliyan</th>
+                            <th>Nimewo pre</th>
+                            <th>Dat dekese</th>
+                            <th>Dat echeyans</th>
+                            <th>Dat</th>
+                            <th>Nonb reta</th>
+                            <th>Jou ekoule</th>
+                            <th>Montan</th>
+                            <th>Montan / jou</th>
+                            <th>Metod</th>
+                            <th>Referans</th>
+                            <th>Memo</th>
+                            <th>Estati</th>
+                            <th>Estati Pre-a</th>
+                            <th>Aksyon Rekouvreman</th>
+                        </tr>
+                    </thead>
+                    <tbody data-payment-calendar-body>
+                        <tr>
+                            <td colspan="17" class="payment-calendar-empty">Chwazi yon peryod pou chaje preview a.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="payment-calendar-memo-panel">
+                <div class="payment-calendar-memo-header">
+                    <h4>Memo aktif yo</h4>
+                    <button class="btn btn-soft" type="button" data-payment-calendar-enable-notifications>Aktive notifikasyon</button>
+                </div>
+                <div class="users-list" data-payment-calendar-memo-list>
+                    <div class="user-item">
+                        <div class="user-main">Pa gen memo aktif</div>
+                        <div class="user-sub">Le gen echeyans ki antre nan yon nivo rapel, yo ap paret isit la.</div>
+                    </div>
+                </div>
+                <p class="footer" data-payment-calendar-notify-status>Notifikasyon yo poko aktive.</p>
+            </div>
+            <div class="payment-calendar-memo-panel">
+                <div class="payment-calendar-memo-header">
+                    <h4>Tablo Fomil Excel</h4>
+                    <div class="report-actions">
+                        <button class="btn" type="button" data-payment-formula-download data-format="xlsx">Telechaje XLSX</button>
+                        <button class="btn btn-soft" type="button" data-payment-formula-download data-format="pdf">Telechaje PDF</button>
+                    </div>
+                </div>
+                <div class="users-list" data-payment-formula-meta>
+                    <div class="user-item">
+                        <div class="user-main">Fich kliyan an</div>
+                        <div class="user-sub">Filtre sou yon sel kredi oswa yon sel kliyan pou jenere kalandriye peman kliyan an ak menm model Excel la.</div>
+                    </div>
+                </div>
+                <div class="payment-calendar-table-wrap" style="margin-top: 14px;">
+                    <table class="payment-calendar-table payment-formula-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Date</th>
+                                <th>Porsyon Prensipal</th>
+                                <th>Entere</th>
+                                <th>Jou Reta</th>
+                                <th>Montan Penalite</th>
+                                <th>Kantite Kob Kliyan ap Peye</th>
+                                <th>Estati Pre-a</th>
+                                <th>Aksyon Rekouvreman</th>
+                            </tr>
+                        </thead>
+                        <tbody data-payment-formula-body>
+                            <tr>
+                                <td colspan="9" class="payment-calendar-empty">Pa gen kredi chwazi pou jenere tablo fomil la.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="footer" data-payment-formula-status>Tablo fomil la poko jenere.</p>
+            </div>
+            <p class="footer" data-payment-calendar-status></p>
+        </section>
     </main>
-    <script src="portal.js"></script>
+    <script src="portal.js?v=20260319d"></script>
 </body>
 </html>

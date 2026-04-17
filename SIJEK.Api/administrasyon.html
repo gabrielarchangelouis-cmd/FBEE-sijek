@@ -4,13 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIJEK | Administrasyon Jeneral</title>
-    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="portal.css?v=20260319c">
 </head>
 <body data-page="administrasyon">
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand" href="home.html">SIJEK / Administrasyon</a>
-            <nav class="nav">
+<nav class="nav">
                 <a href="login.html">Login</a>
                 <a href="admin.html">Admin</a>
                 <a href="ajan.html">Ajan</a>
@@ -18,6 +18,8 @@
                 <a href="administrasyon.html" class="active">Administrasyon</a>
                 <a href="envestise.html">Envestise</a>
                 <a href="kliyan.html">Kliyan</a>
+                <a href="fondasyon.html">Fondasyon FBE</a>
+                <a href="opef.html">OPEF</a>
                 <a href="#" data-logout>Logout</a>
             </nav>
         </div>
@@ -25,25 +27,35 @@
     <main class="shell">
         <section class="hero">
             <h1>Administrasyon Jeneral</h1>
-            <p>Jesyon dokiman administratif, atestasyon, konje, lèt ak lòt fòm administr>
-        </sectionativ yo.</p>
+            <p>Jesyon dokiman administratif, atestasyon, konje, let ak lot fom administratif yo.</p>
+        </section>
 
-        <!-- Seksyon 1: Aki Dedwa Yo -->
-        <section class="card" style="margin-top: 22px;">
+        <section class="admin-section-nav" aria-label="Seksyon administrasyon yo">
+            <button class="admin-section-tab is-active" type="button" data-admin-tab="aki-dedwa" data-icon="AK">Aki dedwa</button>
+            <button class="admin-section-tab" type="button" data-admin-tab="jesyon-konje" data-icon="KN">Jesyon konje</button>
+            <button class="admin-section-tab" type="button" data-admin-tab="konvokasyon" data-icon="KV">Konvokasyon</button>
+            <button class="admin-section-tab" type="button" data-admin-tab="let-administrativ" data-icon="LT">Let administrativ</button>
+            <button class="admin-section-tab" type="button" data-admin-tab="lot-fom" data-icon="FM">Tout lot fom</button>
+            <button class="admin-section-tab" type="button" data-admin-tab="atestasyon-setifika" data-icon="AS">Atestasyon setifika</button>
+        </section>
+
+        <section class="card admin-panel is-open" data-admin-panel="aki-dedwa">
             <h3>1. Aki Dedwa Yo</h3>
-            <p style="margin-bottom: 14px;">Lis akz ak responsablite itilizatè yo nan sistèm nan.</p>
+            <p style="margin-bottom: 14px;">Lis aks ak responsablite itilizate yo nan sistem nan.</p>
             <div class="report-actions">
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="aki-dedwa">Televese Dokiman</button>
                 <button class="btn" type="button" data-report-download data-endpoint="/api/reports/droits?format=xlsx" data-filename="rapo_dwa.xlsx">Telechaje XLSX</button>
                 <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/droits?format=pdf" data-filename="rapo_dwa.pdf">Telechaje PDF</button>
             </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <div class="users-list" style="margin-top: 12px;">
                 <div class="user-item">
                     <div class="user-main">Admin</div>
-                    <div class="user-sub">Kreye itilizatè, jesyon wòl, rapò global, parametrize sistèm</div>
+                    <div class="user-sub">Kreye itilizate, jesyon wol, rapo global, parametrize sistem</div>
                 </div>
                 <div class="user-item">
                     <div class="user-main">Direkte Jeneral</div>
-                    <div class="user-sub">Aprobaci prè gwo, rapò egzekitif, sipèvizyon chèn komand</div>
+                    <div class="user-sub">Apwobasyon pre gwo, rapo egzekitif, siveyans chen komand</div>
                 </div>
                 <div class="user-item">
                     <div class="user-main">Sekrete Kredi</div>
@@ -57,17 +69,20 @@
             <p class="footer" data-report-status></p>
         </section>
 
-        <!-- Seksyon 2: Atestasyon ak Sètifika Yo -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>2. Atestasyon ak Sètifika Yo</h3>
-            <p style="margin-bottom: 14px;">Jenere ak delivre atestasyon ak sètifika pou kliyan yo.</p>
+        <section class="card admin-panel" data-admin-panel="atestasyon-setifika" hidden>
+            <h3>2. Atestasyon ak Setifika Yo</h3>
+            <p style="margin-bottom: 14px;">Jenere ak delivre atestasyon ak setifika pou kliyan yo.</p>
+            <div class="report-actions" style="margin-bottom: 12px;">
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="atestasyon-setifika">Televese Dokiman</button>
+            </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <form class="form">
                 <label>
                     Non Kliyan
                     <input type="text" data-attestation-client-name placeholder="Eg: Jean Pierre">
                 </label>
                 <label>
-                    Kòd Kliyan
+                    Kod Kliyan
                     <input type="text" data-attestation-client-code placeholder="Eg: FBEE-F-017601-0001">
                 </label>
                 <label>
@@ -75,9 +90,9 @@
                     <select data-attestation-type>
                         <option value="">Chwazi kalite</option>
                         <option value="atestasyon_kredi">Atestasyon Kredi</option>
-                        <option value="sertifika_peye">Sètifika Peman</option>
+                        <option value="sertifika_peye">Setifika Peman</option>
                         <option value="atestasyon_balans">Atestasyon Balans</option>
-                        <option value="sertifika_konfòm">Sètifika Konfòmite</option>
+                        <option value="sertifika_konfom">Setifika Konfomite</option>
                     </select>
                 </label>
                 <button class="btn" type="button" data-generate-attestation>Jenere Dokiman</button>
@@ -89,19 +104,22 @@
             <p class="footer" data-attestation-status></p>
         </section>
 
-        <!-- Seksyon 3: Jesyon Konje Yo -->
-        <section class="card" style="margin-top: 16px;">
+        <section class="card admin-panel" data-admin-panel="jesyon-konje" hidden>
             <h3>3. Jesyon Konje Yo</h3>
             <p style="margin-bottom: 14px;">Enskripsyon ak swivi konje anplwaye yo.</p>
+            <div class="report-actions" style="margin-bottom: 12px;">
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="jesyon-konje">Televese Dokiman</button>
+            </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <form class="form">
                 <label>
                     Non Anplwaye
                     <input type="text" data-leave-employee-name placeholder="Eg: Marie Noel">
                 </label>
                 <label>
-                    Sèvis
+                    Sevis
                     <select data-leave-department>
-                        <option value="">Chwazi sèvis</option>
+                        <option value="">Chwazi sevis</option>
                         <option value="kredi">Depatman Kredi</option>
                         <option value="kontabilite">Kontabilite</option>
                         <option value="rekouvreman">Rekouvreman</option>
@@ -119,7 +137,7 @@
                     </select>
                 </label>
                 <label>
-                    Dat Kòmanse
+                    Dat Komanse
                     <input type="date" data-leave-start-date>
                 </label>
                 <label>
@@ -137,21 +155,24 @@
             <p class="footer" data-leave-status></p>
         </section>
 
-        <!-- Seksyon 4: Konvokasyon Yo -->
-        <section class="card" style="margin-top: 16px;">
+        <section class="card admin-panel" data-admin-panel="konvokasyon" hidden>
             <h3>4. Konvokasyon Yo</h3>
-            <p style="margin-bottom: 14px;">Kreye ak voye konvokasyon pou rankont, seminè, ak lòt aktivite.</p>
+            <p style="margin-bottom: 14px;">Kreye ak voye konvokasyon pou rankont, semine, ak lot aktivite.</p>
+            <div class="report-actions" style="margin-bottom: 12px;">
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="konvokasyon">Televese Dokiman</button>
+            </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <form class="form">
                 <label>
                     Tit
-                    <input type="text" data-convocation-title placeholder="Eg: Rankont Chèf Branch">
+                    <input type="text" data-convocation-title placeholder="Eg: Rankont Chef Branch">
                 </label>
                 <label>
                     Deskripsyon
                     <textarea rows="3" data-convocation-description placeholder="Detay konvokasyon an..."></textarea>
                 </label>
                 <label>
-                    Dat ak Lè
+                    Dat ak Le
                     <input type="datetime-local" data-convocation-datetime>
                 </label>
                 <label>
@@ -159,10 +180,10 @@
                     <input type="text" data-convocation-location placeholder="Eg: Sal Reyinyon">
                 </label>
                 <label>
-                    Moun kiendeks
+                    Moun ki konsene
                     <select data-convocation-attendees>
                         <option value="tout">Tout Anplwaye</option>
-                        <option value="chèf_branch">Chèf Branch</option>
+                        <option value="chef_branch">Chef Branch</option>
                         <option value="kredi">Ekip Kredi</option>
                         <option value="kontabilite">Kontabilite</option>
                     </select>
@@ -178,75 +199,79 @@
             <p class="footer" data-convocation-status></p>
         </section>
 
-        <!-- Seksyon 5: Lèt Administrativ Yo -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>5. Lèt Administrativ Yo</h3>
-            <p style="margin-bottom: 14px;">Redaksyon ak voye lèt administrativ.</p>
+        <section class="card admin-panel" data-admin-panel="let-administrativ" hidden>
+            <h3>5. Let Administrativ Yo</h3>
+            <p style="margin-bottom: 14px;">Redaksyon ak voye let administrativ.</p>
+            <div class="report-actions" style="margin-bottom: 12px;">
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="let-administrativ">Televese Dokiman</button>
+            </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <form class="form">
                 <label>
-                    Sijè
+                    Sije
                     <input type="text" data-letter-subject placeholder="Eg: Notifikasyon Chanjman Politik">
                 </label>
                 <label>
-                    Destinatè
+                    Destinate
                     <select data-letter-recipient>
-                        <option value="">Chwazi destinatè</option>
+                        <option value="">Chwazi destinate</option>
                         <option value="kliyan">Kliyan</option>
                         <option value="anplwaye">Anplwaye</option>
-                        <option value="partner">Patnè</option>
-                        <option value=" все">Lòt</option>
+                        <option value="partner">Patne</option>
+                        <option value="lot">Lot</option>
                     </select>
                 </label>
                 <label>
                     Priyorite
                     <select data-letter-priority>
-                        <option value="òdinè">òdinè</option>
-                        <option value="enpòtan">Enpòtan</option>
+                        <option value="odine">Odine</option>
+                        <option value="enpotan">Enpotan</option>
                         <option value="ire">Ire</option>
                     </select>
                 </label>
                 <label>
-                    Kontni Lèt la
-                    <textarea rows="5" data-letter-content placeholder="Ekri kontni lèt la..."></textarea>
+                    Kontni let la
+                    <textarea rows="5" data-letter-content placeholder="Ekri kontni let la..."></textarea>
                 </label>
-                <button class="btn" type="button" data-generate-letter>Jenere Lèt</button>
-                <button class="btn btn-soft" type="button" data-send-letter>Voye Lèt</button>
+                <button class="btn" type="button" data-generate-letter>Jenere Let</button>
+                <button class="btn btn-soft" type="button" data-send-letter>Voye Let</button>
             </form>
             <p class="footer" data-letter-status></p>
         </section>
 
-        <!-- Seksyon 6: Tout Lòt Fòm Administrativ Yo -->
-        <section class="card" style="margin-top: 16px;">
-            <h3>6. Tout Lòt Fòm Administrativ Yo</h3>
-            <p style="margin-bottom: 14px;">Lòt dokiman ak fòm administrativ.</p>
+        <section class="card admin-panel" data-admin-panel="lot-fom" hidden>
+            <h3>6. Tout Lot Fom Administrativ Yo</h3>
+            <p style="margin-bottom: 14px;">Lot dokiman ak fom administrativ.</p>
             <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/notes?format=xlsx" data-filename="rapo_not.xlsx">Rapò Nòt</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/memos?format=xlsx" data-filename="rapo_memo.xlsx">Rapò Memo</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/contracts?format=xlsx" data-filename="rapo_kontrak.xlsx">Rapò Kontrak</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/pv?format=xlsx" data-filename="rapo_pv.xlsx">Rapò Pwosè Verbal</button>
+                <button class="btn btn-soft" type="button" data-upload-doc data-upload-category="lot-fom">Televese Dokiman</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/notes?format=xlsx" data-filename="rapo_not.xlsx">Rapo Not</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/memos?format=xlsx" data-filename="rapo_memo.xlsx">Rapo Memo</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/contracts?format=xlsx" data-filename="rapo_kontrak.xlsx">Rapo Kontrak</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/pv?format=xlsx" data-filename="rapo_pv.xlsx">Rapo Pwose Verbal</button>
             </div>
+            <p class="footer" data-upload-status>Pa gen dokiman chwazi pou seksyon sa a.</p>
             <form class="form" style="margin-top: 16px;">
                 <label>
-                    Tipe Dokiman
+                    Tip Dokiman
                     <select data-other-doc-type>
                         <option value="">Chwazi kalite</option>
-                        <option value="not">Nòt Sèvis</option>
+                        <option value="not">Not Sevis</option>
                         <option value="memo">Memo</option>
-                        <option value="kontrak">Konpatnèr/Fransize</option>
-                        <option value="pv">Pwosè Verbal</option>
-                        <option value="lòt">Lòt</option>
+                        <option value="kontrak">Konpatne oswa Fransize</option>
+                        <option value="pv">Pwose Verbal</option>
+                        <option value="lot">Lot</option>
                     </select>
                 </label>
                 <label>
                     Deskripsyon
                     <textarea rows="3" data-other-doc-description placeholder="Deskripsyon dokiman an..."></textarea>
                 </label>
-                <button class="btn" type="button" data-upload-doc>Telechaje Dokiman</button>
+                <button class="btn" type="button" data-upload-doc data-upload-category="lot-fom-form">Televese Dokiman</button>
             </form>
             <p class="footer" data-other-doc-status></p>
         </section>
-
     </main>
-    <script src="portal.js"></script>
+    <input type="file" data-admin-upload-input hidden accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg">
+    <script src="portal.js?v=20260319c"></script>
 </body>
 </html>

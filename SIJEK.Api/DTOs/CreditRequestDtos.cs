@@ -2,6 +2,9 @@ public class CreditRequestDto
 {
     public int Id { get; set; }
     public int ClientId { get; set; }
+    public string? ClientCode { get; set; }
+    public string? ClientName { get; set; }
+    public string? ClientPhone { get; set; }
     public decimal Amount { get; set; }
     public string? ClientFileNumber { get; set; }
     public string? LoanNumber { get; set; }

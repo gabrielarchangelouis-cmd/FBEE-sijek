@@ -19,6 +19,7 @@ public class CreditRequestsController : ControllerBase
     public async Task<ActionResult<IEnumerable<CreditRequestDto>>> GetAll()
     {
         var items = await _db.CreditRequests
+            .Include(c => c.Client)
             .Include(c => c.Garanties)
             .Include(c => c.Avaliseurs)
             .Include(c => c.ProofResidences)
@@ -28,6 +29,9 @@ public class CreditRequestsController : ControllerBase
         {
             Id = c.Id,
             ClientId = c.ClientId,
+            ClientCode = c.Client.ClientCode,
+            ClientName = c.Client.FullName,
+            ClientPhone = c.Client.Phone,
             Amount = c.Amount,
             ClientFileNumber = c.ClientFileNumber,
             LoanNumber = c.LoanNumber,
@@ -78,6 +82,7 @@ public class CreditRequestsController : ControllerBase
     public async Task<ActionResult<CreditRequestDto>> GetById(int id)
     {
         var c = await _db.CreditRequests
+            .Include(x => x.Client)
             .Include(x => x.Garanties)
             .Include(x => x.Avaliseurs)
             .Include(x => x.ProofResidences)
@@ -89,6 +94,9 @@ public class CreditRequestsController : ControllerBase
         {
             Id = c.Id,
             ClientId = c.ClientId,
+            ClientCode = c.Client.ClientCode,
+            ClientName = c.Client.FullName,
+            ClientPhone = c.Client.Phone,
             Amount = c.Amount,
             ClientFileNumber = c.ClientFileNumber,
             LoanNumber = c.LoanNumber,

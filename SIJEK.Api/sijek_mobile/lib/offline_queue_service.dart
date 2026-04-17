@@ -7,6 +7,8 @@ import 'api_service.dart';
 
 class OfflineQueueService {
   static const String _fileName = 'offline_registrations.json';
+  static const String _opDraft = 'draft';
+  static const String _opRegistration = 'registration';
 
   Future<File> _getQueueFile() async {
     final dir = await getApplicationDocumentsDirectory();
@@ -45,9 +47,10 @@ class OfflineQueueService {
     return items.length;
   }
 
-  Future<void> enqueue(Map<String, dynamic> payload) async {
+  Future<void> enqueueDraft(Map<String, dynamic> payload) async {
     final items = await _readQueue();
     items.add({
+      'op': _opDraft,
       'payload': payload,
       'createdAt': DateTime.now().toIso8601String(),
       'attempts': 0,
@@ -70,7 +73,12 @@ class OfflineQueueService {
         continue;
       }
 
-      final result = await api.createRegistration(Map<String, dynamic>.from(payload));
+      final op = item['op']?.toString();
+      final normalized = Map<String, dynamic>.from(payload);
+      // Backward compatibility for old queue items saved before op routing.
+      final result = (op == _opRegistration || op == null)
+          ? await api.createRegistration(normalized)
+          : await api.saveRegistrationDraft(normalized);
       if (result['ok'] == true) {
         sent += 1;
       } else {

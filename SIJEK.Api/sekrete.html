@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SIJEK | Sekrete</title>
-    <link rel="stylesheet" href="portal.css">
+    <link rel="stylesheet" href="portal.css?v=20260319e">
 </head>
 <body data-page="sekrete">
     <header class="topbar">
@@ -17,6 +17,7 @@
                 <a href="sekrete.html" class="active">Sekrete</a>
                 <a href="envestise.html">Envestise</a>
                 <a href="kliyan.html">Kliyan</a>
+                <a href="opef.html">OPEF</a>
                 <a href="#" data-logout>Logout</a>
             </nav>
         </div>
@@ -24,7 +25,7 @@
     <main class="shell">
         <section class="hero">
             <h1>Espas Sekrete</h1>
-            <p>Sekretè a gen rapò Excel ak PDF pou swivi kliyan ak estati kredi yo.</p>
+            <p>Sekrete a gen preview ak telechajman sou sheet kliyan yo nan workbook FBEE 2.0 a.</p>
         </section>
         <section class="card" style="margin-top: 16px;">
             <h3>Notifikasyon Senkronizasyon Ajan yo</h3>
@@ -32,20 +33,102 @@
             <p class="footer" data-registration-feed-status></p>
         </section>
         <section class="card" style="margin-top: 22px;">
-            <h3>Rapò Sekretè (Excel/PDF)</h3>
-            <p style="margin-bottom: 14px;">Telechaje fichye rapò yo pou kategori ou mande yo.</p>
+            <h3>Rapo Sekrete</h3>
+            <p style="margin-bottom: 14px;">Telechaje fichye rapo yo pou kategori ou bezwen yo.</p>
             <div class="report-actions">
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/clients?format=xlsx" data-filename="rapo_kliyan_anrejistre.xlsx">Kliyan anrejistre</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/clients?format=pdf" data-filename="rapo_kliyan_anrejistre.pdf">Kliyan anrejistre (PDF)</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/apwouve?format=xlsx" data-filename="rapo_kredi_valide.xlsx">Kredi valide</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/peye?format=xlsx" data-filename="rapo_kliyan_peye.xlsx">Kliyan ki peye</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/clients?format=xlsx" data-filename="repetwa_2_0.xlsx">Repetwa 2.0</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/clients?format=pdf" data-filename="repetwa_2_0.pdf">Repetwa 2.0 PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/apwouve?format=xlsx" data-filename="rapo_kredi_valide.xlsx">Kredi apwouve</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/peye?format=xlsx" data-filename="tablo_swivi_kliyan_ki_peye.xlsx">Kliyan ki peye</button>
                 <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/an-reta?format=xlsx" data-filename="rapo_kliyan_an_reta.xlsx">Kliyan an reta</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=xlsx" data-filename="rapo_ajan_teren.xlsx">Rapò ajan teren</button>
-                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=pdf" data-filename="rapo_ajan_teren.pdf">Rapò ajan teren (PDF)</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=xlsx" data-filename="rapo_anrejistreman_konple.xlsx">Anrejistreman konplè (Excel)</button>
-                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=pdf" data-filename="rapo_anrejistreman_konple.pdf">Anrejistreman konplè (PDF)</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=xlsx" data-filename="rapo_ajan_teren.xlsx">Rapo ajan teren</button>
+                <button class="btn btn-soft" type="button" data-report-download data-endpoint="/api/reports/swivi/vizit?format=pdf" data-filename="rapo_ajan_teren.pdf">Rapo ajan teren PDF</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=xlsx" data-filename="rapo_kliyan_dekese_yo.xlsx">Rapo Kliyan dekese yo</button>
+                <button class="btn" type="button" data-report-download data-endpoint="/api/reports/registrations/full?format=pdf" data-filename="rapo_kliyan_dekese_yo.pdf">Rapo Kliyan dekese yo PDF</button>
             </div>
             <p class="footer" data-report-status></p>
+        </section>
+        <section class="card" style="margin-top: 16px;">
+            <h3>Preview rapid workbook FBEE 2.0</h3>
+            <p style="margin-bottom: 12px;">Sekrete a kapab verifye `Repetwa 2.0`, `Tablo swivi kliyan ki peye`, ak `Rapo Kliyan dekese yo` dirèkteman sou paj la.</p>
+            <div class="opef-preview-grid">
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Repetwa 2.0</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>ID Kliyan (Auto)</th>
+                                    <th>Siyati kliyan-an</th>
+                                    <th>Non kliyan-an</th>
+                                    <th>Adres kliyan-an</th>
+                                    <th>Montan denye pre</th>
+                                    <th>Non avalize</th>
+                                    <th>Estati kliyan FBEE</th>
+                                    <th>Aktif</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-repetwa-body>
+                                <tr>
+                                    <td colspan="8" class="payment-calendar-empty">Ap tann preview Repetwa 2.0 a.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="footer" data-opef-repetwa-status></p>
+                </article>
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Tablo swivi kliyan ki peye</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>ID kliyan</th>
+                                    <th>Non kliyan</th>
+                                    <th>Montan</th>
+                                    <th>Estati</th>
+                                    <th>Ajan</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-paid-body>
+                                <tr>
+                                    <td colspan="6" class="payment-calendar-empty">Ap tann preview kliyan ki peye yo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="payment-calendar-memo-panel">
+                    <div class="payment-calendar-memo-header">
+                        <h4>Rapo Kliyan dekese yo</h4>
+                    </div>
+                    <div class="payment-calendar-table-wrap">
+                        <table class="payment-calendar-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Non kliyan</th>
+                                    <th>ID kliyan</th>
+                                    <th>Dat dekese</th>
+                                    <th>Montan</th>
+                                    <th>Ajan</th>
+                                </tr>
+                            </thead>
+                            <tbody data-opef-dekese-body>
+                                <tr>
+                                    <td colspan="6" class="payment-calendar-empty">Ap tann preview kliyan dekese yo.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="footer" data-opef-client-report-status></p>
+                </article>
+            </div>
         </section>
         <section class="card" style="margin-top: 16px;">
             <h3>Swivi Kredi Kliyan</h3>
@@ -62,7 +145,7 @@
                 <button class="btn" type="button" data-sekrete-client-load>Chaje dosye kliyan</button>
             </form>
             <div class="users-list" style="margin-top: 12px;">
-                <div class="user-item"><div class="user-main">Detay kredi</div><div class="user-sub" data-sekrete-credit-detail>Chaje kliyan pou wè done kredi a.</div></div>
+                <div class="user-item"><div class="user-main">Detay kredi</div><div class="user-sub" data-sekrete-credit-detail>Chaje kliyan pou we done kredi a.</div></div>
                 <div class="user-item"><div class="user-main">Estati peman</div><div class="user-sub" data-sekrete-payment-status>---</div></div>
                 <div class="user-item"><div class="user-main">Balans ak reta</div><div class="user-sub" data-sekrete-balance-status>---</div></div>
             </div>
@@ -70,10 +153,10 @@
         </section>
         <section class="card" style="margin-top: 16px;">
             <h3>Kominikasyon ak Kliyan</h3>
-            <p style="margin-bottom: 12px;">Prepare mesaj pou kliyan an sou estati kredi li epi kopye pou voye sou WhatsApp/SMS/apel.</p>
+            <p style="margin-bottom: 12px;">Prepare mesaj pou kliyan an sou estati kredi li epi kopye pou voye sou WhatsApp oswa SMS.</p>
             <form class="form">
                 <label>
-                    Telefòn kliyan
+                    Telefon kliyan
                     <input type="text" data-sekrete-client-phone placeholder="Eg: +50937000000">
                 </label>
                 <label>
@@ -89,6 +172,6 @@
             <p class="footer" data-sekrete-message-status></p>
         </section>
     </main>
-    <script src="portal.js"></script>
+    <script src="portal.js?v=20260319e"></script>
 </body>
 </html>

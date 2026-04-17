@@ -19,7 +19,56 @@ const registrationDraftsRefreshButton = document.querySelector("[data-registrati
 const gpsButton = document.querySelector("[data-get-gps]");
 const gpsStatus = document.querySelector("[data-gps-status]");
 const reportButtons = document.querySelectorAll("[data-report-download]");
+const filteredReportButtons = document.querySelectorAll("[data-filtered-report-download]");
+const adminUploadButtons = document.querySelectorAll("[data-upload-doc]");
+const adminUploadInput = document.querySelector("[data-admin-upload-input]");
 const reportStatus = document.querySelector("[data-report-status]");
+const paymentCalendarFromInput = document.querySelector("[data-payment-calendar-from]");
+const paymentCalendarToInput = document.querySelector("[data-payment-calendar-to]");
+const paymentCalendarApplyButton = document.querySelector("[data-payment-calendar-apply]");
+const paymentCalendarStatus = document.querySelector("[data-payment-calendar-status]");
+const paymentCalendarSummary = document.querySelector("[data-payment-calendar-summary]");
+const paymentCalendarBody = document.querySelector("[data-payment-calendar-body]");
+const paymentCalendarCount = document.querySelector("[data-payment-calendar-count]");
+const paymentCalendarTotal = document.querySelector("[data-payment-calendar-total]");
+const paymentCalendarLatest = document.querySelector("[data-payment-calendar-latest]");
+const paymentCalendarLateCount = document.querySelector("[data-payment-calendar-late-count]");
+const paymentCalendarCreditRequestIdInput = document.querySelector("[data-payment-calendar-credit-request-id]");
+const paymentCalendarClientCodeInput = document.querySelector("[data-payment-calendar-client-code]");
+const paymentCalendarMemoList = document.querySelector("[data-payment-calendar-memo-list]");
+const paymentCalendarNotifyStatus = document.querySelector("[data-payment-calendar-notify-status]");
+const paymentCalendarEnableNotificationsButton = document.querySelector("[data-payment-calendar-enable-notifications]");
+const paymentFormulaMeta = document.querySelector("[data-payment-formula-meta]");
+const paymentFormulaBody = document.querySelector("[data-payment-formula-body]");
+const paymentFormulaStatus = document.querySelector("[data-payment-formula-status]");
+const paymentFormulaDownloadButtons = document.querySelectorAll("[data-payment-formula-download]");
+const opefWorkbookFromInput = document.querySelector("[data-opef-workbook-from]");
+const opefWorkbookToInput = document.querySelector("[data-opef-workbook-to]");
+const opefRepetwaBody = document.querySelector("[data-opef-repetwa-body]");
+const opefRepetwaStatus = document.querySelector("[data-opef-repetwa-status]");
+const opefPaidBody = document.querySelector("[data-opef-paid-body]");
+const opefDekeseBody = document.querySelector("[data-opef-dekese-body]");
+const opefClientReportStatus = document.querySelector("[data-opef-client-report-status]");
+const opefFinanceFromInput = document.querySelector("[data-opef-finance-from]");
+const opefFinanceToInput = document.querySelector("[data-opef-finance-to]");
+const opefFinanceApplyButton = document.querySelector("[data-opef-finance-apply]");
+const opefFinanceClients = document.querySelector("[data-opef-finance-clients]");
+const opefFinanceDisbursed = document.querySelector("[data-opef-finance-disbursed]");
+const opefFinancePaid = document.querySelector("[data-opef-finance-paid]");
+const opefFinanceNet = document.querySelector("[data-opef-finance-net]");
+const opefFinanceSummary = document.querySelector("[data-opef-finance-summary]");
+const opefFinanceStatus = document.querySelector("[data-opef-finance-status]");
+const opefInvestorFromInput = document.querySelector("[data-opef-investor-from]");
+const opefInvestorToInput = document.querySelector("[data-opef-investor-to]");
+const opefInvestorApplyButton = document.querySelector("[data-opef-investor-apply]");
+const opefInvestorCount = document.querySelector("[data-opef-investor-count]");
+const opefInvestorTotal = document.querySelector("[data-opef-investor-total]");
+const opefInvestorDeposits = document.querySelector("[data-opef-investor-deposits]");
+const opefInvestorNet = document.querySelector("[data-opef-investor-net]");
+const opefInvestorCapitalBody = document.querySelector("[data-opef-investor-capital-body]");
+const opefInvestorBnrBody = document.querySelector("[data-opef-investor-bnr-body]");
+const opefInvestorProfitBody = document.querySelector("[data-opef-investor-profit-body]");
+const opefInvestorStatus = document.querySelector("[data-opef-investor-status]");
 const adminUserForm = document.querySelector("[data-admin-user-form]");
 const adminUserStatus = document.querySelector("[data-admin-user-status]");
 const adminUsersList = document.querySelector("[data-admin-users-list]");
@@ -76,6 +125,7 @@ const defaultAdminRoles = [
     "Admin",
     "Ajan Kredi",
     "Sekrete Kredi",
+    "Envestise",
     "Kliyan",
     "Direkte Kredi",
     "Direkte Jeneral",
@@ -88,12 +138,15 @@ let clientSummaryPollHandle = null;
 let registrationFeedPollHandle = null;
 let registrationFeedInitialized = false;
 const registrationFeedSeenIds = new Set();
+const paymentCalendarNotifiedMemoKeys = new Set();
 const clientNotificationState = {
     lastPaymentId: null,
     lastReminderKey: null
 };
 let currentDraftClientCode = null;
 let currentRegistrationStep = 0;
+let pendingAdminUploadButton = null;
+let currentPaymentFormulaCreditRequestId = null;
 
 function formatDateInput(dateObj) {
     const date = new Date(dateObj);
@@ -354,6 +407,118 @@ function bindRegistrationFeed() {
     }
 }
 
+function bindAdminSectionTabs() {
+    if (document.body.dataset.page !== "administrasyon") return;
+
+    const tabs = Array.from(document.querySelectorAll("[data-admin-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-admin-panel]"));
+    if (!tabs.length || !panels.length) return;
+
+    function showPanel(panelKey) {
+        tabs.forEach((tab) => {
+            const active = tab.dataset.adminTab === panelKey;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        panels.forEach((panel) => {
+            const active = panel.dataset.adminPanel === panelKey;
+            panel.hidden = !active;
+            panel.classList.toggle("is-open", active);
+        });
+
+        const currentPanel = panels.find((panel) => panel.dataset.adminPanel === panelKey);
+        if (currentPanel) {
+            window.setTimeout(() => {
+                currentPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+        }
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            showPanel(tab.dataset.adminTab || "");
+        });
+    });
+
+    const initialPanel = tabs.find((tab) => tab.classList.contains("is-active"))?.dataset.adminTab
+        || panels[0]?.dataset.adminPanel
+        || "";
+    showPanel(initialPanel);
+}
+
+function bindOpefSectionTabs() {
+    if (document.body.dataset.page !== "opef") return;
+
+    const tabs = Array.from(document.querySelectorAll("[data-opef-tab]"));
+    const panels = Array.from(document.querySelectorAll("[data-opef-panel]"));
+    if (!tabs.length || !panels.length) return;
+
+    function showPanel(panelKey) {
+        tabs.forEach((tab) => {
+            const active = tab.dataset.opefTab === panelKey;
+            tab.classList.toggle("is-active", active);
+            tab.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        panels.forEach((panel) => {
+            const active = panel.dataset.opefPanel === panelKey;
+            panel.hidden = !active;
+            panel.classList.toggle("is-open", active);
+        });
+
+        const currentPanel = panels.find((panel) => panel.dataset.opefPanel === panelKey);
+        if (currentPanel) {
+            window.setTimeout(() => {
+                currentPanel.scrollIntoView({ behavior: "smooth", block: "start" });
+            }, 60);
+        }
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            showPanel(tab.dataset.opefTab || "");
+        });
+    });
+
+    const initialPanel = tabs.find((tab) => tab.classList.contains("is-active"))?.dataset.opefTab
+        || panels[0]?.dataset.opefPanel
+        || "";
+    showPanel(initialPanel);
+}
+
+function bindAdminUploadButtons() {
+    if (document.body.dataset.page !== "administrasyon") return;
+    if (!adminUploadButtons.length || !adminUploadInput) return;
+
+    adminUploadButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            pendingAdminUploadButton = button;
+            adminUploadInput.value = "";
+            adminUploadInput.click();
+        });
+    });
+
+    adminUploadInput.addEventListener("change", () => {
+        const file = adminUploadInput.files?.[0];
+        const button = pendingAdminUploadButton;
+        pendingAdminUploadButton = null;
+        if (!button) return;
+
+        const panel = button.closest("[data-admin-panel]");
+        const status = panel?.querySelector("[data-upload-status]");
+        if (!status) return;
+
+        if (!file) {
+            status.textContent = "Pa gen dokiman chwazi pou seksyon sa a.";
+            return;
+        }
+
+        const category = (button.dataset.uploadCategory || panel?.dataset.adminPanel || "dokiman").toString();
+        status.textContent = `Dokiman pare pou televese nan ${category}: ${file.name}`;
+    });
+}
+
 const pageRoleMap = {
     admin: ["admin"],
     ajan: ["ajan kredi", "ajan"],
@@ -383,7 +548,7 @@ function normalize(value) {
 
 function formatMoney(value) {
     const numberValue = Number(value || 0);
-    return `$${numberValue.toFixed(2)}`;
+    return `G ${numberValue.toFixed(2)}`;
 }
 
 function readSession() {
@@ -699,6 +864,1032 @@ function bindReportDownloads() {
     reportButtons.forEach((button) => {
         button.addEventListener("click", () => downloadReport(button));
     });
+}
+
+function buildFilteredReportEndpoint(button) {
+    const endpointBase = (button.dataset.endpointBase || "").toString().trim();
+    const format = (button.dataset.format || "xlsx").toString().trim();
+    if (!endpointBase) return "";
+
+    const scope = button.closest("[data-report-filter-scope]");
+    const fromValue = (scope?.querySelector("[data-report-from]")?.value || "").toString().trim();
+    const toValue = (scope?.querySelector("[data-report-to]")?.value || "").toString().trim();
+    const query = new URLSearchParams();
+    query.set("format", format);
+    if (fromValue) query.set("from", fromValue);
+    if (toValue) query.set("to", toValue);
+
+    return `${endpointBase}?${query.toString()}`;
+}
+
+async function downloadFilteredReport(button) {
+    const session = readSession();
+    if (!session?.token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    const endpoint = buildFilteredReportEndpoint(button);
+    const fileName = button.dataset.filename || "rapo.xlsx";
+    if (!endpoint) return;
+
+    try {
+        if (paymentCalendarStatus) paymentCalendarStatus.textContent = "Ap prepare telechajman...";
+        const response = await fetch(endpoint, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${session.token}`
+            }
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Telechajman rapo a pa pase.");
+        }
+
+        const blob = await response.blob();
+        triggerFileDownload(blob, fileName);
+        if (paymentCalendarStatus) paymentCalendarStatus.textContent = "Rapo kalandriye a telechaje ak sikse.";
+    } catch (error) {
+        if (paymentCalendarStatus) {
+            paymentCalendarStatus.textContent = error.message || "Ere pandan telechajman rapo a.";
+        }
+    }
+}
+
+function bindFilteredReportDownloads() {
+    if (!filteredReportButtons.length) return;
+    filteredReportButtons.forEach((button) => {
+        button.addEventListener("click", () => downloadFilteredReport(button));
+    });
+}
+
+async function fetchJsonWithAuth(endpoint) {
+    const session = readSession();
+    if (!session?.token) {
+        window.location.href = "login.html";
+        return null;
+    }
+
+    const response = await fetch(endpoint, {
+        headers: {
+            Authorization: `Bearer ${session.token}`
+        }
+    });
+
+    if (!response.ok) {
+        const message = await response.text();
+        throw new Error(message || "Pa kapab chaje done yo.");
+    }
+
+    return response.json();
+}
+
+function setDefaultRange(fromInput, toInput) {
+    if (!fromInput || !toInput) return;
+    const now = new Date();
+    const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    if (!fromInput.value) fromInput.value = formatDateInput(firstDay);
+    if (!toInput.value) toInput.value = formatDateInput(lastDay);
+}
+
+function buildRangeQuery(fromInput, toInput) {
+    const query = new URLSearchParams();
+    const fromValue = (fromInput?.value || "").toString().trim();
+    const toValue = (toInput?.value || "").toString().trim();
+    if (fromValue) query.set("from", fromValue);
+    if (toValue) query.set("to", toValue);
+    return query.toString();
+}
+
+function renderOpefRepetwaPreview(items) {
+    if (!opefRepetwaBody) return;
+    opefRepetwaBody.innerHTML = "";
+
+    if (!Array.isArray(items) || !items.length) {
+        opefRepetwaBody.innerHTML = '<tr><td colspan="8" class="payment-calendar-empty">Pa gen kliyan nan preview sa a.</td></tr>';
+        return;
+    }
+
+    items.slice(0, 12).forEach((item) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${item.dosyeNo || "N/A"}</td>
+            <td>${item.siyatiKliyan || item.nonKliyan || "N/A"}</td>
+            <td>${item.nonKliyan || item.siyatiKliyan || "N/A"}</td>
+            <td>${item.adresKay || item.adresKomes || "N/A"}</td>
+            <td>${formatMoney(item.montanDenyePre)}</td>
+            <td>${item.nonAvalize || "N/A"}</td>
+            <td>${item.estatiKliyanFBEE || "N/A"}</td>
+            <td>${item.aktif || "N/A"}</td>
+        `;
+        opefRepetwaBody.appendChild(row);
+    });
+}
+
+async function loadOpefRepetwaPreview() {
+    if (!opefRepetwaBody) return;
+    try {
+        if (opefRepetwaStatus) opefRepetwaStatus.textContent = "Ap chaje preview Repetwa 2.0 a...";
+        const items = await fetchJsonWithAuth("/api/reports/clients");
+        renderOpefRepetwaPreview(items);
+        if (opefRepetwaStatus) opefRepetwaStatus.textContent = `${Array.isArray(items) ? items.length : 0} kliyan disponib nan preview a.`;
+    } catch (error) {
+        renderOpefRepetwaPreview([]);
+        if (opefRepetwaStatus) opefRepetwaStatus.textContent = error.message || "Pa kapab chaje Repetwa 2.0 a.";
+    }
+}
+
+function renderOpefClientReports(paidItems, dekeseItems) {
+    if (opefPaidBody) {
+        opefPaidBody.innerHTML = "";
+        if (!Array.isArray(paidItems) || !paidItems.length) {
+            opefPaidBody.innerHTML = '<tr><td colspan="6" class="payment-calendar-empty">Pa gen kliyan ki peye nan preview a.</td></tr>';
+        } else {
+            paidItems.slice(0, 10).forEach((item) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${item.id || "N/A"}</td>
+                    <td>${item.clientId || "N/A"}</td>
+                    <td>${item.clientName || "N/A"}</td>
+                    <td>${formatMoney(item.amount)}</td>
+                    <td>${item.status || "N/A"}</td>
+                    <td>${item.ajanInisyalSaisie || "N/A"}</td>
+                `;
+                opefPaidBody.appendChild(row);
+            });
+        }
+    }
+
+    if (opefDekeseBody) {
+        opefDekeseBody.innerHTML = "";
+        if (!Array.isArray(dekeseItems) || !dekeseItems.length) {
+            opefDekeseBody.innerHTML = '<tr><td colspan="6" class="payment-calendar-empty">Pa gen kliyan dekese nan preview a.</td></tr>';
+        } else {
+            dekeseItems.slice(0, 10).forEach((item, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.clientName || "N/A"}</td>
+                    <td>${item.clientId || "N/A"}</td>
+                    <td>${item.createdAt ? new Date(item.createdAt).toLocaleDateString() : "N/A"}</td>
+                    <td>${formatMoney(item.amount)}</td>
+                    <td>${item.ajanInisyalSaisie || "N/A"}</td>
+                `;
+                opefDekeseBody.appendChild(row);
+            });
+        }
+    }
+}
+
+async function loadOpefClientReportsPreview() {
+    if (!opefPaidBody && !opefDekeseBody) return;
+    try {
+        if (opefClientReportStatus) opefClientReportStatus.textContent = "Ap chaje tablo swivi kliyan yo...";
+        const [paidItems, dekeseItems] = await Promise.all([
+            fetchJsonWithAuth("/api/reports/swivi/peye"),
+            fetchJsonWithAuth("/api/reports/opef/rapo-kliyan-dekese")
+        ]);
+        renderOpefClientReports(paidItems, dekeseItems);
+        if (opefClientReportStatus) {
+            opefClientReportStatus.textContent = `${Array.isArray(paidItems) ? paidItems.length : 0} kliyan peye, ${Array.isArray(dekeseItems) ? dekeseItems.length : 0} kliyan dekese.`;
+        }
+    } catch (error) {
+        renderOpefClientReports([], []);
+        if (opefClientReportStatus) opefClientReportStatus.textContent = error.message || "Pa kapab chaje swivi kliyan yo.";
+    }
+}
+
+function renderOpefFinanceSummary(rezime, eta, bilan) {
+    const summaryItem = Array.isArray(rezime) ? rezime[0] : null;
+    const etaItem = Array.isArray(eta) ? eta[0] : null;
+    const bilanItem = Array.isArray(bilan) ? bilan[0] : null;
+
+    if (opefFinanceClients) {
+        const fromText = summaryItem?.from ? new Date(summaryItem.from).toLocaleDateString() : "N/A";
+        const toText = summaryItem?.to ? new Date(summaryItem.to).toLocaleDateString() : "N/A";
+        opefFinanceClients.textContent = `${fromText} - ${toText}`;
+    }
+    if (opefFinanceDisbursed) opefFinanceDisbursed.textContent = formatMoney(summaryItem?.totalDisbursed || 0);
+    if (opefFinancePaid) opefFinancePaid.textContent = formatMoney(summaryItem?.totalPayments || 0);
+    if (opefFinanceNet) opefFinanceNet.textContent = formatMoney(summaryItem?.net || etaItem?.result || 0);
+
+    if (!opefFinanceSummary) return;
+    opefFinanceSummary.innerHTML = "";
+
+    const cards = [
+        {
+            title: "Rapo Rezime peryod la",
+            text: `Dekese: ${formatMoney(summaryItem?.totalDisbursed || 0)} | Peye: ${formatMoney(summaryItem?.totalPayments || 0)} | Net: ${formatMoney(summaryItem?.net || 0)}`
+        },
+        {
+            title: "Eta Rezilta yo",
+            text: `Revni: ${formatMoney(etaItem?.income || 0)} | Depans: ${formatMoney(etaItem?.expenses || 0)} | Rezilta: ${formatMoney(etaItem?.result || 0)}`
+        },
+        {
+            title: "Rapo Bilan - an",
+            text: `Aktif: ${formatMoney(bilanItem?.assets || 0)} | Pasif: ${formatMoney(bilanItem?.liabilities || 0)} | Balans: ${formatMoney(bilanItem?.balance || 0)}`
+        }
+    ];
+
+    cards.forEach((card) => {
+        const item = document.createElement("div");
+        item.className = "user-item";
+        item.innerHTML = `<div class="user-main">${card.title}</div><div class="user-sub">${card.text}</div>`;
+        opefFinanceSummary.appendChild(item);
+    });
+}
+
+async function loadOpefFinancePreview() {
+    if (!opefFinanceSummary) return;
+    try {
+        if (opefFinanceStatus) opefFinanceStatus.textContent = "Ap chaje rezime finans yo...";
+        const query = buildRangeQuery(opefFinanceFromInput, opefFinanceToInput);
+        const suffix = query ? `?${query}` : "";
+        const [rezime, eta, bilan] = await Promise.all([
+            fetchJsonWithAuth(`/api/reports/opef/rezime${suffix}`),
+            fetchJsonWithAuth(`/api/reports/opef/eta-rezilta${suffix}`),
+            fetchJsonWithAuth(`/api/reports/opef/bilan${suffix}`)
+        ]);
+        renderOpefFinanceSummary(rezime, eta, bilan);
+        if (opefFinanceStatus) opefFinanceStatus.textContent = "Rezime finans yo pare.";
+    } catch (error) {
+        renderOpefFinanceSummary([], [], []);
+        if (opefFinanceStatus) opefFinanceStatus.textContent = error.message || "Pa kapab chaje rezime finans yo.";
+    }
+}
+
+function renderOpefInvestorPreview(capitalItems, profitItems, benefitItems = []) {
+    const isInvestorPage = document.body.dataset.page === "envestise";
+
+    if (opefInvestorCapitalBody) {
+        opefInvestorCapitalBody.innerHTML = "";
+        if (!Array.isArray(capitalItems) || !capitalItems.length) {
+            opefInvestorCapitalBody.innerHTML = '<tr><td colspan="7" class="payment-calendar-empty">Pa gen done envestise nan preview a.</td></tr>';
+        } else {
+            capitalItems.slice(0, 10).forEach((item) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${item.code || "N/A"}</td>
+                    <td>${item.fullName || "N/A"}</td>
+                    <td>${formatMoney(item.initialCapital)}</td>
+                    <td>${formatMoney(item.totalDeposits)}</td>
+                    <td>${formatMoney(item.totalWithdrawals)}</td>
+                    <td>${formatMoney(item.totalCapitalContribution)}</td>
+                    <td>${Number(item.percentageShare || 0).toFixed(2)}%</td>
+                `;
+                opefInvestorCapitalBody.appendChild(row);
+            });
+        }
+    }
+
+    const targetBnrBody = isInvestorPage ? opefInvestorBnrBody : opefInvestorProfitBody;
+    if (targetBnrBody) {
+        targetBnrBody.innerHTML = "";
+        if (!Array.isArray(profitItems) || !profitItems.length) {
+            targetBnrBody.innerHTML = isInvestorPage
+                ? '<tr><td colspan="7" class="payment-calendar-empty">Pa gen done BNR nan preview a.</td></tr>'
+                : '<tr><td colspan="6" class="payment-calendar-empty">Pa gen done BNR nan preview a.</td></tr>';
+        } else {
+            profitItems.slice(0, 10).forEach((item, index) => {
+                const capitalItem = Array.isArray(capitalItems) ? capitalItems[index] : null;
+                const row = document.createElement("tr");
+                if (isInvestorPage) {
+                    const netProfit = Number(item.netProfit || 0);
+                    row.innerHTML = `
+                        <td>${capitalItem?.code || item.code || "N/A"}</td>
+                        <td>${item.fullName || capitalItem?.fullName || "N/A"}</td>
+                        <td>${formatMoney(capitalItem?.totalDeposits || 0)}</td>
+                        <td>${formatMoney(capitalItem?.totalWithdrawals || 0)}</td>
+                        <td>${formatMoney(netProfit > 0 ? netProfit : 0)}</td>
+                        <td>${formatMoney(netProfit < 0 ? Math.abs(netProfit) : 0)}</td>
+                        <td>${formatMoney(item.finalCapital)}</td>
+                    `;
+                } else {
+                    row.innerHTML = `
+                        <td>${capitalItem?.code || item.code || "N/A"}</td>
+                        <td>${item.fullName || capitalItem?.fullName || "N/A"}</td>
+                        <td>${formatMoney(capitalItem?.totalCapitalContribution || item.totalCapital || 0)}</td>
+                        <td>${Number(capitalItem?.percentageShare || item.percentageShare || 0).toFixed(2)}%</td>
+                        <td>${formatMoney(item.netProfit)}</td>
+                        <td>${formatMoney(item.finalCapital)}</td>
+                    `;
+                }
+                targetBnrBody.appendChild(row);
+            });
+        }
+    }
+
+    if (isInvestorPage && opefInvestorProfitBody) {
+        opefInvestorProfitBody.innerHTML = "";
+        if (!Array.isArray(benefitItems) || !benefitItems.length) {
+            opefInvestorProfitBody.innerHTML = '<tr><td colspan="7" class="payment-calendar-empty">Pa gen done repatisyon benefis nan preview a.</td></tr>';
+        } else {
+            benefitItems.slice(0, 10).forEach((item, index) => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${item.no || index + 1}</td>
+                    <td>${item.code || "N/A"}</td>
+                    <td>${item.firstName || "N/A"}</td>
+                    <td>${item.lastName || "N/A"}</td>
+                    <td>${formatMoney(item.investedCapital)}</td>
+                    <td>${formatMoney(item.profitShare)}</td>
+                    <td>${formatMoney(item.balance)}</td>
+                `;
+                opefInvestorProfitBody.appendChild(row);
+            });
+        }
+    }
+
+    if (opefInvestorCount) opefInvestorCount.textContent = String(Array.isArray(capitalItems) ? capitalItems.length : 0);
+    if (opefInvestorTotal) opefInvestorTotal.textContent = formatMoney((capitalItems || []).reduce((sum, item) => sum + Number(item.totalCapitalContribution || 0), 0));
+    if (opefInvestorDeposits) opefInvestorDeposits.textContent = formatMoney((capitalItems || []).reduce((sum, item) => sum + Number(item.totalDeposits || 0), 0));
+    if (opefInvestorNet) {
+        const sourceItems = isInvestorPage ? benefitItems : profitItems;
+        opefInvestorNet.textContent = formatMoney((sourceItems || []).reduce((sum, item) => {
+            const value = isInvestorPage ? Number(item.profitShare || 0) : Number(item.netProfit || 0);
+            return sum + value;
+        }, 0));
+    }
+}
+
+async function loadOpefInvestorPreview() {
+    if (!opefInvestorCapitalBody) return;
+    try {
+        if (opefInvestorStatus) opefInvestorStatus.textContent = "Ap chaje rapo envestise yo...";
+        const query = buildRangeQuery(opefInvestorFromInput, opefInvestorToInput);
+        const suffix = query ? `?${query}` : "";
+        const isInvestorPage = document.body.dataset.page === "envestise";
+        const requests = [
+            fetchJsonWithAuth(`/api/reports/opef/pa-sosyal${suffix}`),
+            fetchJsonWithAuth(`/api/reports/opef/bnr${suffix}`)
+        ];
+        if (isInvestorPage) {
+            requests.push(fetchJsonWithAuth(`/api/reports/opef/repatisyon-benefis${suffix}`));
+        }
+        const [capitalItems, profitItems, benefitItems = []] = await Promise.all(requests);
+        renderOpefInvestorPreview(capitalItems, profitItems, benefitItems);
+        if (opefInvestorStatus) opefInvestorStatus.textContent = "Rapo envestise yo pare.";
+    } catch (error) {
+        renderOpefInvestorPreview([], [], []);
+        if (opefInvestorStatus) opefInvestorStatus.textContent = error.message || "Pa kapab chaje rapo envestise yo.";
+    }
+}
+
+function initOpefReports() {
+    if (!opefRepetwaBody && !opefPaidBody && !opefFinanceSummary && !opefInvestorCapitalBody) return;
+
+    setDefaultRange(opefWorkbookFromInput, opefWorkbookToInput);
+    setDefaultRange(opefFinanceFromInput, opefFinanceToInput);
+    setDefaultRange(opefInvestorFromInput, opefInvestorToInput);
+
+    if (opefFinanceApplyButton) {
+        opefFinanceApplyButton.addEventListener("click", loadOpefFinancePreview);
+    }
+    if (opefInvestorApplyButton) {
+        opefInvestorApplyButton.addEventListener("click", loadOpefInvestorPreview);
+    }
+
+    loadOpefRepetwaPreview();
+    loadOpefClientReportsPreview();
+    if (opefFinanceSummary) loadOpefFinancePreview();
+    if (opefInvestorCapitalBody) loadOpefInvestorPreview();
+}
+
+function paymentStatusLabel(value) {
+    if (typeof value === "string" && value.trim()) return value.trim();
+
+    const statuses = {
+        0: "Aktif",
+        1: "FinPeye",
+        2: "PaFinPeye",
+        3: "AnReta",
+        4: "Radye"
+    };
+
+    return statuses[Number(value)] || "N/A";
+}
+
+function paymentStatusClass(label) {
+    const normalized = (label || "").toLowerCase();
+    if (normalized.includes("finpeye")) return "payment-status-pill is-paid";
+    if (normalized.includes("reta")) return "payment-status-pill is-late";
+    return "payment-status-pill";
+}
+
+function isPaymentPaid(status) {
+    const normalized = paymentStatusLabel(status).toLowerCase();
+    return normalized.includes("finpeye");
+}
+
+function toDateOnlyValue(value) {
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return null;
+    date.setHours(0, 0, 0, 0);
+    return date;
+}
+
+function calculateElapsedDays(disbursementDate, paymentDate) {
+    const start = toDateOnlyValue(disbursementDate);
+    const end = toDateOnlyValue(paymentDate);
+    if (!start || !end) return null;
+    return Math.floor((end.getTime() - start.getTime()) / 86400000);
+}
+
+function calculateDayOffsetFromToday(dateValue) {
+    const target = toDateOnlyValue(dateValue);
+    if (!target) return null;
+    const today = toDateOnlyValue(new Date());
+    if (!today) return null;
+    return Math.floor((today.getTime() - target.getTime()) / 86400000);
+}
+
+function calculateLateDays(dueDate) {
+    const offset = calculateDayOffsetFromToday(dueDate);
+    if (offset === null) return null;
+    return Math.max(0, offset);
+}
+
+function calculateScheduleOffsetDays(dueDate) {
+    return calculateDayOffsetFromToday(dueDate);
+}
+
+function addMonths(dateValue, monthsToAdd) {
+    const date = new Date(dateValue);
+    if (Number.isNaN(date.getTime())) return null;
+    const result = new Date(date);
+    result.setMonth(result.getMonth() + monthsToAdd);
+    return result;
+}
+
+function buildExcelLikeScheduleDates() {
+    const today = toDateOnlyValue(new Date());
+    if (!today) return [];
+
+    const increments = [31, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31];
+    const dates = [];
+    let current = new Date(today);
+
+    increments.forEach((days) => {
+        current = new Date(current);
+        current.setDate(current.getDate() + days);
+        dates.push(new Date(current));
+    });
+
+    return dates;
+}
+
+function renderPaymentFormulaMeta(metaLines) {
+    if (!paymentFormulaMeta) return;
+    paymentFormulaMeta.innerHTML = "";
+    metaLines.forEach((line) => {
+        const row = document.createElement("div");
+        row.className = "user-item";
+        row.innerHTML = `<div class="user-main">${line.title}</div><div class="user-sub">${line.value}</div>`;
+        paymentFormulaMeta.appendChild(row);
+    });
+}
+
+function renderPaymentFormulaTable(rows) {
+    if (!paymentFormulaBody) return;
+    paymentFormulaBody.innerHTML = "";
+    if (!Array.isArray(rows) || !rows.length) {
+        paymentFormulaBody.innerHTML = '<tr><td colspan="9" class="payment-calendar-empty">Pa gen kredi chwazi pou jenere tablo fòmil la.</td></tr>';
+        return;
+    }
+
+    rows.forEach((row) => {
+        const tr = document.createElement("tr");
+        tr.className = row.isFormulaDue ? "is-overdue" : "is-paid-row";
+        tr.innerHTML = `
+            <td>${row.index}</td>
+            <td>${row.dueDate}</td>
+            <td>${formatMoney(row.principalPortion)}</td>
+            <td>${formatMoney(row.interestPortion)}</td>
+            <td>${row.lateDays}</td>
+            <td>${formatMoney(row.penaltyAmount)}</td>
+            <td>${formatMoney(row.amountToPay)}</td>
+            <td><span class="${row.statusClass}">${row.loanStatus}</span></td>
+            <td>${row.collectionAction}</td>
+        `;
+        paymentFormulaBody.appendChild(tr);
+    });
+}
+
+function buildRecoveryAction(lateDays, isPaid) {
+    if (isPaid) return "Dosye regle / pa gen aksyon";
+    if (lateDays <= 0) return "Swivi nòmal avan echeyans";
+    if (lateDays < 2) return "Kontak preventif ak kliyan";
+    if (lateDays < 5) return "Premye rapèl kliyan";
+    if (lateDays < 10) return "Dezyèm rapèl ak swivi telefòn";
+    if (lateDays < 15) return "Twazyèm rapèl ak vizit";
+    if (lateDays < 18) return "Katriyèm rapèl";
+    if (lateDays < 25) return "Rapèl avalizè";
+    if (lateDays < 30) return "Rapèl zanmitay";
+    if (lateDays < 35) return "Swivi referan";
+    if (lateDays < 45) return "Chanjman estati dosye";
+    return "Prè an kontrarye / rekouvreman fòse";
+}
+
+function buildFormulaLoanStatus(lateDays, isFormulaDue) {
+    if (!isFormulaDue) {
+        return {
+            loanStatus: "Poko rive",
+            statusClass: "payment-status-pill is-paid"
+        };
+    }
+
+    if (lateDays > 0) {
+        return {
+            loanStatus: "An reta",
+            statusClass: "payment-status-pill is-late"
+        };
+    }
+
+    return {
+        loanStatus: "Peye",
+        statusClass: "payment-status-pill is-paid"
+    };
+}
+
+async function loadPaymentFormulaSchedule(contextItems) {
+    if (!paymentFormulaBody || !paymentFormulaStatus) return;
+    const session = readSession();
+    if (!session?.token) return;
+
+    const uniqueCreditIds = [...new Set((contextItems || []).map((item) => Number(item.creditRequestId || 0)).filter((id) => id > 0))];
+    if (uniqueCreditIds.length !== 1) {
+        currentPaymentFormulaCreditRequestId = null;
+        renderPaymentFormulaMeta([
+            {
+                title: "Fich kliyan an",
+                value: "Filtre sou yon sèl kredi oswa yon sèl kliyan pou jenere kalandriye pèman kliyan an ak menm modèl Excel la."
+            }
+        ]);
+        renderPaymentFormulaTable([]);
+        paymentFormulaStatus.textContent = "Tablo fòmil la bezwen yon sèl kredi.";
+        return;
+    }
+
+    const creditRequestId = uniqueCreditIds[0];
+    currentPaymentFormulaCreditRequestId = creditRequestId;
+
+    try {
+        paymentFormulaStatus.textContent = "Ap jenere tablo fòmil Excel la...";
+        const response = await fetch(`/api/credit-requests/${creditRequestId}`, {
+            headers: {
+                Authorization: `Bearer ${session.token}`
+            }
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Pa kapab chaje done kredi a.");
+        }
+
+        const credit = await response.json();
+        const principalAmount = Number(credit.recommendedAmount || credit.requestedAmount || credit.loanAmount || credit.amount || 0);
+        const rawInterestRate = Number(credit.interestRate || 0);
+        const interestRate = rawInterestRate > 1 ? rawInterestRate / 100 : (rawInterestRate || 0.038);
+        const durationMonths = Math.max(1, Number(credit.durationMonths || credit.requestedMonths || credit.recommendedMonths || 1));
+        const disbursementDate = credit.disbursementDate || credit.loanStartDate || null;
+        const dailyLateFee = 75;
+        const dossierFee = (principalAmount * 0.006) * durationMonths;
+        const commissionFee = (principalAmount * 0.006) * durationMonths;
+        const principalPortion = durationMonths > 0 ? principalAmount / durationMonths : principalAmount;
+        const interestPortion = (principalAmount * interestRate) * 1;
+        const todayDate = toDateOnlyValue(new Date());
+
+        const dueDates = buildExcelLikeScheduleDates();
+        const rows = dueDates.map((dueDateObject, index) => {
+            const dueDateText = dueDateObject ? dueDateObject.toLocaleDateString() : "N/A";
+            const dateDiff = dueDateObject && todayDate
+                ? Math.floor((todayDate.getTime() - dueDateObject.getTime()) / 86400000)
+                : 0;
+            const penaltyAmount = dateDiff * dailyLateFee;
+            const isFormulaDue = penaltyAmount >= 0;
+            const amountToPay =
+                (principalPortion + interestPortion)
+                + (dossierFee / durationMonths)
+                + (commissionFee / durationMonths)
+                - (isFormulaDue ? 1 : 0);
+            const formulaLoanStatus = buildFormulaLoanStatus(dateDiff, isFormulaDue);
+
+            return {
+                index: index + 1,
+                dueDate: dueDateText,
+                principalPortion,
+                interestPortion,
+                lateDays: dateDiff,
+                penaltyAmount,
+                amountToPay,
+                isFormulaDue,
+                loanStatus: formulaLoanStatus.loanStatus,
+                statusClass: formulaLoanStatus.statusClass,
+                collectionAction: buildRecoveryAction(dateDiff, false)
+            };
+        });
+
+        renderPaymentFormulaMeta([
+            { title: "Kliyan", value: `${credit.clientName || "N/A"} | Kod kliyan: ${credit.clientCode || "N/A"} | Telefòn: ${credit.clientPhone || "N/A"}` },
+            { title: "No dosye-a", value: credit.clientFileNumber || "N/A" },
+            { title: "Kod prè-a", value: credit.loanNumber || "N/A" },
+            { title: "Dire prè a/mwa", value: `${durationMonths}` },
+            { title: "Kredi", value: `#${creditRequestId}` },
+            { title: "Montan Dekese (G6)", value: formatMoney(principalAmount) },
+            { title: "To enterè (G7)", value: `${(interestRate * 100).toFixed(2)}%` },
+            { title: "Frè dosye-a (G8)", value: formatMoney(dossierFee) },
+            { title: "Komisyon (G9)", value: formatMoney(commissionFee) },
+            { title: "Frè reta jounalye-a (G10)", value: formatMoney(dailyLateFee) },
+            { title: "Dire prè-a/mwa (G11)", value: `${durationMonths}` },
+            { title: "Dat dekesman-an", value: disbursementDate ? new Date(disbursementDate).toLocaleDateString() : "N/A" },
+            { title: "Premye dat pèman", value: credit.firstPaymentDate ? new Date(credit.firstPaymentDate).toLocaleDateString() : "N/A" },
+            { title: "G12 / TODAY()", value: todayDate ? todayDate.toLocaleDateString() : "N/A" },
+            { title: "Baz dat tablo a", value: "Sekans Excel: +31, +30, apre sa +31 sou chak liy" },
+            { title: "Fòmil G", value: "((C+D)+(G8/G11)+(G9/G11)-(F>=0))" }
+        ]);
+        renderPaymentFormulaTable(rows);
+        paymentFormulaStatus.textContent = "Tablo fòmil Excel la pare.";
+    } catch (error) {
+        renderPaymentFormulaTable([]);
+        paymentFormulaStatus.textContent = error.message || "Ere pandan jenerasyon tablo fòmil la.";
+    }
+}
+
+async function downloadPaymentFormula(button) {
+    const session = readSession();
+    if (!session?.token) {
+        window.location.href = "login.html";
+        return;
+    }
+
+    if (!currentPaymentFormulaCreditRequestId) {
+        if (paymentFormulaStatus) paymentFormulaStatus.textContent = "Chwazi yon sèl kredi anvan ou telechaje tablo fòmil la.";
+        return;
+    }
+
+    const format = (button.dataset.format || "xlsx").toString().trim();
+    const endpoint = `/api/reports/pf/kalandriye/fomil?creditRequestId=${encodeURIComponent(currentPaymentFormulaCreditRequestId)}&format=${encodeURIComponent(format)}`;
+    const fileName = `tablo_fomil_kredi_${currentPaymentFormulaCreditRequestId}.${format === "pdf" ? "pdf" : "xlsx"}`;
+
+    try {
+        if (paymentFormulaStatus) paymentFormulaStatus.textContent = "Ap prepare telechajman tablo fòmil la...";
+        const response = await fetch(endpoint, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${session.token}`
+            }
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Telechajman tablo fòmil la pa pase.");
+        }
+
+        const blob = await response.blob();
+        triggerFileDownload(blob, fileName);
+        if (paymentFormulaStatus) paymentFormulaStatus.textContent = "Tablo fòmil la telechaje ak sikse.";
+    } catch (error) {
+        if (paymentFormulaStatus) {
+            paymentFormulaStatus.textContent = error.message || "Ere pandan telechajman tablo fòmil la.";
+        }
+    }
+}
+
+function buildPaymentMemo(dueDate) {
+    const lateDays = calculateLateDays(dueDate);
+    if (lateDays === null) {
+        return { key: null, label: "Pa gen memo", className: "payment-status-pill", active: false };
+    }
+
+    const offset = calculateDayOffsetFromToday(dueDate);
+    if (offset === -5) {
+        return { key: "memo-rapel", label: "Rapel: kredi a preske rive", className: "payment-status-pill is-reminder", active: true };
+    }
+    if (lateDays >= 2 && lateDays < 5) {
+        return { key: "memo-1", label: "Memo 1: premye rapel reta", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 5 && lateDays < 10) {
+        return { key: "memo-2", label: "Memo 2: dezyem rapel", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 10 && lateDays < 15) {
+        return { key: "memo-3", label: "Memo 3: twazyem rapel", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 15 && lateDays < 18) {
+        return { key: "memo-4", label: "Memo 4: katriyem rapel", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 18 && lateDays < 25) {
+        return { key: "memo-5", label: "Memo 5: rapel avalize", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 25 && lateDays < 30) {
+        return { key: "memo-6", label: "Memo 6: rapel zanmitay", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 30 && lateDays < 35) {
+        return { key: "memo-7", label: "Memo 7: swivi referan", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 35 && lateDays < 45) {
+        return { key: "memo-8", label: "Memo 8: chanjman estati", className: "payment-status-pill is-late", active: true };
+    }
+    if (lateDays >= 45) {
+        return { key: "memo-9", label: "Memo 9: pre an kontrarye", className: "payment-status-pill is-late", active: true };
+    }
+
+    return { key: null, label: "Pa gen memo", className: "payment-status-pill", active: false };
+}
+
+function renderPaymentMemoPanel(items) {
+    if (!paymentCalendarMemoList) return;
+    paymentCalendarMemoList.innerHTML = "";
+
+    const activeMemos = Array.isArray(items)
+        ? items
+            .map((item) => ({ item, memo: buildPaymentMemo(item.scheduledDueDate) }))
+            .filter((entry) => entry.memo.active)
+        : [];
+
+    if (!activeMemos.length) {
+        paymentCalendarMemoList.innerHTML = `
+            <div class="user-item">
+                <div class="user-main">Pa gen memo aktif</div>
+                <div class="user-sub">Lè gen echeyans ki antre nan yon nivo rapèl, yo ap parèt isit la.</div>
+            </div>
+        `;
+        return;
+    }
+
+    activeMemos
+        .slice(0, 8)
+        .forEach(({ item, memo }) => {
+            const row = document.createElement("div");
+            row.className = "user-item";
+            row.innerHTML = `
+                <div class="user-main">${item.clientCode || "N/A"} | Kredi #${item.creditRequestId || "N/A"}</div>
+                <div class="user-sub">
+                    <span class="${memo.className}">${memo.label}</span>
+                    | Echeyans: ${item.scheduledDueDate ? new Date(item.scheduledDueDate).toLocaleDateString() : "N/A"}
+                    | Montan: ${formatMoney(item.amount)}
+                    | Pre: ${item.loanNumber || "N/A"}
+                </div>
+            `;
+            paymentCalendarMemoList.appendChild(row);
+        });
+}
+
+function notifyPaymentCalendarMemos(items) {
+    if (!Array.isArray(items) || !items.length) return;
+    if (!("Notification" in window)) {
+        if (paymentCalendarNotifyStatus) paymentCalendarNotifyStatus.textContent = "Browser sa a pa sipote notifikasyon.";
+        return;
+    }
+    if (Notification.permission !== "granted") {
+        if (paymentCalendarNotifyStatus) {
+            paymentCalendarNotifyStatus.textContent = Notification.permission === "denied"
+                ? "Notifikasyon yo bloke sou browser la."
+                : "Aktive notifikasyon pou resevwa memo yo.";
+        }
+        return;
+    }
+
+    items.forEach((item) => {
+        const memo = buildPaymentMemo(item.scheduledDueDate);
+        if (!memo.active || !memo.key) return;
+        const notifyKey = `${item.creditRequestId}:${memo.key}:${item.scheduledDueDate || ""}`;
+        if (paymentCalendarNotifiedMemoKeys.has(notifyKey)) return;
+
+        showBrowserReminder(
+            "SIJEK Memo Kalandriye",
+            `${memo.label} | Kliyan ${item.clientCode || "N/A"} | Kredi #${item.creditRequestId || "N/A"}`
+        );
+        paymentCalendarNotifiedMemoKeys.add(notifyKey);
+    });
+}
+
+function renderPaymentCalendarPreview(items) {
+    if (!paymentCalendarBody) return;
+    paymentCalendarBody.innerHTML = "";
+
+    if (!Array.isArray(items) || !items.length) {
+        paymentCalendarBody.innerHTML = '<tr><td colspan="17" class="payment-calendar-empty">Pa gen peman nan peryod sa a.</td></tr>';
+        if (paymentCalendarCount) paymentCalendarCount.textContent = "0";
+        if (paymentCalendarTotal) paymentCalendarTotal.textContent = formatMoney(0);
+        if (paymentCalendarLatest) paymentCalendarLatest.textContent = "Pa gen";
+        if (paymentCalendarLateCount) paymentCalendarLateCount.textContent = "0";
+        renderPaymentMemoPanel([]);
+        renderPaymentFormulaTable([]);
+        return;
+    }
+
+    const totalAmount = items.reduce((sum, item) => sum + Number(item.amount || 0), 0);
+    const latestDate = items
+        .map((item) => new Date(item.paymentDate))
+        .filter((item) => !Number.isNaN(item.getTime()))
+        .sort((a, b) => b.getTime() - a.getTime())[0];
+    const lateItemsCount = items.filter((item) => Number(calculateLateDays(item.scheduledDueDate) || 0) > 0).length;
+
+    if (paymentCalendarCount) paymentCalendarCount.textContent = String(items.length);
+    if (paymentCalendarTotal) paymentCalendarTotal.textContent = formatMoney(totalAmount);
+    if (paymentCalendarLatest) {
+        paymentCalendarLatest.textContent = latestDate ? latestDate.toLocaleDateString() : "Pa gen";
+    }
+    if (paymentCalendarLateCount) paymentCalendarLateCount.textContent = String(lateItemsCount);
+
+    items
+        .slice()
+        .sort((a, b) => {
+            const lateDiff = Number(calculateLateDays(b.scheduledDueDate) || 0) - Number(calculateLateDays(a.scheduledDueDate) || 0);
+            if (lateDiff !== 0) return lateDiff;
+            return new Date(b.paymentDate).getTime() - new Date(a.paymentDate).getTime();
+        })
+        .slice(0, 20)
+        .forEach((item) => {
+            const row = document.createElement("tr");
+            const statusText = paymentStatusLabel(item.status);
+            const elapsedDays = calculateElapsedDays(item.disbursementDate, item.paymentDate);
+            const lateDays = calculateLateDays(item.scheduledDueDate);
+            const isPaid = isPaymentPaid(item.status);
+            const isOverdue = !isPaid && typeof lateDays === "number" && lateDays > 0;
+            const amountPerDay = typeof elapsedDays === "number" && elapsedDays > 0
+                ? Number(item.amount || 0) / elapsedDays
+                : Number(item.amount || 0);
+            const memo = buildPaymentMemo(item.scheduledDueDate);
+            const formulaLoanStatus = buildFormulaLoanStatus(Number(lateDays || 0), !isPaid);
+            const recoveryAction = buildRecoveryAction(Number(lateDays || 0), isPaid);
+            row.className = isPaid ? "is-paid-row" : "is-overdue";
+            row.innerHTML = `
+                <td>${item.id || "N/A"}</td>
+                <td>${item.creditRequestId || "N/A"}</td>
+                <td>${item.clientCode || "N/A"}</td>
+                <td>${item.loanNumber || "N/A"}</td>
+                <td>${item.disbursementDate ? new Date(item.disbursementDate).toLocaleDateString() : "N/A"}</td>
+                <td>${item.scheduledDueDate ? new Date(item.scheduledDueDate).toLocaleDateString() : "N/A"}</td>
+                <td>${item.paymentDate ? new Date(item.paymentDate).toLocaleDateString() : "N/A"}</td>
+                <td>${typeof lateDays === "number" ? lateDays : "N/A"}</td>
+                <td>${typeof elapsedDays === "number" ? elapsedDays : "N/A"}</td>
+                <td>${formatMoney(item.amount)}</td>
+                <td>${formatMoney(amountPerDay)}</td>
+                <td>${item.paymentMethodName || "N/A"}</td>
+                <td>${item.externalPaymentReference || "N/A"}</td>
+                <td><span class="${memo.className}">${memo.label}</span></td>
+                <td><span class="${paymentStatusClass(statusText)}">${statusText}</span></td>
+                <td><span class="${formulaLoanStatus.statusClass}">${formulaLoanStatus.loanStatus}</span></td>
+                <td>${recoveryAction}</td>
+            `;
+            paymentCalendarBody.appendChild(row);
+        });
+
+    renderPaymentMemoPanel(items);
+    notifyPaymentCalendarMemos(items);
+    loadPaymentFormulaSchedule(items);
+}
+
+async function loadPaymentCalendarPreview() {
+    const session = readSession();
+    if (!session?.token) {
+        window.location.href = "login.html";
+        return;
+    }
+    if (!paymentCalendarBody) return;
+
+    const fromValue = (paymentCalendarFromInput?.value || "").toString().trim();
+    const toValue = (paymentCalendarToInput?.value || "").toString().trim();
+    const creditRequestIdValue = (paymentCalendarCreditRequestIdInput?.value || "").toString().trim();
+    const clientCodeValue = (paymentCalendarClientCodeInput?.value || "").toString().trim();
+    const fromDate = fromValue ? toDateOnlyValue(fromValue) : null;
+    const toDate = toValue ? toDateOnlyValue(toValue) : null;
+    if (toDate) toDate.setHours(23, 59, 59, 999);
+
+    try {
+        if (paymentCalendarStatus) paymentCalendarStatus.textContent = "Ap chaje preview peman yo...";
+        const query = new URLSearchParams();
+        if (creditRequestIdValue) query.set("creditRequestId", creditRequestIdValue);
+        if (clientCodeValue) query.set("clientCode", clientCodeValue);
+        const response = await fetch(`/api/payments${query.toString() ? `?${query.toString()}` : ""}`, {
+            headers: {
+                Authorization: `Bearer ${session.token}`
+            }
+        });
+
+        if (!response.ok) {
+            const message = await response.text();
+            throw new Error(message || "Pa kapab chaje peman yo.");
+        }
+
+        const items = await response.json();
+        const filtered = Array.isArray(items)
+            ? items.filter((item) => {
+                const paymentDate = toDateOnlyValue(item.paymentDate);
+                if (!paymentDate) return false;
+                if (fromDate && paymentDate < fromDate) return false;
+                if (toDate && paymentDate > toDate) return false;
+                return true;
+            })
+            : [];
+
+        renderPaymentCalendarPreview(filtered);
+        if (paymentCalendarStatus) {
+            paymentCalendarStatus.textContent = `${filtered.length} peman nan preview aktyel la.`;
+        }
+    } catch (error) {
+        renderPaymentCalendarPreview([]);
+        if (paymentCalendarStatus) {
+            paymentCalendarStatus.textContent = error.message || "Ere pandan chajman preview a.";
+        }
+    }
+}
+
+function renderPaymentCalendarSummary() {
+    if (!paymentCalendarSummary) return;
+    const fromValue = (paymentCalendarFromInput?.value || "").toString().trim();
+    const toValue = (paymentCalendarToInput?.value || "").toString().trim();
+    const creditRequestIdValue = (paymentCalendarCreditRequestIdInput?.value || "").toString().trim();
+    const clientCodeValue = (paymentCalendarClientCodeInput?.value || "").toString().trim();
+    const filters = [];
+    if (creditRequestIdValue) filters.push(`ID kredi ${creditRequestIdValue}`);
+    if (clientCodeValue) filters.push(`kod kliyan ${clientCodeValue}`);
+
+    if (!fromValue && !toValue) {
+        paymentCalendarSummary.textContent = filters.length
+            ? `Filtre aktif: ${filters.join(" | ")}.`
+            : "Chwazi peryod ou vle analize a.";
+        return;
+    }
+
+    if (fromValue && toValue) {
+        paymentCalendarSummary.textContent = `Peman ki nan peryod ${fromValue} rive ${toValue} ap pare pou telechajman.${filters.length ? ` Filtre: ${filters.join(" | ")}.` : ""}`;
+        return;
+    }
+
+    if (fromValue) {
+        paymentCalendarSummary.textContent = `Peman ap filtre apati ${fromValue}.${filters.length ? ` Filtre: ${filters.join(" | ")}.` : ""}`;
+        return;
+    }
+
+    paymentCalendarSummary.textContent = `Peman ap filtre jis ${toValue}.${filters.length ? ` Filtre: ${filters.join(" | ")}.` : ""}`;
+}
+
+function initPaymentCalendar() {
+    if (document.body.dataset.page !== "opef") return;
+    if (!paymentCalendarFromInput || !paymentCalendarToInput) return;
+
+    const now = new Date();
+    const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+    const lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+
+    if (!paymentCalendarFromInput.value) {
+        paymentCalendarFromInput.value = formatDateInput(firstDay);
+    }
+    if (!paymentCalendarToInput.value) {
+        paymentCalendarToInput.value = formatDateInput(lastDay);
+    }
+
+    const refresh = () => {
+        renderPaymentCalendarSummary();
+        if (paymentCalendarStatus) paymentCalendarStatus.textContent = "Filtre kalandriye a ajou.";
+        loadPaymentCalendarPreview();
+    };
+
+    paymentCalendarFromInput.addEventListener("change", renderPaymentCalendarSummary);
+    paymentCalendarToInput.addEventListener("change", renderPaymentCalendarSummary);
+    if (paymentCalendarCreditRequestIdInput) {
+        paymentCalendarCreditRequestIdInput.addEventListener("input", renderPaymentCalendarSummary);
+    }
+    if (paymentCalendarClientCodeInput) {
+        paymentCalendarClientCodeInput.addEventListener("input", renderPaymentCalendarSummary);
+    }
+    if (paymentCalendarApplyButton) {
+        paymentCalendarApplyButton.addEventListener("click", refresh);
+    }
+    if (paymentCalendarEnableNotificationsButton) {
+        paymentCalendarEnableNotificationsButton.addEventListener("click", () => {
+            if (!("Notification" in window)) {
+                if (paymentCalendarNotifyStatus) paymentCalendarNotifyStatus.textContent = "Browser sa a pa sipote notifikasyon.";
+                return;
+            }
+            if (Notification.permission === "granted") {
+                if (paymentCalendarNotifyStatus) paymentCalendarNotifyStatus.textContent = "Notifikasyon memo yo deja aktive.";
+                return;
+            }
+            Notification.requestPermission().then((permission) => {
+                if (paymentCalendarNotifyStatus) {
+                    paymentCalendarNotifyStatus.textContent = permission === "granted"
+                        ? "Notifikasyon memo yo aktive."
+                        : "Notifikasyon memo yo pa aktive.";
+                }
+            });
+        });
+    }
+    if (paymentFormulaDownloadButtons.length) {
+        paymentFormulaDownloadButtons.forEach((button) => {
+            button.addEventListener("click", () => downloadPaymentFormula(button));
+        });
+    }
+    if (paymentCalendarNotifyStatus && "Notification" in window && Notification.permission === "granted") {
+        paymentCalendarNotifyStatus.textContent = "Notifikasyon memo yo aktive.";
+    }
+
+    renderPaymentCalendarSummary();
+    loadPaymentCalendarPreview();
 }
 
 async function downloadAdminForm(button) {
@@ -1981,6 +3172,7 @@ protectRolePage();
 bindLogout();
 bindRolePicker();
 bindReportDownloads();
+bindFilteredReportDownloads();
 bindAdminFormDownloads();
 bindGpsCapture();
 bindClientSummary();
@@ -1989,6 +3181,44 @@ bindAdminTools();
 bindAdminExtendedActions();
 bindSekreteTools();
 bindRegistrationFeed();
+bindAdminSectionTabs();
+bindOpefSectionTabs();
+bindAdminUploadButtons();
+initOpefReports();
+initPaymentCalendar();
 loadAdminRoles().then(loadAdminUsers);
 loadRegistrationDrafts();
+
+// ========== HEADER IMPROVEMENTS (BlackboxAI) ==========
+function initHeaders() {
+    // Set active nav link based on data-page
+    const page = document.body.dataset.page || '';
+    const pageName = page.charAt(0).toUpperCase() + page.slice(1);
+    const navLinks = document.querySelectorAll('.nav a[href]');
+    navLinks.forEach(link => {
+        const href = link.getAttribute('href');
+        const text = link.textContent.trim();
+        link.classList.toggle('active', text === pageName || href === `${page}.html`);
+    });
+
+    // Mobile hamburger menu
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.nav');
+    if (hamburger && nav) {
+        hamburger.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            hamburger.classList.toggle('open');
+        });
+
+        // Close on outside click
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !nav.contains(e.target)) {
+                nav.classList.remove('active');
+                hamburger.classList.remove('open');
+            }
+        });
+    }
+}
+
+initHeaders();
 

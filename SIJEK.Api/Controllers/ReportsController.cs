@@ -166,17 +166,88 @@ public class ReportsController : ControllerBase
         return Export(report, format, "opef_bilan");
     }
 
+    [HttpGet("opef/pa-sosyal")]
+    [Authorize(Policy = Permissions.OpefRapoPaSosyal)]
+    public async Task<IActionResult> OpefPaSosyal([FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] string? format)
+    {
+        var report = await BuildInvestorReportData(from, to);
+        return Export(report.CapitalRows, format, "opef_rapo_pa_sosyal");
+    }
+
+    [HttpGet("opef/bnr")]
+    [Authorize(Policy = Permissions.OpefBnr)]
+    public async Task<IActionResult> OpefBnr([FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] string? format)
+    {
+        var report = await BuildInvestorReportData(from, to);
+        var rows = report.ProfitRows
+            .Select(row => new InvestorBnrExportRow
+            {
+                FullName = row.FullName,
+                InitialCapital = report.CapitalRows.FirstOrDefault(x => x.InvestorId == row.InvestorId)?.InitialCapital ?? 0m,
+                TotalDeposits = report.CapitalRows.FirstOrDefault(x => x.InvestorId == row.InvestorId)?.TotalDeposits ?? 0m,
+                TotalWithdrawals = report.CapitalRows.FirstOrDefault(x => x.InvestorId == row.InvestorId)?.TotalWithdrawals ?? 0m,
+                NetProfit = row.ProfitShare,
+                Reserve = 0m,
+                FinalCapital = row.FinalCapital
+            })
+            .ToList();
+
+        return Export(rows, format, "opef_bnr");
+    }
+
+    [HttpGet("opef/repatisyon-benefis")]
+    [Authorize(Policy = Permissions.OpefRaporepartisyonBenefis)]
+    public async Task<IActionResult> OpefRepatisyonBenefis([FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] string? format)
+    {
+        var report = await BuildInvestorReportData(from, to);
+        var rows = report.ProfitRows
+            .Select((row, index) =>
+            {
+                var nameParts = (row.FullName ?? string.Empty)
+                    .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+                return new InvestorBenefitSplitExportRow
+                {
+                    No = index + 1,
+                    Code = row.Code?.ToLowerInvariant() ?? string.Empty,
+                    FirstName = nameParts.Length > 0 ? nameParts[0] : row.FullName,
+                    LastName = nameParts.Length > 1 ? string.Join(' ', nameParts.Skip(1)) : string.Empty,
+                    InvestedCapital = row.InvestedCapital,
+                    ProfitShare = row.ProfitShare,
+                    Balance = row.ProfitShare - row.InvestedCapital
+                };
+            })
+            .ToList();
+
+        return Export(rows, format, "opef_repatisyon_benefis");
+    }
+
     [HttpGet("pf/kalandriye")]
     [Authorize(Policy = Permissions.PfKrediKalandriye)]
     public async Task<IActionResult> PfKalandriye([FromQuery] DateTime? from, [FromQuery] DateTime? to, [FromQuery] string? format)
     {
         var range = DateRange(from, to);
-        var items = await _db.Disbursements
-            .Where(d => d.DisbursementDate >= range.from && d.DisbursementDate <= range.to)
-            .Select(d => new { d.CreditRequestId, d.DisbursementDate, d.Amount })
+        var items = await _db.Payments
+            .Where(p => p.PaymentDate >= range.from && p.PaymentDate <= range.to)
+            .Select(p => new { p.CreditRequestId, p.PaymentDate, p.Amount, p.Status })
             .ToListAsync();
 
         return Export(items, format, "pf_kalandriye");
+    }
+
+    [HttpGet("pf/kalandriye/fomil")]
+    [Authorize(Policy = Permissions.PfKrediKalandriye)]
+    public async Task<IActionResult> PfKalandriyeFomil([FromQuery] int creditRequestId, [FromQuery] string? format)
+    {
+        var credit = await _db.CreditRequests
+            .AsNoTracking()
+            .FirstOrDefaultAsync(c => c.Id == creditRequestId);
+
+        if (credit == null)
+            return NotFound(new { message = "Kredi a pa jwenn." });
+
+        var rows = BuildPaymentFormulaRows(credit);
+        return Export(rows, format, $"pf_kalandriye_fomil_{creditRequestId}");
     }
 
     [HttpGet("pf/similasyon-amortisman")]
@@ -652,6 +723,91 @@ public class ReportsController : ControllerBase
         return (start, end);
     }
 
+    private static IReadOnlyList<PaymentFormulaRow> BuildPaymentFormulaRows(CreditRequest credit)
+    {
+        var principalAmount = credit.RecommendedAmount
+            ?? credit.RequestedAmount
+            ?? credit.LoanAmount
+            ?? credit.Amount;
+        var rawInterestRate = credit.InterestRate ?? 0.038m;
+        var interestRate = rawInterestRate > 1m ? rawInterestRate / 100m : rawInterestRate;
+        var durationMonths = Math.Max(1, credit.DurationMonths ?? credit.RequestedMonths ?? credit.RecommendedMonths ?? 1);
+        var dailyLateFee = 75m;
+        var dossierFee = (principalAmount * 0.006m) * durationMonths;
+        var commissionFee = (principalAmount * 0.006m) * durationMonths;
+        var principalPortion = durationMonths > 0 ? principalAmount / durationMonths : principalAmount;
+        var interestPortion = (principalAmount * interestRate) * 1m;
+        var today = DateTime.UtcNow.Date;
+        var dueDates = BuildExcelLikeScheduleDates(today);
+
+        return dueDates
+            .Select((dueDate, index) =>
+            {
+                var lateDays = (today - dueDate.Date).Days;
+                var penaltyAmount = lateDays * dailyLateFee;
+                var isFormulaDue = penaltyAmount >= 0;
+                var amountToPay =
+                    (principalPortion + interestPortion)
+                    + (dossierFee / durationMonths)
+                    + (commissionFee / durationMonths)
+                    - (isFormulaDue ? 1m : 0m);
+
+                return new PaymentFormulaRow
+                {
+                    Echeyans = index + 1,
+                    Date = dueDate,
+                    PorsyonPrensipal = principalPortion,
+                    Entere = interestPortion,
+                    JouReta = lateDays,
+                    MontanPenalite = penaltyAmount,
+                    KantiteKobKliyanApPeye = amountToPay,
+                    EstatiPre = lateDays > 0 ? "An reta" : (isFormulaDue ? "Peye" : "Poko rive"),
+                    AksyonRekouvreman = BuildRecoveryAction(lateDays)
+                };
+            })
+            .ToList();
+    }
+
+    private static IReadOnlyList<DateTime> BuildExcelLikeScheduleDates(DateTime baseDate)
+    {
+        var increments = new[] { 31, 30, 31, 31, 31, 31, 31, 31, 31, 31, 31, 31 };
+        var dates = new List<DateTime>(increments.Length);
+        var current = baseDate.Date;
+
+        foreach (var increment in increments)
+        {
+            current = current.AddDays(increment);
+            dates.Add(current);
+        }
+
+        return dates;
+    }
+
+    private static string BuildRecoveryAction(int lateDays)
+    {
+        if (lateDays <= 0)
+            return "Swivi nòmal avan echeyans";
+        if (lateDays < 2)
+            return "Kontak preventif ak kliyan";
+        if (lateDays < 5)
+            return "Premye rapèl kliyan";
+        if (lateDays < 10)
+            return "Dezyèm rapèl ak swivi telefòn";
+        if (lateDays < 15)
+            return "Twazyèm rapèl ak vizit";
+        if (lateDays < 18)
+            return "Katriyèm rapèl";
+        if (lateDays < 25)
+            return "Rapèl avalizè";
+        if (lateDays < 30)
+            return "Rapèl zanmitay";
+        if (lateDays < 35)
+            return "Swivi referan";
+        if (lateDays < 45)
+            return "Chanjman estati dosye";
+        return "Prè an kontrarye / rekouvreman fòse";
+    }
+
     private IActionResult Export<T>(IEnumerable<T> data, string? format, string fileName)
     {
         if (string.Equals(format, "xlsx", StringComparison.OrdinalIgnoreCase) ||
@@ -892,12 +1048,130 @@ public class ReportsController : ControllerBase
     {
         var candidates = new[]
         {
+            @"E:\FBEE - Baz done yo 2.0 - Egzèsis 2025 -2026.xlsx",
+            @"E:\FBEE project\FBEE - Baz done yo 2.0 - Egzèsis 2025 -2026.xlsx",
             Path.Combine(AppContext.BaseDirectory, "FBEE - Baz done yo 2.0-1 @@.xlsx"),
+            Path.Combine(AppContext.BaseDirectory, "FBEE - Baz done yo 2.0 - Egzèsis 2025 -2026.xlsx"),
             Path.Combine(Directory.GetCurrentDirectory(), "FBEE - Baz done yo 2.0-1 @@.xlsx"),
+            Path.Combine(Directory.GetCurrentDirectory(), "FBEE - Baz done yo 2.0 - Egzèsis 2025 -2026.xlsx"),
             @"D:\FBEE project\FBEE - Baz done yo 2.0-1 @@.xlsx"
         };
 
         return candidates.FirstOrDefault(System.IO.File.Exists);
+    }
+
+    private async Task<InvestorReportComputation> BuildInvestorReportData(DateTime? from, DateTime? to)
+    {
+        var range = DateRange(from, to);
+        var investors = await _db.Investors
+            .Include(i => i.Movements)
+            .OrderBy(i => i.Code)
+            .ToListAsync();
+
+        var totalDisbursed = await _db.Disbursements
+            .Where(d => d.DisbursementDate >= range.from && d.DisbursementDate <= range.to)
+            .SumAsync(d => (decimal?)d.Amount) ?? 0m;
+
+        var totalPaid = await _db.Payments
+            .Where(p => p.PaymentDate >= range.from && p.PaymentDate <= range.to)
+            .SumAsync(p => (decimal?)p.Amount) ?? 0m;
+
+        var netResult = totalPaid - totalDisbursed;
+
+        var investorRows = investors
+            .Select(i =>
+            {
+                var totalDeposits = i.Movements
+                    .Where(m => string.Equals(m.MovementType, "Apo", StringComparison.OrdinalIgnoreCase))
+                    .Sum(m => m.Amount);
+                var totalWithdrawals = i.Movements
+                    .Where(m => string.Equals(m.MovementType, "Prelevman", StringComparison.OrdinalIgnoreCase))
+                    .Sum(m => m.Amount);
+                var investedCapital = Math.Max(0m, i.InitialCapital + totalDeposits - totalWithdrawals);
+                var lastDepositDate = i.Movements
+                    .Where(m => string.Equals(m.MovementType, "Apo", StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(m => m.MovementDate)
+                    .Select(m => (DateTime?)m.MovementDate)
+                    .FirstOrDefault();
+                var lastWithdrawalDate = i.Movements
+                    .Where(m => string.Equals(m.MovementType, "Prelevman", StringComparison.OrdinalIgnoreCase))
+                    .OrderByDescending(m => m.MovementDate)
+                    .Select(m => (DateTime?)m.MovementDate)
+                    .FirstOrDefault();
+
+                return new
+                {
+                    Investor = i,
+                    TotalDeposits = totalDeposits,
+                    TotalWithdrawals = totalWithdrawals,
+                    InvestedCapital = investedCapital,
+                    LastDepositDate = lastDepositDate,
+                    LastWithdrawalDate = lastWithdrawalDate
+                };
+            })
+            .ToList();
+
+        var totalInvestedCapital = investorRows.Sum(x => x.InvestedCapital);
+
+        var capitalRows = investorRows
+            .Select(row => new InvestorCapitalDto
+            {
+                InvestorId = row.Investor.Id,
+                Code = row.Investor.Code,
+                FullName = row.Investor.FullName,
+                InitialCapital = row.Investor.InitialCapital,
+                InitialInvestmentDate = row.Investor.InitialInvestmentDate,
+                TotalDeposits = row.TotalDeposits,
+                TotalWithdrawals = row.TotalWithdrawals,
+                TotalCapitalContribution = row.InvestedCapital,
+                ShareCount = row.Investor.ShareCount,
+                LastDepositDate = row.LastDepositDate,
+                LastWithdrawalDate = row.LastWithdrawalDate,
+                PercentageShare = totalInvestedCapital > 0m
+                    ? decimal.Round((row.InvestedCapital / totalInvestedCapital) * 100m, 2)
+                    : 0m
+            })
+            .ToList();
+
+        var profitRows = investorRows
+            .Select(row =>
+            {
+                var profitShare = totalInvestedCapital > 0m
+                    ? decimal.Round(netResult * (row.InvestedCapital / totalInvestedCapital), 2)
+                    : 0m;
+
+                return new InvestorProfitDistributionDto
+                {
+                    InvestorId = row.Investor.Id,
+                    Code = row.Investor.Code,
+                    FullName = row.Investor.FullName,
+                    InvestedCapital = row.InvestedCapital,
+                    PercentageShare = totalInvestedCapital > 0m
+                        ? decimal.Round((row.InvestedCapital / totalInvestedCapital) * 100m, 2)
+                        : 0m,
+                    NetProfit = netResult,
+                    ProfitShare = profitShare,
+                    FinalCapital = row.InvestedCapital + profitShare
+                };
+            })
+            .ToList();
+
+        return new InvestorReportComputation
+        {
+            Summary = new InvestorReportSummaryDto
+            {
+                From = range.from,
+                To = range.to,
+                TotalInitialCapital = investors.Sum(i => i.InitialCapital),
+                TotalDeposits = capitalRows.Sum(i => i.TotalDeposits),
+                TotalWithdrawals = capitalRows.Sum(i => i.TotalWithdrawals),
+                TotalInvestedCapital = totalInvestedCapital,
+                NetResult = netResult,
+                InvestorCount = investors.Count
+            },
+            CapitalRows = capitalRows,
+            ProfitRows = profitRows
+        };
     }
 
     private static byte[] GenerateClientRepetwaExcelFromTemplate(IReadOnlyList<ClientRepetwaExportRow> rows, string templatePath)
@@ -1568,6 +1842,35 @@ public class ReportsController : ControllerBase
         public string? CustomDeclaration { get; set; }
     }
 
+    private sealed class InvestorReportComputation
+    {
+        public InvestorReportSummaryDto Summary { get; set; } = new();
+        public List<InvestorCapitalDto> CapitalRows { get; set; } = new();
+        public List<InvestorProfitDistributionDto> ProfitRows { get; set; } = new();
+    }
+
+    private sealed class InvestorBnrExportRow
+    {
+        public string FullName { get; set; } = string.Empty;
+        public decimal InitialCapital { get; set; }
+        public decimal TotalDeposits { get; set; }
+        public decimal TotalWithdrawals { get; set; }
+        public decimal NetProfit { get; set; }
+        public decimal Reserve { get; set; }
+        public decimal FinalCapital { get; set; }
+    }
+
+    private sealed class InvestorBenefitSplitExportRow
+    {
+        public int No { get; set; }
+        public string Code { get; set; } = string.Empty;
+        public string? FirstName { get; set; }
+        public string? LastName { get; set; }
+        public decimal InvestedCapital { get; set; }
+        public decimal ProfitShare { get; set; }
+        public decimal Balance { get; set; }
+    }
+
     private static byte[] GenerateRegistrationFormsPdf(IReadOnlyList<RegistrationFullReportRow> rows)
     {
         static string Safe(string? value) => string.IsNullOrWhiteSpace(value) ? "-" : value.Trim();
@@ -1791,5 +2094,18 @@ public class ReportsController : ControllerBase
         public string? NonAvalize { get; set; }
         public string? EstatiKliyanFBEE { get; set; }
         public string? Aktif { get; set; }
+    }
+
+    private sealed class PaymentFormulaRow
+    {
+        public int Echeyans { get; set; }
+        public DateTime Date { get; set; }
+        public decimal PorsyonPrensipal { get; set; }
+        public decimal Entere { get; set; }
+        public int JouReta { get; set; }
+        public decimal MontanPenalite { get; set; }
+        public decimal KantiteKobKliyanApPeye { get; set; }
+        public string EstatiPre { get; set; } = default!;
+        public string AksyonRekouvreman { get; set; } = default!;
     }
 }

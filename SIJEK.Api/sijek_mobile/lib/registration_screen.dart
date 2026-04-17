@@ -23,8 +23,10 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   int _step = 0;
   bool _submitting = false;
   bool _syncing = false;
+  bool _draftBusy = false;
   int _offlineCount = 0;
   String? _status;
+  List<Map<String, dynamic>> _drafts = const [];
 
   String? _profilePhotoDataUrl;
   String? _idPhotoDataUrl;
@@ -33,6 +35,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
 
   final _lastName = TextEditingController();
   final _firstName = TextEditingController();
+  final _clientCode = TextEditingController();
   final _birthDate = TextEditingController();
   final _birthPlace = TextEditingController();
   final _address = TextEditingController();
@@ -90,11 +93,20 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     'Fòmil Prèv Kote Kliyan an Rete',
     'Kontra Rekonesans Dèt',
   ];
+  static const _stepKeys = [
+    'basic-info',
+    'loan-guarantee',
+    'co-signer-a',
+    'evaluation',
+    'proof-residence',
+    'debt-contract',
+  ];
 
   @override
   void initState() {
     super.initState();
     _refreshOfflineCount();
+    _loadDrafts();
   }
 
   @override
@@ -102,6 +114,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     for (final controller in [
       _lastName,
       _firstName,
+      _clientCode,
       _birthDate,
       _birthPlace,
       _address,
@@ -265,19 +278,42 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     controller.text = picked.toIso8601String().split('T').first;
   }
 
-  Future<void> _submit() async {
+  String _currentStepKey() => _stepKeys[_step.clamp(0, _stepKeys.length - 1)];
+
+  int _stepFromKey(String? stepKey) {
+    final idx = _stepKeys.indexOf(stepKey ?? '');
+    return idx >= 0 ? idx : 0;
+  }
+
+  String _dateFromValue(dynamic value) {
+    final text = value?.toString() ?? '';
+    if (text.isEmpty) return '';
+    final idx = text.indexOf('T');
+    return idx > 0 ? text.substring(0, idx) : text;
+  }
+
+  String _numToText(dynamic value) {
+    if (value == null) return '';
+    if (value is int) return value.toString();
+    if (value is double) {
+      return value == value.roundToDouble() ? value.toInt().toString() : value.toString();
+    }
+    return value.toString();
+  }
+
+  Map<String, dynamic>? _buildPayload() {
     final fullName = '${_lastName.text.trim()} ${_firstName.text.trim()}'.trim();
     final birthDate = _birthDate.text.trim();
     final amount = _parseDouble(_amount.text) ?? 0;
 
     if (fullName.isEmpty || birthDate.isEmpty || amount <= 0) {
       setState(() => _status = 'Verifye non, dat nesans, ak montan pre a.');
-      return;
+      return null;
     }
 
     if (!Session.isAgent) {
       setState(() => _status = 'Se sèlman ajan ki gen dwa ranpli fòmil la.');
-      return;
+      return null;
     }
 
     final guaranteeDescription = _guaranteeDescription.text.trim();
@@ -295,7 +331,7 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
       coSignerMeta.isEmpty ? null : 'Detay avalize: $coSignerMeta',
     ].whereType<String>().join(' | ');
 
-    final payload = {
+    return {
       'client': {
         'fullName': fullName,
         'birthDate': birthDate,
@@ -370,39 +406,203 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
         'salesCycleEntries': <Map<String, dynamic>>[],
       }
     };
+  }
 
-    setState(() {
-      _submitting = true;
-      _status = 'Ap voye...';
-    });
+  Future<void> _loadDrafts() async {
+    if (_draftBusy) return;
+    setState(() => _draftBusy = true);
 
-    final result = await _api.createRegistration(payload);
+    final result = await _api.listRegistrationDrafts(limit: 20);
     if (!mounted) return;
 
     if (result['ok'] == true) {
+      final list = (result['data'] as List<dynamic>)
+          .whereType<Map<String, dynamic>>()
+          .toList();
       setState(() {
-        _submitting = false;
-        _status = 'Kliyan anrejistre ak siksè.';
+        _draftBusy = false;
+        _drafts = list;
       });
-      _resetForm();
-      return;
-    }
-
-    if (result['offline'] == true) {
-      await _offlineQueue.enqueue(payload);
-      await _refreshOfflineCount();
-      setState(() {
-        _submitting = false;
-        _status = 'Pa gen rezo, fom nan sove offline.';
-      });
-      _resetForm();
       return;
     }
 
     setState(() {
-      _submitting = false;
-      _status = result['message']?.toString() ?? 'Anrejistreman an pa pase.';
+      _draftBusy = false;
+      _status = result['message']?.toString() ?? 'Pa kapab chaje brouyon yo.';
     });
+  }
+
+  void _applyDraft(Map<String, dynamic> data) {
+    final registration = (data['registration'] as Map<String, dynamic>? ?? const {});
+    final client = (registration['client'] as Map<String, dynamic>? ?? const {});
+    final credit = (registration['creditRequest'] as Map<String, dynamic>? ?? const {});
+    final evaluation = (registration['evaluation'] as Map<String, dynamic>? ?? const {});
+
+    final clientCode = data['clientCode']?.toString() ?? '';
+    if (clientCode.isNotEmpty) _clientCode.text = clientCode;
+
+    final fullName = client['fullName']?.toString().trim() ?? '';
+    final split = fullName.split(RegExp(r'\s+'));
+    if (split.length > 1) {
+      _lastName.text = split.first;
+      _firstName.text = split.skip(1).join(' ');
+    } else {
+      _lastName.text = '';
+      _firstName.text = fullName;
+    }
+
+    _birthDate.text = _dateFromValue(client['birthDate']);
+    _birthPlace.text = client['birthPlace']?.toString() ?? '';
+    _address.text = client['address']?.toString() ?? '';
+    _businessAddress.text = client['businessAddress']?.toString() ?? '';
+    _profilePhotoDataUrl = client['profilePhotoDataUrl']?.toString();
+    _idPhotoDataUrl = client['idPhotoDataUrl']?.toString();
+    _gpsLatitude = (client['gpsLatitude'] as num?)?.toDouble();
+    _gpsLongitude = (client['gpsLongitude'] as num?)?.toDouble();
+
+    _amount.text = _numToText(credit['amount']);
+    _clientFileNumber.text = credit['clientFileNumber']?.toString() ?? '';
+    _loanNumber.text = credit['loanNumber']?.toString() ?? '';
+    _previousLoanCount.text = _numToText(credit['previousLoanCount']);
+    _interestRate.text = _numToText(credit['interestRate']);
+    _interestRateType.text = credit['interestRateType']?.toString() ?? '';
+    _loanStartDate.text = _dateFromValue(credit['loanStartDate']);
+    _firstPaymentDate.text = _dateFromValue(credit['firstPaymentDate']);
+    _loanEndDate.text = _dateFromValue(credit['loanEndDate']);
+    _durationMonths.text = _numToText(credit['durationMonths']);
+    _purpose.text = credit['purpose']?.toString() ?? '';
+
+    final garanties = (credit['garanties'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .toList();
+    final avaliseurs = (credit['avaliseurs'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .toList();
+    final proofs = (credit['proofResidences'] as List<dynamic>? ?? const [])
+        .whereType<Map<String, dynamic>>()
+        .toList();
+
+    final g0 = garanties.isNotEmpty ? garanties.first : const <String, dynamic>{};
+    final a0 = avaliseurs.isNotEmpty ? avaliseurs[0] : const <String, dynamic>{};
+    final a1 = avaliseurs.length > 1 ? avaliseurs[1] : const <String, dynamic>{};
+
+    _guaranteeDescription.text = g0['description']?.toString() ?? '';
+    _guaranteeEstimatedValue.text = _numToText(g0['estimatedValue']);
+    _coSignerName.text = a0['fullName']?.toString() ?? '';
+    _coSignerPhone.text = a0['phone']?.toString() ?? '';
+    _coSigner2Name.text = a1['fullName']?.toString() ?? '';
+    _coSigner2Phone.text = a1['phone']?.toString() ?? '';
+    _proofResidencePath.text = proofs.isNotEmpty ? proofs[0]['documentPath']?.toString() ?? '' : '';
+    _proofResidencePath2.text = proofs.length > 1 ? proofs[1]['documentPath']?.toString() ?? '' : '';
+    _proofResidenceNotes.text = proofs.length > 2 ? proofs[2]['documentPath']?.toString() ?? '' : '';
+
+    _dailySales.text = _numToText(evaluation['dailySales']);
+    _weeklySales.text = _numToText(evaluation['weeklySales']);
+    _monthlySales.text = _numToText(evaluation['monthlySales']);
+    _otherIncome.text = _numToText(evaluation['otherIncome']);
+    _familyExpenses.text = _numToText(evaluation['familyExpenses']);
+    _totalInventory.text = _numToText(evaluation['totalInventory']);
+    _cashOnHand.text = _numToText(evaluation['cashOnHand']);
+    _accountsReceivable.text = _numToText(evaluation['accountsReceivable']);
+    _otherDebts.text = _numToText(evaluation['otherDebts']);
+
+    _decisionLocation.text = credit['decisionLocation']?.toString() ?? '';
+    _decisionSignatureName.text = credit['decisionSignatureName']?.toString() ?? '';
+    _decisionSignatureDate.text = _dateFromValue(credit['decisionSignatureDate']);
+    _contractDate.text = _dateFromValue(credit['contractDate']);
+    _paymentSchedule.text = credit['paymentSchedule']?.toString() ?? '';
+    _contractNotes.text = credit['contractNotes']?.toString() ?? '';
+    _clientDeclarationAccepted = credit['clientDeclarationAccepted'] == true;
+    _contractSigned = credit['contractSigned'] == true;
+    _step = _stepFromKey(data['currentStep']?.toString());
+  }
+
+  Future<void> _loadDraftByCode() async {
+    if (_submitting || _syncing || _draftBusy) return;
+    final code = _clientCode.text.trim();
+    if (code.isEmpty) {
+      setState(() => _status = 'Antre kÃ²d kliyan an avan.');
+      return;
+    }
+
+    setState(() {
+      _draftBusy = true;
+      _status = 'Ap chaje dosye a...';
+    });
+
+    final result = await _api.getRegistrationDraft(code);
+    if (!mounted) return;
+
+    if (result['ok'] == true) {
+      _applyDraft(result['data'] as Map<String, dynamic>);
+      await _loadDrafts();
+      setState(() {
+        _draftBusy = false;
+        _status = 'Dosye a chaje pou kÃ²d ${_clientCode.text.trim()}.';
+      });
+      return;
+    }
+
+    setState(() {
+      _draftBusy = false;
+      _status = result['message']?.toString() ?? 'Pa jwenn dosye pou kÃ²d sa a.';
+    });
+  }
+
+  Future<void> _saveDraft({required bool finalize}) async {
+    if (_submitting || _syncing || _draftBusy) return;
+
+    final payload = _buildPayload();
+    if (payload == null) return;
+
+    final body = {
+      'clientCode': _clientCode.text.trim().isEmpty ? null : _clientCode.text.trim(),
+      'currentStep': _currentStepKey(),
+      'finalize': finalize,
+      'client': payload['client'],
+      'creditRequest': payload['creditRequest'],
+      'evaluation': payload['evaluation'],
+    };
+
+    setState(() {
+      _draftBusy = true;
+      _status = finalize ? 'Ap finalize dosye a...' : 'Ap sove brouyon...';
+    });
+
+    final result = await _api.saveRegistrationDraft(body);
+    if (!mounted) return;
+
+    if (result['ok'] == true) {
+      final data = result['data'] as Map<String, dynamic>;
+      final clientCode = data['clientCode']?.toString() ?? '';
+      if (clientCode.isNotEmpty) _clientCode.text = clientCode;
+      await _loadDrafts();
+      setState(() {
+        _draftBusy = false;
+        _status = finalize
+            ? 'Dosye a finalize. KÃ²d kliyan: $clientCode'
+            : 'Brouyon an sove. KÃ²d kliyan: $clientCode';
+      });
+      return;
+    }
+
+    setState(() {
+      _draftBusy = false;
+      _status = result['message']?.toString() ?? 'Brouyon an pa sove.';
+    });
+
+    if (result['offline'] == true) {
+      await _offlineQueue.enqueueDraft(body);
+      await _refreshOfflineCount();
+      if (!mounted) return;
+      setState(() {
+        _status = 'Pa gen rezo, eboch la sove offline pou senkwonizasyon pita.';
+      });
+    }
+  }
+
+  Future<void> _submit() async {
+    await _saveDraft(finalize: false);
   }
 
   void _resetForm() {
@@ -497,22 +697,53 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
   Widget _navButtons({required bool last}) {
     return Padding(
       padding: const EdgeInsets.only(top: 8),
-      child: Row(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_step > 0)
-            OutlinedButton(
-              onPressed: _submitting ? null : () => setState(() => _step -= 1),
-              child: const Text('Retounen'),
-            ),
-          if (_step > 0) const SizedBox(width: 10),
-          Expanded(
-            child: ElevatedButton(
-              onPressed: _submitting
-                  ? null
-                  : (last ? _submit : () => setState(() => _step += 1)),
-              child: Text(last ? 'Anrejistre kliyan' : 'Swivan'),
-            ),
+          Row(
+            children: [
+              if (_step > 0)
+                OutlinedButton(
+                  onPressed: _submitting ? null : () => setState(() => _step -= 1),
+                  child: const Text('Retounen'),
+                ),
+              if (_step > 0) const SizedBox(width: 10),
+              Expanded(
+                child: ElevatedButton(
+                  onPressed: _submitting
+                      ? null
+                      : (last ? _submit : () => setState(() => _step += 1)),
+                  child: Text(last ? 'Sove kom eboch' : 'Swivan'),
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: (_draftBusy || _submitting) ? null : () => _saveDraft(finalize: false),
+                icon: const Icon(Icons.save_outlined),
+                label: const Text('Sove brouyon'),
+              ),
+              if (last)
+                ElevatedButton.icon(
+                  onPressed: (_draftBusy || _submitting) ? null : () => _saveDraft(finalize: true),
+                  icon: const Icon(Icons.done_all),
+                  label: const Text('Finalize pa kÃ²d'),
+                ),
+            ],
+          ),
+          if (_clientCode.text.trim().isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(
+                'KÃ²d kliyan: ${_clientCode.text.trim()}',
+                style: const TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
         ],
       ),
     );
@@ -730,6 +961,68 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
                       const SizedBox(height: 6),
                       const Text('Ranpli enfòmasyon debaz kliyan an pou kreye dosye kredi a.'),
                       const SizedBox(height: 12),
+                      TextField(
+                        controller: _clientCode,
+                        decoration: InputDecoration(
+                          labelText: 'Kòd kliyan (pou rekòmanse dosye)',
+                          hintText: 'Eg: FB-MA-250101',
+                          suffixIcon: IconButton(
+                            tooltip: 'Chaje dosye pa kòd',
+                            onPressed: (_draftBusy || _submitting) ? null : _loadDraftByCode,
+                            icon: const Icon(Icons.search),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: (_draftBusy || _submitting) ? null : _loadDraftByCode,
+                            icon: const Icon(Icons.folder_open),
+                            label: const Text('Chaje pa kòd'),
+                          ),
+                          OutlinedButton.icon(
+                            onPressed: (_draftBusy || _submitting) ? null : _loadDrafts,
+                            icon: const Icon(Icons.refresh),
+                            label: const Text('Rafrechi lis brouyon'),
+                          ),
+                        ],
+                      ),
+                      if (_drafts.isNotEmpty) ...[
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Dènye dosye brouyon ou yo',
+                          style: TextStyle(fontWeight: FontWeight.w700),
+                        ),
+                        const SizedBox(height: 6),
+                        SizedBox(
+                          height: 120,
+                          child: ListView.builder(
+                            itemCount: _drafts.length,
+                            itemBuilder: (context, index) {
+                              final item = _drafts[index];
+                              final code = item['clientCode']?.toString() ?? '';
+                              final name = item['clientName']?.toString() ?? '';
+                              final stepKey = item['currentStep']?.toString();
+                              final stepIndex = _stepFromKey(stepKey) + 1;
+                              return ListTile(
+                                dense: true,
+                                contentPadding: EdgeInsets.zero,
+                                title: Text('$code - $name'),
+                                subtitle: Text('Etap $stepIndex/6'),
+                                trailing: const Icon(Icons.chevron_right),
+                                onTap: () {
+                                  _clientCode.text = code;
+                                  _loadDraftByCode();
+                                },
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
                       Text(
                         'Etap ${_step + 1}/6',
                         style: const TextStyle(fontWeight: FontWeight.w700),
@@ -777,3 +1070,4 @@ class _RegistrationScreenState extends State<RegistrationScreen> {
     );
   }
 }
+

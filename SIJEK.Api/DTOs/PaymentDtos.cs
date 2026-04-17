@@ -6,6 +6,13 @@ public class PaymentDto
 {
     public int Id { get; set; }
     public int CreditRequestId { get; set; }
+    public string? ClientCode { get; set; }
+    public string? ClientName { get; set; }
+    public string? ClientFileNumber { get; set; }
+    public string? LoanNumber { get; set; }
+    public int? DurationMonths { get; set; }
+    public DateTime? DisbursementDate { get; set; }
+    public DateTime? ScheduledDueDate { get; set; }
     public DateTime PaymentDate { get; set; }
     public decimal Amount { get; set; }
     public PaymentStatus Status { get; set; }
